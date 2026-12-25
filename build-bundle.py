@@ -9,9 +9,14 @@ import re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "viewer-src.html")
 OUT = os.path.join(ROOT, "viewer.html")
+OUT_OFFLINE = os.path.join(ROOT, "Samskrita_Prathamadarsa_Offline.html")
 
 SCRIPT_RE = re.compile(r'<script\s+src="([^"]+)"></script>')
 IMG_RE = re.compile(r"'(assets/lesson_\d+\.png)'")
+EXT_FONTS_RE = re.compile(
+    r"<!-- EXTERNAL_FONTS_START -->.*?<!-- EXTERNAL_FONTS_END -->\s*",
+    re.DOTALL,
+)
 
 
 def inline_assets(text: str) -> str:
@@ -42,6 +47,19 @@ def inline_scripts(html: str) -> str:
     return SCRIPT_RE.sub(repl, html)
 
 
+def make_offline_standalone(bundled_html: str) -> str:
+    offline = EXT_FONTS_RE.sub(
+        "<!-- Zero-Internet Standalone Edition: no external fonts or network requests -->\n",
+        bundled_html,
+    )
+    offline = offline.replace(
+        "<div id=\"gt-modal-root\"></div>",
+        "<div id=\"gt-modal-root\"></div>\n<script>window.__OFFLINE_STANDALONE__ = true;</script>",
+        1,
+    )
+    return offline
+
+
 def main() -> None:
     with open(SRC, "r", encoding="utf-8") as f:
         src_html = f.read()
@@ -49,6 +67,11 @@ def main() -> None:
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(bundled)
     print(f"Built {OUT} ({len(bundled):,} bytes) with inlined scripts & woodcut illustrations")
+
+    offline = make_offline_standalone(bundled)
+    with open(OUT_OFFLINE, "w", encoding="utf-8") as f:
+        f.write(offline)
+    print(f"Built {OUT_OFFLINE} ({len(offline):,} bytes) — 100% offline standalone single HTML")
 
 
 if __name__ == "__main__":

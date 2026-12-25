@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f4ead8" />
 <title>Saṁskṛta Prathamādarśa · Vyākaraṇa</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4ead8' stroke='%239e3a1a' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%239e3a1a' font-family='serif'%3E%E0%A5%90%3C/text%3E%3C/svg%3E" />
+<!-- EXTERNAL_FONTS_START -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet">
+<!-- EXTERNAL_FONTS_END -->
 <style>
 :root{
   --bg:#f4ead8; --bg-2:#ebdfc7; --ink:#1f1a13; --ink-soft:#4a3f30; --ink-fade:#7a6c54;
@@ -28,12 +31,12 @@ body{
     radial-gradient(ellipse at 110% 110%, #ead9b3 0%, transparent 55%),
     var(--bg);
   color:var(--ink);
-  font-family:'Inter',system-ui,sans-serif;
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
   -webkit-font-smoothing:antialiased;
   overscroll-behavior-y:contain;
 }
-body.lang-dev, body.lang-hi{ font-family:'Noto Sans Devanagari','Inter',sans-serif; }
-body.lang-kn{ font-family:'Noto Sans Kannada','Inter',sans-serif; }
+body.lang-dev, body.lang-hi{ font-family:'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI','Mangal','Lohit Devanagari','Inter',sans-serif; }
+body.lang-kn{ font-family:'Noto Sans Kannada','Tunga','Nirmala UI','Kedage','Inter',sans-serif; }
 .app{
   position:relative;z-index:1;
   max-width:880px;margin:0 auto;
@@ -697,7 +700,7 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
 
 <footer>
   <span id="stats"></span> ·
-  <a href="Samskrita_Prathamadarsa_-_KLV_Sastri_2001-8mhxh9.pdf" target="_blank" rel="noopener">Source PDF (2001)</a>
+  <span id="footer-links"></span>
 </footer>
 
 </div>
@@ -15415,6 +15418,10 @@ function renderActiveView() {
   else if (state.view === 'kosa') renderKosa();
 }
 
+function isStandaloneOffline() {
+  return Boolean(window.__OFFLINE_STANDALONE__) || (typeof location !== 'undefined' && location.protocol === 'file:');
+}
+
 function updateStats() {
   const sCount = Object.keys(window.PRATHAMADARSA_GRAMMAR).length;
   const wCount = Object.values(window.PRATHAMADARSA_GRAMMAR).reduce((a, g) => a + (g.words || []).length, 0);
@@ -15424,6 +15431,29 @@ function updateStats() {
     hi: `संस्कृतप्रथमादर्शः (२००१) · ${fmtNum(ANALYZED_LESSON_IDS.length)}/${fmtNum(35)} पाठ पूर्ण व्याकरण सहित · ${fmtNum(wCount)} शब्द विश्लेषित`,
     kn: `ಸಂಸ್ಕೃತಪ್ರಥಮಾದರ್ಶಃ (೨೦೦೧) · ${fmtNum(ANALYZED_LESSON_IDS.length)}/${fmtNum(35)} ಪಾಠಗಳು ಪೂರ್ಣ ವ್ಯಾಕರಣ ಸಹಿತ · ${fmtNum(wCount)} ಪದಗಳು`,
   });
+  const fl = document.getElementById('footer-links');
+  if (fl) {
+    if (isStandaloneOffline()) {
+      fl.innerHTML = `<strong>${escapeHtml(Q({
+        en: '100% Offline Standalone Edition · No Internet Required',
+        dev: 'सम्पूर्णं निःसम्पर्क-संस्करणम् (Offline)',
+        hi: '१००% ऑफ़लाइन संस्करण · इंटरनेट की आवश्यकता नहीं',
+        kn: '೧೦೦% ಆಫ್‌ಲೈನ್ ಆವೃತ್ತಿ · ಇಂಟರ್ನೆಟ್ ಅಗತ್ಯವಿಲ್ಲ',
+      }))}</strong>`;
+    } else {
+      fl.innerHTML = `<a href="Samskrita_Prathamadarsa_Offline.html" download="Samskrita_Prathamadarsa_Offline.html">${escapeHtml(Q({
+        en: 'Download Offline Single HTML ⬇',
+        dev: 'ऑफ़लाइन एकल-सञ्चिका ⬇',
+        hi: 'ऑफ़लाइन सिंगल HTML डाउनलोड करें ⬇',
+        kn: 'ಆಫ್‌ಲೈನ್ ಏಕ-HTML ಡೌನ್‌ಲೋಡ್ ⬇',
+      }))}</a> · <a href="Samskrita_Prathamadarsa_-_KLV_Sastri_2001-8mhxh9.pdf" target="_blank" rel="noopener">${escapeHtml(Q({
+        en: 'Source PDF (2001)',
+        dev: 'मूलपुस्तकम् PDF (२००१)',
+        hi: 'मूल PDF (२००१)',
+        kn: 'ಮೂಲ PDF (೨೦೦೧)',
+      }))}</a>`;
+    }
+  }
 }
 
 /* ===================== VIEW 1: BROWSE (35-LESSON SYLLABUS) ===================== */
@@ -15486,12 +15516,14 @@ function renderBrowse() {
           <span class="stat-pill accent">${escapeHtml(Q({ en: 'All 35/35 Lessons Complete', dev: 'सर्वे ३५/३५ पाठाः पूर्णाः', hi: 'सभी ३५/३५ पाठ पूर्ण', kn: 'ಎಲ್ಲಾ ೩೫/೩೫ ಪಾಠಗಳು ಪೂರ್ಣ' }))}</span>
           <span class="stat-pill">${escapeHtml(fmtNum(sCount))} ${escapeHtml(Q({ en: 'Analyzed Passages/Ślokas', dev: 'विश्लेषितवाक्यानि', hi: 'विश्लेषित वाक्य/श्लोक', kn: 'ವಿಶ್ಲೇಷಿತ ವಾಕ್ಯ/ಶ್ಲೋಕಗಳು' }))}</span>
           <span class="stat-pill">${escapeHtml(Q({ en: '35-Lesson Syllabus + Appendix', dev: '३५ पाठाः + परिशिष्टम्', hi: '३५ पाठ + परिशिष्ट', kn: '೩೫ ಪಾಠಗಳು + ಅನುಬಂಧ' }))}</span>
+          ${isStandaloneOffline() ? `<span class="stat-pill">${escapeHtml(Q({ en: '100% Offline Ready', dev: 'निःसम्पर्क-सज्जम्', hi: '१००% ऑफ़लाइन', kn: '೧೦೦% ಆಫ್‌ಲೈನ್' }))}</span>` : ''}
         </div>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:7px">
         <button type="button" class="lr-pill-btn lr-next-primary" onclick="setView('reader', 1)">${escapeHtml(Q({ en: 'Start Lesson 1 →', dev: 'प्रथमं पाठं पठतु →', hi: 'पाठ १ शुरू करें →', kn: 'ಪಾಠ ೧ ಪ್ರಾರಂಭಿಸಿ →' }))}</button>
         <button type="button" class="lr-jump-btn" onclick="setView('learn')">${escapeHtml(Q({ en: '7-Step Visual Guide', dev: '७-सोपान-शिक्षणम्', hi: '७-चरणीय गाइड', kn: '೭-ಹಂತದ ಮಾರ್ಗದರ್ಶಿ' }))}</button>
         <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">? ${escapeHtml(Q({ en: 'Grammar Terms (63)', dev: 'परिभाषाकोशः (६३)', hi: 'व्याकरण शब्दकोश (६३)', kn: 'ವ್ಯಾಕರಣ ಪದಕೋಶ (೬೩)' }))}</button>
+        ${!isStandaloneOffline() ? `<a class="lr-jump-btn" href="Samskrita_Prathamadarsa_Offline.html" download="Samskrita_Prathamadarsa_Offline.html">⬇ ${escapeHtml(Q({ en: 'Offline Single HTML', dev: 'ऑफ़लाइन एकल-HTML', hi: 'ऑफ़लाइन HTML', kn: 'ಆಫ್‌ಲೈನ್ HTML' }))}</a>` : ''}
       </div>
     </div>
     ${unitsHtml || `<div class="gr-info-card">${escapeHtml(Q({ en: 'No matching lessons found.', dev: 'न कोऽपि पाठः प्राप्तः।', hi: 'कोई पाठ नहीं मिला।', kn: 'ಯಾವುದೇ ಪಾಠ ಸಿಗಲಿಲ್ಲ.' }))}</div>`}
@@ -15639,7 +15671,7 @@ function renderReader() {
           <button type="button" class="lr-pill-btn lr-next-primary" onclick="setView('grammar', '${L.sentences[0].key}')">${escapeHtml(Q({ en: 'Analyze in Grammar Lab →', dev: 'व्याकरणे पश्यतु →', hi: 'व्याकरण लैब में देखें →', kn: 'ವ್ಯಾಕರಣ ವಿಭಾಗದಲ್ಲಿ ನೋಡಿ →' }))}</button>
           <button type="button" class="lr-jump-btn" onclick="toggleReaderAllGrammar()">${escapeHtml(state.readerShowAllGrammar ? Q({ en: 'Hide All Inline Grammar ▴', dev: 'सर्वं व्याकरणं गोपयतु ▴', hi: 'सभी व्याकरण छिपाएँ ▴', kn: 'ಎಲ್ಲಾ ವ್ಯಾಕರಣ ಮುಚ್ಚಿ ▴' }) : Q({ en: 'Expand All Inline Grammar ▾', dev: 'सर्वं व्याकरणं दर्शयतु ▾', hi: 'सभी व्याकरण दिखाएँ ▾', kn: 'ಎಲ್ಲಾ ವ್ಯಾಕರಣ ತೋರಿಸಿ ▾' }))}</button>
           <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">? ${escapeHtml(Q({ en: 'Grammar Terms', dev: 'परिभाषाकोशः', hi: 'व्याकरण शब्द', kn: 'ವ್ಯಾಕರಣ ಪದಗಳು' }))}</button>
-          <a class="lr-jump-btn" href="${window.PRATHAMADARSA_META.sourcePdf}#page=${pdfFirstPage}" target="_blank" rel="noopener">${escapeHtml(Q({ en: `Original Scan (PDF p. ${pdfFirstPage}) ↗`, dev: `मूलपुस्तकपृष्ठम् ↗`, hi: `मूल PDF पृष्ठ ↗`, kn: `ಮೂಲ ಪುಸ್ತಕ ಪುಟ ↗` }))}</a>
+          ${!isStandaloneOffline() ? `<a class="lr-jump-btn" href="${window.PRATHAMADARSA_META.sourcePdf}#page=${pdfFirstPage}" target="_blank" rel="noopener">${escapeHtml(Q({ en: `Original Scan (PDF p. ${pdfFirstPage}) ↗`, dev: `मूलपुस्तकपृष्ठम् ↗`, hi: `मूल PDF पृष्ठ ↗`, kn: `ಮೂಲ ಪುಸ್ತಕ ಪುಟ ↗` }))}</a>` : ''}
         </div>
       </div>
     </div>

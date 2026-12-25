@@ -131,17 +131,30 @@ def main() -> None:
         print(res.stderr, file=sys.stderr)
         sys.exit(res.returncode)
 
-    viewer = os.path.join(ROOT, "viewer.html")
-    if not os.path.isfile(viewer):
-        print("ERROR: viewer.html not found — run python3 build-bundle.py", file=sys.stderr)
-        sys.exit(1)
-    with open(viewer, "r", encoding="utf-8") as f:
-        vtxt = f.read()
-    for rel in JS_FILES:
-        if f"<!-- inlined: {rel} -->" not in vtxt:
-            print(f"ERROR: {rel} not inlined in viewer.html", file=sys.stderr)
+    for fname, must_be_zero_net in [
+        ("viewer.html", False),
+        ("Samskrita_Prathamadarsa_Offline.html", True),
+    ]:
+        fpath = os.path.join(ROOT, fname)
+        if not os.path.isfile(fpath):
+            print(f"ERROR: {fname} not found — run python3 build-bundle.py", file=sys.stderr)
             sys.exit(1)
-    print(f"Bundle check OK: viewer.html ({len(vtxt):,} bytes) includes all {len(JS_FILES)} modules.")
+        with open(fpath, "r", encoding="utf-8") as f:
+            vtxt = f.read()
+        for rel in JS_FILES:
+            if f"<!-- inlined: {rel} -->" not in vtxt:
+                print(f"ERROR: {rel} not inlined in {fname}", file=sys.stderr)
+                sys.exit(1)
+        if must_be_zero_net:
+            vtxt_no_svg_ns = vtxt.replace("http://www.w3.org/2000/svg", "")
+            for forbidden in ["fonts.googleapis.com", "fonts.gstatic.com", "http://", "https://"]:
+                if forbidden in vtxt_no_svg_ns:
+                    print(f"ERROR: {fname} still contains external URL marker: {forbidden}", file=sys.stderr)
+                    sys.exit(1)
+            if "window.__OFFLINE_STANDALONE__ = true;" not in vtxt:
+                print(f"ERROR: {fname} missing __OFFLINE_STANDALONE__ flag", file=sys.stderr)
+                sys.exit(1)
+        print(f"Bundle check OK: {fname} ({len(vtxt):,} bytes) includes all {len(JS_FILES)} modules" + (" [zero external URLs]" if must_be_zero_net else "") + ".")
 
 
 if __name__ == "__main__":
