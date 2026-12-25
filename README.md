@@ -20,12 +20,16 @@ Open `viewer.html` (or `index.html`) directly in any browser — works both on *
 4. **Learn (`शिक्षणम्`)** — 7-Step Visual Sanskrit Grammar Guide (`learn.html`) built from real sentences and verses of *Saṁskṛta Prathamādarśa*, plus an interactive self-check quiz.
 5. **Kośa & Appendix (`कोशः परिशिष्टं च`)** — Unified searchable Glossary, Amarakośa Synonym Vault, and K. L. V. Sastri's complete **Appendix (pp. 119–122)** (Adjective–Noun agreement, Pronoun–Verb agreement, 10-Dhātu Passive Voice table, and interactive exercises).
 
-## Current Coverage & Rollout Plan
+## Coverage (All 35 / 35 Lessons Complete)
 
 | Unit | Scope | Status |
 |---|---|---|
-| **Unit I** | Lessons 1–5 (*Sūryaḥ Pratyakṣadevatā*, *Udyamaḥ Kāryasādhakaḥ*, *Godohaḥ*, *Svayaṅkṛto'narthaḥ*, *Śrīrāmapaṭṭābhiṣekaḥ*) + Full Appendix (pp. 119–122) | **Complete** (full Pāṇinian grammar, illustrations, Q&A, exercises, Amarakośa, glossaries) |
-| **Units II–IV** | Lessons 6–35 (indexed in full 35-lesson syllabus with direct PDF page links) | Queued for incremental rollout |
+| **Unit I** | Lessons 1–5 (*Sūryaḥ Pratyakṣadevatā* through *Śrīrāmapaṭṭābhiṣekaḥ*) | **Complete** (full Pāṇinian grammar, illustrations, Q&A, exercises, Amarakośa, glossaries) |
+| **Unit II** | Lessons 6–15 (*Aśvaḥ* through *Praśnottaramālā*) | **Complete** |
+| **Unit III** | Lessons 16–25 (*Śukaḥ* through *Candrodayaḥ*) | **Complete** |
+| **Unit IV** | Lessons 26–35 (*Pitāputrayoḥ Saṁbhāṣaṇam* through *Nītimālā Parts 1–3*) + Full Appendix (pp. 119–122) | **Complete** |
+
+**Totals:** `35/35` lessons · `27` cropped woodcut engravings · `222` analyzed passages & ślokas · `1,426` Pāṇinian words · `340` Sandhis · `294` Samāsas · `417` glossary entries · `0` errors in `verify.py`.
 
 ## Build & Verify
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""verify.py — Automated integrity & JS validation for Saṁskṛta Prathamādarśa Vyākaraṇa."""
+"""verify.py — Automated integrity & JS validation for all 35 lessons of Saṁskṛta Prathamādarśa Vyākaraṇa."""
 import json
 import os
 import subprocess
@@ -7,16 +7,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
-JS_FILES = [
-    "data/syllabus.js",
-    "data/lesson_01.js",
-    "data/lesson_02.js",
-    "data/lesson_03.js",
-    "data/lesson_04.js",
-    "data/lesson_05.js",
-    "word_charts.js",
-    "learn_grammar.js",
-]
+JS_FILES = (
+    ["data/syllabus.js"]
+    + [f"data/lesson_{i:02d}.js" for i in range(1, 36)]
+    + ["word_charts.js", "learn_grammar.js"]
+)
 
 NODE_CHECK = r"""
 const fs = require('fs');
@@ -34,21 +29,29 @@ if (!Array.isArray(ctx.PRATHAMADARSA_SYLLABUS) || ctx.PRATHAMADARSA_SYLLABUS.len
 }
 const lessons = ctx.PRATHAMADARSA_LESSONS || {};
 const lids = Object.keys(lessons).map(Number).sort((a,b) => a - b);
-if (lids.length < 5) errors.push('Expected at least 5 analyzed lessons, got ' + lids.length);
+if (lids.length !== 35) errors.push('Expected all 35 analyzed lessons, got ' + lids.length);
 
-let totalSentences = 0, totalWords = 0, totalSandhis = 0, totalSamasas = 0, totalGloss = 0;
-for (const lid of lids) {
+let totalSentences = 0, totalWords = 0, totalSandhis = 0, totalSamasas = 0, totalGloss = 0, totalIllus = 0;
+for (let lid = 1; lid <= 35; lid++) {
   const L = lessons[lid];
+  if (!L) { errors.push(`Missing Lesson ${lid}`); continue; }
   if (!L.title || !L.title.dev || !L.title.en || !L.title.hi || !L.title.kn) {
     errors.push(`Lesson ${lid}: incomplete quad-script title`);
   }
-  if (L.illustration && !fs.existsSync(root + '/' + L.illustration)) {
-    errors.push(`Lesson ${lid}: missing illustration ${L.illustration}`);
+  if (L.illustration) {
+    if (!fs.existsSync(root + '/' + L.illustration)) {
+      errors.push(`Lesson ${lid}: missing illustration ${L.illustration}`);
+    } else {
+      totalIllus++;
+    }
+  }
+  if (!Array.isArray(L.sentences) || L.sentences.length === 0) {
+    errors.push(`Lesson ${lid}: no sentences`);
   }
   for (const s of (L.sentences || [])) {
     totalSentences++;
     if (!s.key || !s.dev || !s.iast || !s.padaccheda || !s.anvaya) {
-      errors.push(`Sentence ${s.key}: missing core fields`);
+      errors.push(`Lesson ${lid} sentence ${s.key}: missing core fields`);
     }
     for (const lang of ['en', 'dev', 'hi', 'kn']) {
       if (!s.literal_meaning || !s.literal_meaning[lang]) {
@@ -83,12 +86,14 @@ if (typeof ctx.renderLearn !== 'function') errors.push('learn_grammar.js failed 
 console.log(JSON.stringify({
   ok: errors.length === 0,
   lessonsAnalyzed: lids.length,
+  illustrations: totalIllus,
   totalSentences,
   totalWords,
   totalSandhis,
   totalSamasas,
   totalGloss,
-  errors,
+  errorCount: errors.length,
+  errors: errors.slice(0, 40),
 }, null, 2));
 if (errors.length) process.exit(1);
 """

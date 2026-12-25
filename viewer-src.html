@@ -576,6 +576,36 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
 <script src="data/lesson_03.js"></script>
 <script src="data/lesson_04.js"></script>
 <script src="data/lesson_05.js"></script>
+<script src="data/lesson_06.js"></script>
+<script src="data/lesson_07.js"></script>
+<script src="data/lesson_08.js"></script>
+<script src="data/lesson_09.js"></script>
+<script src="data/lesson_10.js"></script>
+<script src="data/lesson_11.js"></script>
+<script src="data/lesson_12.js"></script>
+<script src="data/lesson_13.js"></script>
+<script src="data/lesson_14.js"></script>
+<script src="data/lesson_15.js"></script>
+<script src="data/lesson_16.js"></script>
+<script src="data/lesson_17.js"></script>
+<script src="data/lesson_18.js"></script>
+<script src="data/lesson_19.js"></script>
+<script src="data/lesson_20.js"></script>
+<script src="data/lesson_21.js"></script>
+<script src="data/lesson_22.js"></script>
+<script src="data/lesson_23.js"></script>
+<script src="data/lesson_24.js"></script>
+<script src="data/lesson_25.js"></script>
+<script src="data/lesson_26.js"></script>
+<script src="data/lesson_27.js"></script>
+<script src="data/lesson_28.js"></script>
+<script src="data/lesson_29.js"></script>
+<script src="data/lesson_30.js"></script>
+<script src="data/lesson_31.js"></script>
+<script src="data/lesson_32.js"></script>
+<script src="data/lesson_33.js"></script>
+<script src="data/lesson_34.js"></script>
+<script src="data/lesson_35.js"></script>
 <script src="word_charts.js"></script>
 <script src="learn_grammar.js"></script>
 <script>
@@ -832,7 +862,7 @@ function renderBrowse() {
         <div class="hero-title">${escapeHtml(Q(window.PRATHAMADARSA_META.title))}</div>
         <div class="hero-sub">${escapeHtml(Q(window.PRATHAMADARSA_META.subtitle))}</div>
         <div class="hero-stats">
-          <span class="stat-pill accent">${escapeHtml(Q({ en: 'Unit I Complete (Lessons 1–5)', dev: 'प्रथमविभागः पूर्णः (पाठाः १–५)', hi: 'भाग १ पूर्ण (पाठ १–५)', kn: 'ವಿಭಾಗ ೧ ಪೂರ್ಣ (ಪಾಠ ೧–೫)' }))}</span>
+          <span class="stat-pill accent">${escapeHtml(Q({ en: 'All 35/35 Lessons Complete', dev: 'सर्वे ३५/३५ पाठाः पूर्णाः', hi: 'सभी ३५/३५ पाठ पूर्ण', kn: 'ಎಲ್ಲಾ ೩೫/೩೫ ಪಾಠಗಳು ಪೂರ್ಣ' }))}</span>
           <span class="stat-pill">${escapeHtml(fmtNum(sCount))} ${escapeHtml(Q({ en: 'Analyzed Passages/Ślokas', dev: 'विश्लेषितवाक्यानि', hi: 'विश्लेषित वाक्य/श्लोक', kn: 'ವಿಶ್ಲೇಷಿತ ವಾಕ್ಯ/ಶ್ಲೋಕಗಳು' }))}</span>
           <span class="stat-pill">${escapeHtml(Q({ en: '35-Lesson Syllabus + Appendix', dev: '३५ पाठाः + परिशिष्टम्', hi: '३५ पाठ + परिशिष्ट', kn: '೩೫ ಪಾಠಗಳು + ಅನುಬಂಧ' }))}</span>
         </div>
@@ -874,10 +904,24 @@ function renderReader() {
   const L = window.PRATHAMADARSA_LESSONS[state.readerLesson] || window.PRATHAMADARSA_LESSONS[1];
   const pdfFirstPage = parseInt(String(L.pdfPages).split('–')[0], 10) || 1;
 
-  const stripHtml = ANALYZED_LESSON_IDS.map(id => {
+  const prevLid = L.id > 1 ? L.id - 1 : null;
+  const nextLid = L.id < 35 ? L.id + 1 : null;
+  const readerNavBar = `<div class="gr-nav-bar" style="margin-bottom:8px">
+    <select class="gr-filter-select" style="flex:1;min-width:210px;font-weight:600" onchange="setReaderLesson(parseInt(this.value,10))">
+      ${ANALYZED_LESSON_IDS.map(id => {
+        const it = window.PRATHAMADARSA_LESSONS[id];
+        return `<option value="${id}"${id === L.id ? ' selected' : ''}>${escapeHtml(Q({ en: `Lesson ${id}`, dev: `पाठः ${fmtNum(id)}`, hi: `पाठ ${fmtNum(id)}`, kn: `ಪಾಠ ${fmtNum(id)}` }))} · ${escapeHtml(sktAct(it.title.dev))} — ${escapeHtml(Q(it.title))}</option>`;
+      }).join('')}
+    </select>
+    <div class="gr-step-btns">
+      <button type="button" class="gr-step-btn" ${prevLid ? `onclick="setReaderLesson(${prevLid})"` : 'disabled'}>← ${escapeHtml(Q({ en: 'Prev Lesson', dev: 'पूर्वपाठः', hi: 'पिछला पाठ', kn: 'ಹಿಂದಿನ ಪಾಠ' }))}</button>
+      <button type="button" class="gr-step-btn" ${nextLid ? `onclick="setReaderLesson(${nextLid})"` : 'disabled'}>${escapeHtml(Q({ en: 'Next Lesson', dev: 'अग्रिमपाठः', hi: 'अगला पाठ', kn: 'ಮುಂದಿನ ಪಾಠ' }))} →</button>
+    </div>
+  </div>`;
+  const stripHtml = readerNavBar + `<div class="gr-ch-strip">${ANALYZED_LESSON_IDS.map(id => {
     const item = window.PRATHAMADARSA_LESSONS[id];
-    return `<button type="button" class="gr-ch-pill${id === L.id ? ' active' : ''}" onclick="setReaderLesson(${id})">${escapeHtml(Q({ en: `L${id}`, dev: `पा. ${fmtNum(id)}`, hi: `पाठ ${fmtNum(id)}`, kn: `ಪಾ. ${fmtNum(id)}` }))} · ${escapeHtml(sktAct(item.title.dev.split(' ')[0]))}</button>`;
-  }).join('');
+    return `<button type="button" class="gr-ch-pill${id === L.id ? ' active' : ''}" title="${escapeHtml(sktAct(item.title.dev))} — ${escapeHtml(Q(item.title))}" onclick="setReaderLesson(${id})">${escapeHtml(fmtNum(id))}</button>`;
+  }).join('')}</div>`;
 
   const sentencesHtml = L.sentences.map(s => {
     const isOpen = state.readerShowAllGrammar || Boolean(state.readerOpenDrawers[s.key]);
@@ -961,7 +1005,7 @@ function renderReader() {
     </div>` : '';
 
   root.innerHTML = `
-    <div class="gr-ch-strip">${stripHtml}</div>
+    ${stripHtml}
     <div class="reader-hero${L.illustration ? ' has-img' : ''}">
       ${L.illustration ? `<div class="reader-illus-wrap"><img class="reader-illus" src="${L.illustration}" alt="${escapeHtml(L.title.en)}" /><div class="reader-illus-cap">${escapeHtml(Q(L.illustrationCaption))}</div></div>` : ''}
       <div>
@@ -1271,17 +1315,18 @@ function renderGrammar() {
   }
 
   const chStripHtml = ANALYZED_LESSON_IDS.map(id => {
-    const cnt = window.PRATHAMADARSA_LESSONS[id].sentences.length;
-    return `<button type="button" class="gr-ch-pill${id === curL ? ' active' : ''}" onclick="setGrammarLesson(${id})">${escapeHtml(Q({ en: `L${id}`, dev: `पा. ${fmtNum(id)}`, hi: `पाठ ${fmtNum(id)}`, kn: `ಪಾ. ${fmtNum(id)}` }))} <span class="cnt">${escapeHtml(fmtNum(cnt))}/${escapeHtml(fmtNum(cnt))}</span></button>`;
+    const it = window.PRATHAMADARSA_LESSONS[id];
+    const cnt = it.sentences.length;
+    return `<button type="button" class="gr-ch-pill${id === curL ? ' active' : ''}" title="${escapeHtml(sktAct(it.title.dev))} (${cnt})" onclick="setGrammarLesson(${id})">${escapeHtml(Q({ en: `L${id}`, dev: `${fmtNum(id)}`, hi: `${fmtNum(id)}`, kn: `${fmtNum(id)}` }))} <span class="cnt">${escapeHtml(fmtNum(cnt))}</span></button>`;
   }).join('');
 
   root.innerHTML = `
     <div class="gr-banner">
       <div>
         <div class="gr-banner-title">${escapeHtml(Q({ en: 'Pāṇinian Grammar Explorer · Saṁskṛta Prathamādarśa', dev: 'पाणिनीय-व्याकरणकोशः · संस्कृतप्रथमादर्शः', hi: 'पाणिनीय व्याकरण एक्सप्लोरर · संस्कृतप्रथमादर्शः', kn: 'ಪಾಣಿನೀಯ ವ್ಯಾಕರಣ ವಿಭಾಗ · ಸಂಸ್ಕೃತಪ್ರಥಮಾದರ್ಶಃ' }))}</div>
-        <div class="gr-banner-sub">${escapeHtml(Q({ en: 'Interactive word-by-word analysis, declension/verb tables, Sandhi & Samāsa for Unit I (Lessons 1–5)', dev: 'पदच्छेदः, अन्वयः, शब्द-धातुरूपावली, सन्धि-समासविवरणम् (पाठाः १–५)', hi: 'पदच्छेद, अन्वय, शब्दरूप/धातुरूप सारणी, संधि और समास विश्लेषण (पाठ १–५)', kn: 'ಪದಚ್ಛೇದ, ಅನ್ವಯ, ಶಬ್ದ-ಧಾತುರೂಪಾವಳಿ, ಸಂಧಿ ಮತ್ತು ಸಮಾಸ ವಿಶ್ಲೇಷಣೆ (ಪಾಠ ೧–೫)' }))}</div>
+        <div class="gr-banner-sub">${escapeHtml(Q({ en: 'Interactive word-by-word analysis, declension/verb tables, Sandhi & Samāsa across all 35 lessons', dev: 'पदच्छेदः, अन्वयः, शब्द-धातुरूपावली, सन्धि-समासविवरणम् (सर्वे ३५ पाठाः)', hi: 'सभी ३५ पाठों का पदच्छेद, अन्वय, शब्दरूप/धातुरूप सारणी, संधि और समास विश्लेषण', kn: 'ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳ ಪದಚ್ಛೇದ, ಅನ್ವಯ, ಶಬ್ದ-ಧಾತುರೂಪಾವಳಿ, ಸಂಧಿ ಮತ್ತು ಸಮಾಸ ವಿಶ್ಲೇಷಣೆ' }))}</div>
       </div>
-      <div class="gr-progress-pill">${escapeHtml(fmtNum(allKeys.length))} ${escapeHtml(Q({ en: 'Analyzed Units · L1–L5', dev: 'वाक्यानि · पा. १–५', hi: 'इकाइयाँ · पाठ १–५', kn: 'ಘಟಕಗಳು · ಪಾ. ೧–೫' }))}</div>
+      <div class="gr-progress-pill">${escapeHtml(fmtNum(allKeys.length))} ${escapeHtml(Q({ en: 'Analyzed Units · All 35 Lessons', dev: 'वाक्यानि · ३५/३५ पाठाः', hi: 'इकाइयाँ · ३५/३५ पाठ', kn: 'ಘಟಕಗಳು · ೩೫/೩೫ ಪಾಠಗಳು' }))}</div>
     </div>
     <div class="gr-mode-bar">
       <div class="gr-seg">
@@ -1345,7 +1390,7 @@ function renderKosa() {
     });
     const filtered = allGloss.filter(g => !q || [g.dev, devToIast(g.dev), g.en, g.hi, g.kn, g.pos].join(' ').toLowerCase().includes(q));
     body = `<div class="sec-box">
-      <div class="sec-title"><span>${escapeHtml(Q({ en: 'Unified Glossary — Śabdārthakośaḥ (Lessons 1–5)', dev: 'समेकितः शब्दार्थकोशः', hi: 'समेकित शब्दार्थकोश (पाठ १–५)', kn: 'ಸಮಗ್ರ ಶಬ್ದಾರ್ಥಕೋಶ (ಪಾಠ ೧–೫)' }))}</span><span>${escapeHtml(fmtNum(filtered.length))}</span></div>
+      <div class="sec-title"><span>${escapeHtml(Q({ en: 'Unified Glossary — Śabdārthakośaḥ (All 35 Lessons)', dev: 'समेकितः शब्दार्थकोशः (३५ पाठाः)', hi: 'समेकित शब्दार्थकोश (सभी ३५ पाठ)', kn: 'ಸಮಗ್ರ ಶಬ್ದಾರ್ಥಕೋಶ (ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳು)' }))}</span><span>${escapeHtml(fmtNum(filtered.length))}</span></div>
       <div class="gloss-grid">
         ${filtered.map(g => `<div class="gloss-card" style="cursor:pointer" onclick="setView('reader', ${g.lid})">
           <div class="gloss-top"><span class="gloss-word">${escapeHtml(sktAct(g.dev))}</span><span class="gloss-pos">${escapeHtml(g.pos)} · L${g.lid}</span></div>
