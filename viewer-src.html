@@ -7,6 +7,7 @@
 <title>Saṁskṛta Prathamādarśa · Vyākaraṇa</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4ead8' stroke='%239e3a1a' stroke-width='4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%239e3a1a' font-family='serif'%3E%E0%A5%90%3C/text%3E%3C/svg%3E" />
 <!-- EXTERNAL_FONTS_START -->
+<link rel="manifest" href="manifest.json" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet">
@@ -44,26 +45,36 @@ body.lang-kn{ font-family:'Noto Sans Kannada','Tunga','Nirmala UI','Kedage','Int
   display:flex;flex-direction:column;
 }
 
-/* ============ HEADER ============ */
-header.top{
-  position:sticky;top:0;z-index:12;
-  display:flex;align-items:center;gap:8px;
-  padding:max(10px,env(safe-area-inset-top,0)) 14px 10px;
+/* ============ HEADER & VIEW TABS (UNIFIED STICKY CHROME) ============ */
+.sticky-chrome{
+  position:sticky;top:0;z-index:20;
   background:#f4ead8;
-  border-bottom:1px solid var(--rule);
+  box-shadow:0 1px 0 var(--rule);
 }
-header .brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+header.top{
+  display:flex;align-items:center;gap:8px;
+  padding:max(8px,env(safe-area-inset-top,0)) 14px 8px;
+  background:#f4ead8;
+  border-bottom:1px solid var(--rule-soft);
+}
+header .brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 header .brand .name{
-  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:18px;line-height:1.2;
+  font-family:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  font-weight:700;font-size:17px;line-height:1.18;
 }
 header .brand .name em{font-style:italic;color:var(--rust);font-weight:600}
 header .brand .crumb{
-  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--ink-fade);white-space:nowrap;
 }
+@media(max-width:440px){
+  header .brand .name{font-size:15px}
+  header .brand .crumb{display:none}
+  header .lang button{padding:5px 7px;font-size:10.5px}
+}
 body.lang-dev header .brand .name,
-body.lang-hi header .brand .name{ font-family:'Noto Sans Devanagari',sans-serif; font-size:15px; }
-body.lang-kn header .brand .name{ font-family:'Noto Sans Kannada',sans-serif; font-size:15px; }
+body.lang-hi header .brand .name{ font-family:'Noto Sans Devanagari','Kohinoor Devanagari','Nirmala UI',sans-serif; font-size:15px; }
+body.lang-kn header .brand .name{ font-family:'Noto Sans Kannada','Tunga','Nirmala UI',sans-serif; font-size:15px; }
 
 header .lang{
   display:flex;gap:0;background:var(--paper);border:1px solid var(--rule);
@@ -78,15 +89,14 @@ header .lang button + button{border-left:1px solid var(--rule)}
 
 /* ============ VIEW TABS ============ */
 .subhead{
-  display:flex;gap:2px;border-bottom:1px solid var(--rule);background:#f4ead8;
-  position:sticky;top:48px;z-index:11;
+  display:flex;gap:2px;background:#f4ead8;
   overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
   padding:0 6px;
 }
 .subhead::-webkit-scrollbar{display:none}
 .subhead button{
-  flex:1 0 auto;white-space:nowrap;padding:10px 12px;background:transparent;border:0;
-  font:inherit;color:var(--ink-fade);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
+  flex:1 0 auto;white-space:nowrap;padding:9px 11px;background:transparent;border:0;
+  font:inherit;color:var(--ink-fade);font-size:12px;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;
 }
 body.lang-dev .subhead button, body.lang-hi .subhead button, body.lang-kn .subhead button{
   letter-spacing:0;text-transform:none;font-size:13px;
@@ -94,7 +104,7 @@ body.lang-dev .subhead button, body.lang-hi .subhead button, body.lang-kn .subhe
 .subhead button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2.5px 0 var(--rust)}
 
 /* ============ SEARCH ============ */
-.search{padding:10px 14px;background:#f4ead8;border-bottom:1px solid var(--rule-soft);position:sticky;top:88px;z-index:10}
+.search{padding:9px 14px;background:#f4ead8;border-bottom:1px solid var(--rule-soft)}
 .search input{
   width:100%;padding:8px 11px;border:1px solid var(--rule);border-radius:7px;
   background:var(--paper);font:inherit;font-size:13px;color:var(--ink);
@@ -665,6 +675,7 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
 <body class="lang-en">
 <div class="app">
 
+<div class="sticky-chrome">
 <header class="top">
   <div class="brand">
     <span class="name" id="brand-name">Saṁskṛta <em>Prathamādarśa</em> · Vyākaraṇa</span>
@@ -685,6 +696,7 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
   <button type="button" data-view="learn" onclick="setView('learn')">Learn</button>
   <button type="button" data-view="kosa" onclick="setView('kosa')">Kośa &amp; Appendix</button>
 </nav>
+</div>
 
 <section class="search" id="search-bar">
   <input id="q" type="search" placeholder="Search lessons, Sanskrit sentences, glossary words, Sandhi, Samāsa…" autocomplete="off" />
@@ -1154,6 +1166,29 @@ function isStandaloneOffline() {
   return Boolean(window.__OFFLINE_STANDALONE__) || (typeof location !== 'undefined' && location.protocol === 'file:');
 }
 
+window.downloadOfflineHtml = function (ev) {
+  if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+  const url = 'Samskrita_Prathamadarsa_Offline.html';
+  const fname = 'Samskrita_Prathamadarsa_Offline.html';
+  if (typeof fetch === 'function' && typeof Blob === 'function' && window.URL && URL.createObjectURL) {
+    fetch(url)
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+      .then(buf => {
+        const blob = new Blob([buf], { type: 'application/octet-stream' });
+        const objUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = objUrl;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(objUrl); }, 4000);
+      })
+      .catch(() => { window.location.href = url; });
+  } else {
+    window.location.href = url;
+  }
+};
+
 function updateStats() {
   const sCount = Object.keys(window.PRATHAMADARSA_GRAMMAR).length;
   const wCount = Object.values(window.PRATHAMADARSA_GRAMMAR).reduce((a, g) => a + (g.words || []).length, 0);
@@ -1173,7 +1208,7 @@ function updateStats() {
         kn: '೧೦೦% ಆಫ್‌ಲೈನ್ ಆವೃತ್ತಿ · ಇಂಟರ್ನೆಟ್ ಅಗತ್ಯವಿಲ್ಲ',
       }))}</strong>`;
     } else {
-      fl.innerHTML = `<a href="Samskrita_Prathamadarsa_Offline.html" download="Samskrita_Prathamadarsa_Offline.html">${escapeHtml(Q({
+      fl.innerHTML = `<a href="Samskrita_Prathamadarsa_Offline.html" download="Samskrita_Prathamadarsa_Offline.html" onclick="downloadOfflineHtml(event)">${escapeHtml(Q({
         en: 'Download Offline Single HTML ⬇',
         dev: 'ऑफ़लाइन एकल-सञ्चिका ⬇',
         hi: 'ऑफ़लाइन सिंगल HTML डाउनलोड करें ⬇',
@@ -1255,7 +1290,7 @@ function renderBrowse() {
         <button type="button" class="lr-pill-btn lr-next-primary" onclick="setView('reader', 1)">${escapeHtml(Q({ en: 'Start Lesson 1 →', dev: 'प्रथमं पाठं पठतु →', hi: 'पाठ १ शुरू करें →', kn: 'ಪಾಠ ೧ ಪ್ರಾರಂಭಿಸಿ →' }))}</button>
         <button type="button" class="lr-jump-btn" onclick="setView('learn')">${escapeHtml(Q({ en: '7-Step Visual Guide', dev: '७-सोपान-शिक्षणम्', hi: '७-चरणीय गाइड', kn: '೭-ಹಂತದ ಮಾರ್ಗದರ್ಶಿ' }))}</button>
         <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">? ${escapeHtml(Q({ en: 'Grammar Terms (63)', dev: 'परिभाषाकोशः (६३)', hi: 'व्याकरण शब्दकोश (६३)', kn: 'ವ್ಯಾಕರಣ ಪದಕೋಶ (೬೩)' }))}</button>
-        ${!isStandaloneOffline() ? `<a class="lr-jump-btn" href="Samskrita_Prathamadarsa_Offline.html" download="Samskrita_Prathamadarsa_Offline.html">⬇ ${escapeHtml(Q({ en: 'Offline Single HTML', dev: 'ऑफ़लाइन एकल-HTML', hi: 'ऑफ़लाइन HTML', kn: 'ಆಫ್‌ಲೈನ್ HTML' }))}</a>` : ''}
+        ${!isStandaloneOffline() ? `<button type="button" class="lr-jump-btn" onclick="downloadOfflineHtml(event)">⬇ ${escapeHtml(Q({ en: 'Save Offline HTML', dev: 'ऑफ़लाइन HTML रक्षतु', hi: 'ऑफ़लाइन HTML सेव करें', kn: 'ಆಫ್‌ಲೈನ್ HTML ಉಳಿಸಿ' }))}</button>` : ''}
       </div>
     </div>
     ${unitsHtml || `<div class="gr-info-card">${escapeHtml(Q({ en: 'No matching lessons found.', dev: 'न कोऽपि पाठः प्राप्तः।', hi: 'कोई पाठ नहीं मिला।', kn: 'ಯಾವುದೇ ಪಾಠ ಸಿಗಲಿಲ್ಲ.' }))}</div>`}
@@ -1985,6 +2020,12 @@ document.addEventListener('keydown', e => {
   }
   if (term) openGrammarTerm(term);
 })();
+
+if (!isStandaloneOffline() && typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' && location.protocol && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
