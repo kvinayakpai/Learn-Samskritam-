@@ -671,19 +671,19 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
     <span class="crumb" id="brand-crumb">K. L. V. Sastri</span>
   </div>
   <div class="lang" id="lang-tabs">
-    <button data-lang="en" class="on">EN</button>
-    <button data-lang="dev">देव</button>
-    <button data-lang="hi">हिंदी</button>
-    <button data-lang="kn">ಕನ್ನಡ</button>
+    <button type="button" data-lang="en" class="on" onclick="setLang('en')">EN</button>
+    <button type="button" data-lang="dev" onclick="setLang('dev')">देव</button>
+    <button type="button" data-lang="hi" onclick="setLang('hi')">हिंदी</button>
+    <button type="button" data-lang="kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
   </div>
 </header>
 
 <nav class="subhead" id="view-tabs">
-  <button data-view="browse" class="on">Lessons</button>
-  <button data-view="reader">Reader</button>
-  <button data-view="grammar">Grammar</button>
-  <button data-view="learn">Learn</button>
-  <button data-view="kosa">Kośa &amp; Appendix</button>
+  <button type="button" data-view="browse" class="on" onclick="setView('browse')">Lessons</button>
+  <button type="button" data-view="reader" onclick="setView('reader')">Reader</button>
+  <button type="button" data-view="grammar" onclick="setView('grammar')">Grammar</button>
+  <button type="button" data-view="learn" onclick="setView('learn')">Learn</button>
+  <button type="button" data-view="kosa" onclick="setView('kosa')">Kośa &amp; Appendix</button>
 </nav>
 
 <section class="search" id="search-bar">
@@ -691,6 +691,16 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
 </section>
 
 <main>
+  <div id="js-blocked-banner" style="background:#fbf0eb;border:1.5px solid #9e3a1a;border-radius:11px;padding:14px 16px;margin-bottom:14px;color:#1f1a13;font-size:13.5px;line-height:1.6">
+    <strong style="color:#9e3a1a;display:block;font-size:15px;margin-bottom:6px">Open this file in a Web Browser (Chrome, Safari, Firefox, or Edge) to enable clicks</strong>
+    Your current file previewer has <strong>JavaScript disabled</strong>, so buttons and tabs cannot respond here (this happens in <em>Android HTML Viewer</em>, <em>iPhone Files / QuickLook</em>, <em>WhatsApp / Telegram</em>, <em>Gmail</em>, and <em>Google Drive</em> previews).
+    <ul style="margin:8px 0 0 18px;padding:0">
+      <li><strong>Android:</strong> Tap the ⋮ menu or <em>Open with</em> → choose <strong>Chrome</strong> or <strong>Firefox</strong> (not "HTML Viewer").</li>
+      <li><strong>iPhone / iPad:</strong> iOS Files &amp; WhatsApp preview block JavaScript in local HTML files — open the saved file in a browser app that supports local HTML (or view online at <code>kvinayakpai.github.io/Learn-Samskritam-/</code>).</li>
+      <li><strong>Windows / Mac:</strong> Double-click the downloaded <code>.html</code> file (or right-click → <em>Open With</em> → Chrome / Safari / Edge / Firefox).</li>
+    </ul>
+  </div>
+  <div id="js-error-banner" hidden style="background:#fbe9e7;border:1.5px solid #b71c1c;border-radius:10px;padding:10px 13px;margin-bottom:12px;color:#7f231c;font-size:12.5px"></div>
   <div id="view-browse"></div>
   <div id="view-reader" hidden></div>
   <div id="view-grammar" hidden></div>
@@ -1104,6 +1114,16 @@ function setLang(lang) {
   updateStats();
   if (state.termStack.length) renderGrammarTermModal();
 }
+window.setLang = setLang;
+
+function safeScrollTop(smooth) {
+  try {
+    if (smooth) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else window.scrollTo(0, 0);
+  } catch (_) {
+    try { window.scrollTo(0, 0); } catch (__) {}
+  }
+}
 
 window.setView = function (view, arg) {
   state.view = view;
@@ -1119,7 +1139,7 @@ window.setView = function (view, arg) {
   });
   document.getElementById('search-bar').hidden = (view !== 'browse' && view !== 'kosa');
   renderActiveView();
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  safeScrollTop(false);
 };
 
 function renderActiveView() {
@@ -1246,7 +1266,7 @@ function renderBrowse() {
 window.setReaderLesson = function (id) {
   state.readerLesson = id;
   renderReader();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  safeScrollTop(true);
 };
 window.toggleReaderAllGrammar = function () {
   state.readerShowAllGrammar = !state.readerShowAllGrammar;
@@ -1921,12 +1941,19 @@ function renderKosa() {
 }
 
 /* ===================== INIT & EVENT WIRING ===================== */
-document.querySelectorAll('#lang-tabs button').forEach(btn => {
-  btn.addEventListener('click', () => setLang(btn.dataset.lang));
+(function dismissJsBlockedBanner() {
+  const b = document.getElementById('js-blocked-banner');
+  if (b && b.parentNode) b.parentNode.removeChild(b);
+})();
+
+window.addEventListener('error', function (ev) {
+  const eb = document.getElementById('js-error-banner');
+  if (eb) {
+    eb.hidden = false;
+    eb.textContent = 'Viewer script notice: ' + (ev && ev.message ? ev.message : 'Unexpected error');
+  }
 });
-document.querySelectorAll('#view-tabs button').forEach(btn => {
-  btn.addEventListener('click', () => setView(btn.dataset.view));
-});
+
 document.getElementById('q').addEventListener('input', e => {
   state.q = e.target.value;
   renderActiveView();
@@ -1937,18 +1964,21 @@ document.addEventListener('keydown', e => {
 
 // URL query parameter support (?view=learn, ?view=grammar&key=1.1, ?lang=kn, ?term=subanta)
 (function initFromUrl() {
-  const sp = new URLSearchParams(location.search);
-  const lang = sp.get('lang');
-  const view = sp.get('view');
-  const key = sp.get('key');
-  const term = sp.get('term');
-  const lesson = parseInt(sp.get('lesson') || '0', 10);
-  if (lang && ['en','dev','hi','kn'].includes(lang)) state.lang = lang;
-  if (key && window.PRATHAMADARSA_GRAMMAR[key]) {
-    state.grammarKey = key;
-    state.grammarLesson = parseInt(key.split('.')[0], 10) || 1;
-  }
-  if (lesson && window.PRATHAMADARSA_LESSONS[lesson]) state.readerLesson = lesson;
+  let view = null, term = null;
+  try {
+    const sp = new URLSearchParams(location.search || '');
+    const lang = sp.get('lang');
+    view = sp.get('view');
+    const key = sp.get('key');
+    term = sp.get('term');
+    const lesson = parseInt(sp.get('lesson') || '0', 10);
+    if (lang && ['en','dev','hi','kn'].includes(lang)) state.lang = lang;
+    if (key && window.PRATHAMADARSA_GRAMMAR[key]) {
+      state.grammarKey = key;
+      state.grammarLesson = parseInt(key.split('.')[0], 10) || 1;
+    }
+    if (lesson && window.PRATHAMADARSA_LESSONS[lesson]) state.readerLesson = lesson;
+  } catch (_) {}
   setLang(state.lang);
   if (view && ['browse','reader','grammar','learn','kosa'].includes(view)) {
     setView(view);

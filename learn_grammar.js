@@ -15,7 +15,7 @@
   window.setLearnStep = function (step) {
     learnState.step = step;
     renderLearn();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
   };
   window.setLearnPipelineStage = function (stage) {
     learnState.pipelineStage = stage;
