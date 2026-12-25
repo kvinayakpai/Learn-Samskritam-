@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 JS_FILES = (
     ["data/syllabus.js"]
     + [f"data/lesson_{i:02d}.js" for i in range(1, 36)]
-    + ["word_charts.js", "learn_grammar.js"]
+    + ["grammar_terms.js", "word_charts.js", "learn_grammar.js"]
 )
 
 NODE_CHECK = r"""
@@ -31,6 +31,7 @@ const lessons = ctx.PRATHAMADARSA_LESSONS || {};
 const lids = Object.keys(lessons).map(Number).sort((a,b) => a - b);
 if (lids.length !== 35) errors.push('Expected all 35 analyzed lessons, got ' + lids.length);
 
+const sentenceKeys = new Set();
 let totalSentences = 0, totalWords = 0, totalSandhis = 0, totalSamasas = 0, totalGloss = 0, totalIllus = 0;
 for (let lid = 1; lid <= 35; lid++) {
   const L = lessons[lid];
@@ -50,6 +51,7 @@ for (let lid = 1; lid <= 35; lid++) {
   }
   for (const s of (L.sentences || [])) {
     totalSentences++;
+    if (s.key) sentenceKeys.add(s.key);
     if (!s.key || !s.dev || !s.iast || !s.padaccheda || !s.anvaya) {
       errors.push(`Lesson ${lid} sentence ${s.key}: missing core fields`);
     }
@@ -82,6 +84,24 @@ for (let lid = 1; lid <= 35; lid++) {
 }
 if (typeof ctx.buildWordChartHtml !== 'function') errors.push('word_charts.js failed to register buildWordChartHtml');
 if (typeof ctx.renderLearn !== 'function') errors.push('learn_grammar.js failed to register renderLearn');
+if (!Array.isArray(ctx.GRAMMAR_TERMS) || ctx.GRAMMAR_TERMS.length < 35) {
+  errors.push('grammar_terms.js missing or too few GRAMMAR_TERMS');
+}
+if (typeof ctx.resolveGrammarTermId !== 'function') errors.push('grammar_terms.js failed to register resolveGrammarTermId');
+const termById = ctx.GRAMMAR_TERMS_BY_ID || {};
+for (const t of (ctx.GRAMMAR_TERMS || [])) {
+  for (const field of ['title', 'etymology', 'plain', 'howToSpot']) {
+    for (const lang of ['en', 'dev', 'hi', 'kn']) {
+      if (!t[field] || !t[field][lang]) errors.push(`Term ${t.id}: missing ${field}.${lang}`);
+    }
+  }
+  for (const r of (t.related || [])) {
+    if (!termById[r]) errors.push(`Term ${t.id}: invalid related term ${r}`);
+  }
+  for (const ex of (t.examples || [])) {
+    if (!sentenceKeys.has(ex.key)) errors.push(`Term ${t.id}: invalid example key ${ex.key}`);
+  }
+}
 
 console.log(JSON.stringify({
   ok: errors.length === 0,
@@ -92,6 +112,7 @@ console.log(JSON.stringify({
   totalSandhis,
   totalSamasas,
   totalGloss,
+  grammarTerms: (ctx.GRAMMAR_TERMS || []).length,
   errorCount: errors.length,
   errors: errors.slice(0, 40),
 }, null, 2));

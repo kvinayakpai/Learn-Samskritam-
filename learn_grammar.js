@@ -241,17 +241,17 @@
       <h2 class="lr-h2">${escapeHtml(T({ en: 'Every Sanskrit Word Belongs to 1 of 3 Color Families', dev: 'संस्कृते सर्वे शब्दाः त्रिषु वर्गेषु अन्तर्भवन्ति', hi: 'संस्कृत का हर शब्द इन ३ रंग-वर्गों में से एक है', kn: 'ಸಂಸ್ಕೃತದ ಪ್ರತಿ ಪದವೂ ಈ ೩ ವರ್ಗಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ' }))}</h2>
       <div class="lr-grid-3">
         <div class="lr-family-card subanta">
-          <div class="lr-fam-head"><span class="lr-fam-badge subanta">${escapeHtml(T({ en: '1. SUBANTA (Blue)', dev: '१. सुबन्तम्', hi: '१. सुबंत (नीला)', kn: '೧. ಸುಬಂತ (ನೀಲಿ)' }))}</span><span class="lr-fam-sub">${escapeHtml(T({ en: 'Nouns · Pronouns · Adjectives', dev: 'नाम · सर्वनाम · विशेषणम्', hi: 'संज्ञा · सर्वनाम · विशेषण', kn: 'ನಾಮ · ಸರ್ವನಾಮ · ವಿಶೇಷಣ' }))}</span></div>
+          <div class="lr-fam-head"><span class="lr-fam-badge subanta gt-clickable" onclick="openGrammarTerm('subanta', event)">${escapeHtml(T({ en: '1. SUBANTA (Blue)', dev: '१. सुबन्तम्', hi: '१. सुबंत (नीला)', kn: '೧. ಸುಬಂತ (ನೀಲಿ)' }))}<span class="gt-qmark">?</span></span><span class="lr-fam-sub">${escapeHtml(T({ en: 'Nouns · Pronouns · Adjectives', dev: 'नाम · सर्वनाम · विशेषणम्', hi: 'संज्ञा · सर्वनाम · विशेषण', kn: 'ನಾಮ · ಸರ್ವನಾಮ · ವಿಶೇಷಣ' }))}</span></div>
           <p>${escapeHtml(T({ en: 'Changes endings for 8 cases (Vibhakti) and 3 numbers (Sg/Du/Pl).', dev: 'विभक्त्या वचनेन च रूपं परिवर्तते ।', hi: 'विभक्ति और वचन के अनुसार रूप बदलते हैं ।', kn: 'ವಿಭಕ್ತಿ ಮತ್ತು ವಚನಕ್ಕೆ ತಕ್ಕಂತೆ ರೂಪ ಬದಲಾಗುತ್ತದೆ.' }))}</p>
           <div class="lr-ex-list"><span>${escapeHtml(skt('सूर्यः, बालाः, गौः, रामम्', 'sūryaḥ, bālāḥ, gauḥ, rāmam'))}</span></div>
         </div>
         <div class="lr-family-card tinganta">
-          <div class="lr-fam-head"><span class="lr-fam-badge tinganta">${escapeHtml(T({ en: '2. TIṄANTA (Rust)', dev: '२. तिङन्तम्', hi: '२. तिङंत (गेरुआ)', kn: '೨. ತಿಙಂತ (ಕೆಂಪು)' }))}</span><span class="lr-fam-sub">${escapeHtml(T({ en: 'Finite Verbs (Action Engines)', dev: 'क्रियापदानि', hi: 'क्रियापद (काल, पुरुष, वचन)', kn: 'ಕ್ರಿಯಾಪದಗಳು' }))}</span></div>
+          <div class="lr-fam-head"><span class="lr-fam-badge tinganta gt-clickable" onclick="openGrammarTerm('tinganta', event)">${escapeHtml(T({ en: '2. TIṄANTA (Rust)', dev: '२. तिङन्तम्', hi: '२. तिङंत (गेरुआ)', kn: '೨. ತಿಙಂತ (ಕೆಂಪು)' }))}<span class="gt-qmark">?</span></span><span class="lr-fam-sub">${escapeHtml(T({ en: 'Finite Verbs (Action Engines)', dev: 'क्रियापदानि', hi: 'क्रियापद (काल, पुरुष, वचन)', kn: 'ಕ್ರಿಯಾಪದಗಳು' }))}</span></div>
           <p>${escapeHtml(T({ en: 'Carries Tense/Mood (Lakāra), Person (Puruṣa), Number, and Voice.', dev: 'लकारं, पुरुषं, वचनं, वाच्यं च बोधयति ।', hi: 'काल/लकार, पुरुष, वचन और वाच्य बताती है ।', kn: 'ಲಕಾರ, ಪುರುಷ, ವಚನ ಮತ್ತು ವಾಚ್ಯವನ್ನು ತಿಳಿಸುತ್ತದೆ.' }))}</p>
           <div class="lr-ex-list"><span>${escapeHtml(skt('उदयते, अनयत्, दोग्धि, रक्षतु', 'udayate, anayat, dogdhi, rakṣatu'))}</span></div>
         </div>
         <div class="lr-family-card avyaya">
-          <div class="lr-fam-head"><span class="lr-fam-badge avyaya">${escapeHtml(T({ en: '3. AVYAYA (Green)', dev: '३. अव्ययम्', hi: '३. अव्यय (हरा)', kn: '೩. ಅವ್ಯಯ (ಹಸಿರು)' }))}</span><span class="lr-fam-sub">${escapeHtml(T({ en: 'Indeclinables · Gerunds · Infinitives', dev: 'निपाताः · क्त्वा/ल्यप् · तुमुन्', hi: 'अविकारी · पूर्वक्रिया · तुमुन्', kn: 'ಅವಿಕಾರಿ · ಕ್ತ್ವಾ/ಲ್ಯಪ್ · ತುಮುನ್' }))}</span></div>
+          <div class="lr-fam-head"><span class="lr-fam-badge avyaya gt-clickable" onclick="openGrammarTerm('avyaya', event)">${escapeHtml(T({ en: '3. AVYAYA (Green)', dev: '३. अव्ययम्', hi: '३. अव्यय (हरा)', kn: '೩. ಅವ್ಯಯ (ಹಸಿರು)' }))}<span class="gt-qmark">?</span></span><span class="lr-fam-sub">${escapeHtml(T({ en: 'Indeclinables · Gerunds · Infinitives', dev: 'निपाताः · क्त्वा/ल्यप् · तुमुन्', hi: 'अविकारी · पूर्वक्रिया · तुमुन्', kn: 'ಅವಿಕಾರಿ · ಕ್ತ್ವಾ/ಲ್ಯಪ್ · ತುಮುನ್' }))}</span></div>
           <p>${escapeHtml(T({ en: 'Never changes! Learn it once and spot it everywhere.', dev: 'कदापि न विक्रियते — सर्वत्र समानम् ।', hi: 'कभी रूप नहीं बदलते — एक बार सीखें, हर जगह पहचानें ।', kn: 'ಎಂದಿಗೂ ಬದಲಾಗುವುದಿಲ್ಲ — ಒಮ್ಮೆ ಕಲಿತರೆ ಸಾಕು.' }))}</p>
           <div class="lr-ex-list"><span>${escapeHtml(skt('च, अपि, प्रबुध्य, श्रुत्वा, कर्तुम्', 'ca, api, prabudhya, śrutvā, kartum'))}</span></div>
         </div>
@@ -274,21 +274,21 @@
   /* ===================== STEP 3: 8 VIBHAKTIS & AGREEMENT ===================== */
   function renderStep3() {
     const vibs = [
-      { n: 1, name: 'प्रथमा · Subject (Who?)', ex: 'सूर्यः उदयते', gloss: { en: 'the Sun rises', dev: 'सूर्यः कर्ता', hi: 'सूर्य (कर्ता)', kn: 'ಸೂರ್ಯನು (ಕರ್ತೃ)' }, key: '1.1' },
-      { n: 2, name: 'द्वितीया · Object (Whom/What?)', ex: 'गां पयो दोग्धि', gloss: { en: 'milks milk from the cow', dev: 'द्विकर्मकम्', hi: 'गाय से दूध (कर्म)', kn: 'ಹಸುವಿನಿಂದ ಹಾಲನ್ನು (ಕರ್ಮ)' }, key: '3.1' },
-      { n: 3, name: 'तृतीया · Instrument (By/With)', ex: 'सूर्यस्य भासा', gloss: { en: 'by the light of the Sun', dev: 'करणम् (भासा)', hi: 'प्रकाश से (करण)', kn: 'ಬೆಳಕಿನಿಂದ (ಕರಣ)' }, key: '1.7' },
-      { n: 4, name: 'चतुर्थी · Recipient (To/For)', ex: 'कोसलेन्द्राय मङ्गलम्', gloss: { en: 'auspiciousness to Śrī Rāma', dev: 'सम्प्रदानम्', hi: 'कोसलनरेश को', kn: 'ಕೋಸಲೇಂದ್ರನಿಗೆ' }, key: '5.8' },
-      { n: 5, name: 'पञ्चमी · Source (From/Than)', ex: 'पङ्कात् निरगच्छत्', gloss: { en: 'came out from the mud', dev: 'अपादानम्', hi: 'कीचड़ से (अपादान)', kn: 'ಕೆಸರಿನಿಂದ (ಅಪಾದಾನ)' }, key: '2.5' },
-      { n: 6, name: 'षष्ठी · Relation (Of)', ex: 'शकटस्य चक्रम्', gloss: { en: 'wheel of the cart', dev: 'सम्बन्धः', hi: 'गाड़ी का पहिया', kn: 'ಬಂಡಿಯ ಚಕ್ರ' }, key: '2.2' },
-      { n: 7, name: 'सप्तमी · Location (In/At)', ex: 'पूर्वस्यां दिशि', gloss: { en: 'in the eastern direction', dev: 'अधिकरणम्', hi: 'पूर्व दिशा में', kn: 'ಪೂರ್ವ ದಿಕ್ಕಿನಲ್ಲಿ' }, key: '1.1' },
-      { n: 8, name: 'सम्बोधनम् · Calling (O!)', ex: 'भो मूढ!', gloss: { en: 'O fool!', dev: 'सम्बोधनम्', hi: 'अरे मूर्ख!', kn: 'ಎಲೈ ಮೂಢನೇ!' }, key: '2.4' },
+      { n: 1, tid: 'prathama', name: 'प्रथमा · Subject (Who?)', ex: 'सूर्यः उदयते', gloss: { en: 'the Sun rises', dev: 'सूर्यः कर्ता', hi: 'सूर्य (कर्ता)', kn: 'ಸೂರ್ಯನು (ಕರ್ತೃ)' }, key: '1.1' },
+      { n: 2, tid: 'dvitiya', name: 'द्वितीया · Object (Whom/What?)', ex: 'गां पयो दोग्धि', gloss: { en: 'milks milk from the cow', dev: 'द्विकर्मकम्', hi: 'गाय से दूध (कर्म)', kn: 'ಹಸುವಿನಿಂದ ಹಾಲನ್ನು (ಕರ್ಮ)' }, key: '3.1' },
+      { n: 3, tid: 'trtiya', name: 'तृतीया · Instrument (By/With)', ex: 'सूर्यस्य भासा', gloss: { en: 'by the light of the Sun', dev: 'करणम् (भासा)', hi: 'प्रकाश से (करण)', kn: 'ಬೆಳಕಿನಿಂದ (ಕರಣ)' }, key: '1.7' },
+      { n: 4, tid: 'caturthi', name: 'चतुर्थी · Recipient (To/For)', ex: 'कोसलेन्द्राय मङ्गलम्', gloss: { en: 'auspiciousness to Śrī Rāma', dev: 'सम्प्रदानम्', hi: 'कोसलनरेश को', kn: 'ಕೋಸಲೇಂದ್ರನಿಗೆ' }, key: '5.8' },
+      { n: 5, tid: 'pancami', name: 'पञ्चमी · Source (From/Than)', ex: 'पङ्कात् निरगच्छत्', gloss: { en: 'came out from the mud', dev: 'अपादानम्', hi: 'कीचड़ से (अपादान)', kn: 'ಕೆಸರಿನಿಂದ (ಅಪಾದಾನ)' }, key: '2.5' },
+      { n: 6, tid: 'sasthi', name: 'षष्ठी · Relation (Of)', ex: 'शकटस्य चक्रम्', gloss: { en: 'wheel of the cart', dev: 'सम्बन्धः', hi: 'गाड़ी का पहिया', kn: 'ಬಂಡಿಯ ಚಕ್ರ' }, key: '2.2' },
+      { n: 7, tid: 'saptami', name: 'सप्तमी · Location (In/At)', ex: 'पूर्वस्यां दिशि', gloss: { en: 'in the eastern direction', dev: 'अधिकरणम्', hi: 'पूर्व दिशा में', kn: 'ಪೂರ್ವ ದಿಕ್ಕಿನಲ್ಲಿ' }, key: '1.1' },
+      { n: 8, tid: 'sambodhana', name: 'सम्बोधनम् · Calling (O!)', ex: 'भो मूढ!', gloss: { en: 'O fool!', dev: 'सम्बोधनम्', hi: 'अरे मूर्ख!', kn: 'ಎಲೈ ಮೂಢನೇ!' }, key: '2.4' },
     ];
     return `<section class="lr-card">
       <div class="lr-step-kicker">${escapeHtml(T({ en: 'STEP 3 OF 7 · 8 VIBHAKTIS + APPENDIX §1', dev: 'सोपानम् ३ / ७ · अष्ट विभक्तयः', hi: 'चरण ३ / ७ · ८ विभक्तियाँ और विशेषण-मेल', kn: 'ಹಂತ ೩ / ೭ · ೮ ವಿಭಕ್ತಿಗಳು ಮತ್ತು ವಿಶೇಷಣ ಹೊಂದಾಣಿಕೆ' }))}</div>
-      <h2 class="lr-h2">${escapeHtml(T({ en: 'The 8 Vibhakti Roles (Real Examples from Prathamādarśa)', dev: 'अष्ट विभक्तिपात्राणि (प्रथमादर्श-उदाहरणानि)', hi: 'संस्कृत की ८ विभक्तियाँ (प्रथमादर्श के उदाहरणों से)', kn: '೮ ವಿಭಕ್ತಿ ಪಾತ್ರಗಳು (ಪ್ರಥಮಾದರ್ಶದ ಉದಾಹರಣೆಗಳು)' }))}</h2>
+      <h2 class="lr-h2">${escapeHtml(T({ en: 'The 8 Vibhakti Roles (tap any case name to drill deeper)', dev: 'अष्ट विभक्तिपात्राणि (प्रथमादर्श-उदाहरणानि)', hi: 'संस्कृत की ८ विभक्तियाँ (किसी भी विभक्ति पर क्लिक कर विस्तार देखें)', kn: '೮ ವಿಭಕ್ತಿ ಪಾತ್ರಗಳು (ವಿವರ ನೋಡಲು ವಿಭಕ್ತಿ ಹೆಸರನ್ನು ಒತ್ತಿ)' }))}</h2>
       <div class="lr-grid-4">
         ${vibs.map(v => `<div class="lr-vib-card">
-          <div class="lr-vib-top"><span class="lr-vib-num">${escapeHtml(fmtNum(v.n))}</span><strong>${escapeHtml(state.lang === 'kn' ? devToKn(v.name.split('·')[0]) : v.name)}</strong></div>
+          <div class="lr-vib-top"><span class="lr-vib-num">${escapeHtml(fmtNum(v.n))}</span><button type="button" class="gt-inline" style="font-weight:700;text-align:left" onclick="openGrammarTerm('${v.tid}', event)"><span>${escapeHtml(state.lang === 'kn' ? devToKn(v.name.split('·')[0]) : v.name)}</span><span class="gt-qmark">?</span></button></div>
           <div class="lr-vib-word">${escapeHtml(sktMain(v.ex))}</div>
           <div class="lr-vib-gloss">${escapeHtml(T(v.gloss))}</div>
           <div class="lr-vib-foot">${refBadge(v.key)}</div>
@@ -304,20 +304,20 @@
   /* ===================== STEP 4: VERBS, CAUSALS & VOICES ===================== */
   function renderStep4() {
     const verbs = [
-      { key: '1.3', pieces: [{ l: 'Upasarga', v: 'प्र', c: 'b0' }, { l: 'Dhātu', v: 'बुध्', c: 'b1' }, { l: 'Causal (णिच्)', v: 'अय् (बोधय्)', c: 'b2' }, { l: '3rd Sg', v: 'ति', c: 'b3' }], res: 'प्रबोधयति', mean: { en: 'awakens (Ṇijanta causal)', dev: 'जागरयति (णिजन्तम्)', hi: 'जगाता है (णिजन्त)', kn: 'ಎಚ್ಚರಿಸುತ್ತಾನೆ (ಣಿಜಂತ)' } },
-      { key: '2.5', pieces: [{ l: 'Upasarga', v: 'निर्', c: 'b0' }, { l: 'Past Augment', v: 'अ', c: 'b2' }, { l: 'Dhātu', v: 'गम् → गच्छ्', c: 'b1' }, { l: 'Past 3rd Sg', v: 'त्', c: 'b3' }], res: 'निरगच्छत्', mean: { en: 'came out (Laṅ past with prefix)', dev: 'बहिः आगतम् (लङ्)', hi: 'बाहर निकल आई (लङ्)', kn: 'ಹೊರಬಂದಿತು (ಲಙ್ ಭೂತಕಾಲ)' } },
-      { key: '3.3', pieces: [{ l: 'Dhātu', v: 'ग्रह् → गृह्', c: 'b1' }, { l: 'Passive (यक्)', v: 'य', c: 'b2' }, { l: 'Ātmanepada', v: 'ते', c: 'b3' }], res: 'गृह्यते', mean: { en: 'is obtained (Karmaṇi passive)', dev: 'लभ्यते (कर्मणि प्रयोगः)', hi: 'लिया जाता है (कर्मवाच्य)', kn: 'ತೆಗೆಯಲ್ಪಡುತ್ತದೆ (ಕರ್ಮಣಿ)' } },
-      { key: '5.7', pieces: [{ l: 'Dhātu', v: 'रक्ष्', c: 'b1' }, { l: 'Gaṇa (1st)', v: 'अ', c: 'b2' }, { l: 'Imperative 3rd Sg', v: 'तु', c: 'b3' }], res: 'रक्षतु', mean: { en: 'may He protect! (Loṭ prayer)', dev: 'पालयतु (लोट् प्रार्थना)', hi: 'रक्षा करें! (लोट्)', kn: 'ರಕ್ಷಿಸಲಿ! (ಲೋಟ್ ಪ್ರಾರ್ಥನೆ)' } },
+      { key: '1.3', pieces: [{ l: 'Upasarga', tid: 'upasarga', v: 'प्र', c: 'b0' }, { l: 'Dhātu', tid: 'dhatu', v: 'बुध्', c: 'b1' }, { l: 'Causal (णिच्)', tid: 'nijanta', v: 'अय् (बोधय्)', c: 'b2' }, { l: '3rd Sg', tid: 'purusha', v: 'ति', c: 'b3' }], res: 'प्रबोधयति', resTid: 'nijanta', mean: { en: 'awakens (Ṇijanta causal)', dev: 'जागरयति (णिजन्तम्)', hi: 'जगाता है (णिजन्त)', kn: 'ಎಚ್ಚರಿಸುತ್ತಾನೆ (ಣಿಜಂತ)' } },
+      { key: '2.5', pieces: [{ l: 'Upasarga', tid: 'upasarga', v: 'निर्', c: 'b0' }, { l: 'Past Augment', tid: 'lang', v: 'अ', c: 'b2' }, { l: 'Dhātu', tid: 'dhatu', v: 'गम् → गच्छ्', c: 'b1' }, { l: 'Past 3rd Sg', tid: 'lang', v: 'त्', c: 'b3' }], res: 'निरगच्छत्', resTid: 'lang', mean: { en: 'came out (Laṅ past with prefix)', dev: 'बहिः आगतम् (लङ्)', hi: 'बाहर निकल आई (लङ्)', kn: 'ಹೊರಬಂದಿತು (ಲಙ್ ಭೂತಕಾಲ)' } },
+      { key: '3.3', pieces: [{ l: 'Dhātu', tid: 'dhatu', v: 'ग्रह् → गृह्', c: 'b1' }, { l: 'Passive (यक्)', tid: 'karmani', v: 'य', c: 'b2' }, { l: 'Ātmanepada', tid: 'pada', v: 'ते', c: 'b3' }], res: 'गृह्यते', resTid: 'karmani', mean: { en: 'is obtained (Karmaṇi passive)', dev: 'लभ्यते (कर्मणि प्रयोगः)', hi: 'लिया जाता है (कर्मवाच्य)', kn: 'ತೆಗೆಯಲ್ಪಡುತ್ತದೆ (ಕರ್ಮಣಿ)' } },
+      { key: '5.7', pieces: [{ l: 'Dhātu', tid: 'dhatu', v: 'रक्ष्', c: 'b1' }, { l: 'Gaṇa (1st)', tid: 'gana', v: 'अ', c: 'b2' }, { l: 'Imperative 3rd Sg', tid: 'lot', v: 'तु', c: 'b3' }], res: 'रक्षतु', resTid: 'lot', mean: { en: 'may He protect! (Loṭ prayer)', dev: 'पालयतु (लोट् प्रार्थना)', hi: 'रक्षा करें! (लोट्)', kn: 'ರಕ್ಷಿಸಲಿ! (ಲೋಟ್ ಪ್ರಾರ್ಥನೆ)' } },
     ];
     return `<section class="lr-card">
       <div class="lr-step-kicker">${escapeHtml(T({ en: 'STEP 4 OF 7 · VERB ANATOMY, CAUSALS & PASSIVE', dev: 'सोपानम् ४ / ७ · क्रियापद-रचना', hi: 'चरण ४ / ७ · क्रियापद, णिजन्त व कर्मवाच्य', kn: 'ಹಂತ ೪ / ೭ · ಕ್ರಿಯಾಪದ, ಣಿಜಂತ ಮತ್ತು ಕರ್ಮಣಿ' }))}</div>
-      <h2 class="lr-h2">${escapeHtml(T({ en: 'Build Any Sanskrit Verb Like Lego Blocks', dev: 'धातु-प्रत्यय-संयोजनेन क्रियापदरचना', hi: 'क्रियापद की रचना: उपसर्ग + धातु + प्रत्यय', kn: 'ಕ್ರಿಯಾಪದ ರಚನೆ: ಉಪಸರ್ಗ + ಧಾತು + ಪ್ರತ್ಯಯ' }))}</h2>
+      <h2 class="lr-h2">${escapeHtml(T({ en: 'Build Any Sanskrit Verb Like Lego Blocks (tap any block to drill in)', dev: 'धातु-प्रत्यय-संयोजनेन क्रियापदरचना', hi: 'क्रियापद की रचना: उपसर्ग + धातु + प्रत्यय (अर्थ जानने के लिए क्लिक करें)', kn: 'ಕ್ರಿಯಾಪದ ರಚನೆ: ಉಪಸರ್ಗ + ಧಾತು + ಪ್ರತ್ಯಯ (ವಿವರಕ್ಕೆ ಬ್ಲಾಕ್ ಒತ್ತಿ)' }))}</h2>
       <div class="lr-verb-stack">
         ${verbs.map(v => `<div class="lr-verb-row">
           <div class="lr-verb-pieces">
-            ${v.pieces.map((p, i) => `<div class="lr-lego ${p.c}"><span class="lr-lego-lbl">${escapeHtml(p.l)}</span><strong>${escapeHtml(sktMain(p.v))}</strong></div>${i < v.pieces.length - 1 ? '<span class="lr-plus">+</span>' : ''}`).join('')}
+            ${v.pieces.map((p, i) => `<div class="lr-lego ${p.c} gt-clickable" onclick="openGrammarTerm('${p.tid}', event)"><span class="lr-lego-lbl">${escapeHtml(p.l)} ?</span><strong>${escapeHtml(sktMain(p.v))}</strong></div>${i < v.pieces.length - 1 ? '<span class="lr-plus">+</span>' : ''}`).join('')}
             <span class="lr-arrow">=</span>
-            <div class="lr-lego result"><span class="lr-lego-lbl">${escapeHtml(T(v.mean))}</span><strong>${escapeHtml(sktMain(v.res))}</strong></div>
+            <div class="lr-lego result gt-clickable" onclick="openGrammarTerm('${v.resTid}', event)"><span class="lr-lego-lbl">${escapeHtml(T(v.mean))}</span><strong>${escapeHtml(sktMain(v.res))}</strong></div>
           </div>
           <div class="lr-verb-act">${refBtn(v.key, -1)}</div>
         </div>`).join('')}
@@ -332,21 +332,21 @@
   /* ===================== STEP 5: SANDHI MATH ===================== */
   function renderStep5() {
     const cards = [
-      { badge: 'L1 · अः + non-अ → अ', eq: 'सूर्यः + उदयते = सूर्य उदयते', note: 'Visarga-lopa before dissimilar vowel', key: '1.1' },
-      { badge: 'L2 · ए/ओ + अ → एऽ/ओऽ', eq: 'कृते + अहम् = कृतेऽहम्', note: 'Akāra-lopa (Avagraha ऽ)', key: '2.4' },
-      { badge: 'L2 · अः + अ → ओऽ', eq: 'सः + अवदत् = सोऽवदत्', note: 'Visarga Utva + Avagraha', key: '4.2' },
-      { badge: 'L3 · आः + voiced → आ', eq: 'भारतीयाः + जनाः = भारतीया जनाः', note: 'Ākārāt-para Visarga-lopa', key: '3.4' },
-      { badge: 'L4 · अः + voiced → ओ', eq: 'इतः + गच्छति = इतो गच्छति', note: 'Visarga Utva before soft consonant', key: '4.1' },
-      { badge: 'L5 · इ/उः + voiced → र्', eq: 'प्रापुः + जनाः = प्रापुर्जनाः', note: 'Visarga-repha (ः → र्)', key: '5.2' },
-      { badge: 'Vowel · अ + उ → ओ', eq: 'सूर्य + उदयात् = सूर्योदयात्', note: 'Guṇa Sandhi (आद्गुणः)', key: '1.4' },
-      { badge: 'Vowel · इ + आ → या', eq: 'भाण्डानि + आरोप्य = भाण्डान्यारोप्य', note: 'Yaṇ Sandhi (इको यणचि)', key: '2.1' },
+      { badge: 'L1 · अः + non-अ → अ', tid: 'visarga_lopa', eq: 'सूर्यः + उदयते = सूर्य उदयते', note: 'Visarga-lopa before dissimilar vowel', key: '1.1' },
+      { badge: 'L2 · ए/ओ + अ → एऽ/ओऽ', tid: 'purvarupa', eq: 'कृते + अहम् = कृतेऽहम्', note: 'Akāra-lopa (Avagraha ऽ)', key: '2.4' },
+      { badge: 'L2 · अः + अ → ओऽ', tid: 'visarga_utva', eq: 'सः + अवदत् = सोऽवदत्', note: 'Visarga Utva + Avagraha', key: '4.2' },
+      { badge: 'L3 · आः + voiced → आ', tid: 'visarga_lopa', eq: 'भारतीयाः + जनाः = भारतीया जनाः', note: 'Ākārāt-para Visarga-lopa', key: '3.4' },
+      { badge: 'L4 · अः + voiced → ओ', tid: 'visarga_utva', eq: 'इतः + गच्छति = इतो गच्छति', note: 'Visarga Utva before soft consonant', key: '4.1' },
+      { badge: 'L5 · इ/उः + voiced → र्', tid: 'visarga_repha', eq: 'प्रापुः + जनाः = प्रापुर्जनाः', note: 'Visarga-repha (ः → र्)', key: '5.2' },
+      { badge: 'Vowel · अ + उ → ओ', tid: 'guna_sandhi', eq: 'सूर्य + उदयात् = सूर्योदयात्', note: 'Guṇa Sandhi (आद्गुणः)', key: '1.4' },
+      { badge: 'Vowel · इ + आ → या', tid: 'yan_sandhi', eq: 'भाण्डानि + आरोप्य = भाण्डान्यारोप्य', note: 'Yaṇ Sandhi (इको यणचि)', key: '2.1' },
     ];
     return `<section class="lr-card">
       <div class="lr-step-kicker">${escapeHtml(T({ en: 'STEP 5 OF 7 · SANDHI CURRICULUM (LESSONS 1–5)', dev: 'सोपानम् ५ / ७ · सन्धि-सूत्राणि', hi: 'चरण ५ / ७ · संधि के नियम (पाठ १–५)', kn: 'ಹಂತ ೫ / ೭ · ಸಂಧಿ ಸೂತ್ರಗಳು (ಪಾಠ ೧–೫)' }))}</div>
-      <h2 class="lr-h2">${escapeHtml(T({ en: 'All 5 Visarga Sandhis Taught Step-by-Step in Lessons 1–5', dev: 'पाठेषु १–५ पाठिताः प्रमुखाः सन्धयः', hi: 'पाठ १ से ५ में सिखाई गई सभी प्रमुख संधियाँ', kn: 'ಪಾಠ ೧–೫ ರಲ್ಲಿ ಕಲಿಸುವ ಪ್ರಮುಖ ಸಂಧಿಗಳು' }))}</h2>
+      <h2 class="lr-h2">${escapeHtml(T({ en: 'All 5 Visarga Sandhis Taught Step-by-Step (tap any rule badge to drill in)', dev: 'पाठेषु १–५ पाठिताः प्रमुखाः सन्धयः', hi: 'पाठ १ से ५ में सिखाई गई प्रमुख संधियाँ (नियम देखने के लिए बैज पर क्लिक करें)', kn: 'ಪಾಠ ೧–೫ ರಲ್ಲಿ ಕಲಿಸುವ ಪ್ರಮುಖ ಸಂಧಿಗಳು (ವಿವರಕ್ಕೆ ಬ್ಯಾಡ್ಜ್ ಒತ್ತಿ)' }))}</h2>
       <div class="lr-sandhi-grid">
         ${cards.map(c => `<div class="lr-sandhi-card">
-          <span class="lr-formula-badge">${escapeHtml(sktMain(c.badge))}</span>
+          <span class="lr-formula-badge gt-clickable" onclick="openGrammarTerm('${c.tid}', event)">${escapeHtml(sktMain(c.badge))}<span class="gt-qmark">?</span></span>
           <div class="lr-sandhi-eq"><strong>${escapeHtml(sktMain(c.eq))}</strong></div>
           <div class="lr-sandhi-foot"><span>${escapeHtml(c.note)}</span>${refBadge(c.key)}</div>
         </div>`).join('')}
@@ -358,6 +358,7 @@
   function renderStep6() {
     const groups = [
       {
+        tid: 'tatpurusa',
         name: { en: 'Tatpuruṣa (2nd word is boss)', dev: 'तत्पुरुषः (उत्तरपदप्रधानः)', hi: 'तत्पुरुष (दूसरा शब्द प्रधान)', kn: 'ತತ್ಪುರುಷ (ಉತ್ತರಪದ ಪ್ರಧಾನ)' },
         ex: [
           { c: 'सूर्योदयः', v: 'सूर्यस्य उदयः', m: 'rising of the sun', key: '1.4' },
@@ -366,6 +367,7 @@
         ],
       },
       {
+        tid: 'karmadharaya',
         name: { en: 'Karmadhāraya (Adjective + Noun)', dev: 'कर्मधारयः (विशेषण-विशेष्यम्)', hi: 'कर्मधारय (विशेषण + संज्ञा)', kn: 'ಕರ್ಮಧಾರಯ (ವಿಶೇಷಣ + ವಿಶೇಷ್ಯ)' },
         ex: [
           { c: 'प्रत्यक्षदेवता', v: 'प्रत्यक्षा च असौ देवता च', m: 'the visible deity', key: '1.7' },
@@ -373,6 +375,7 @@
         ],
       },
       {
+        tid: 'bahuvrihi',
         name: { en: 'Bahuvrīhi (Points to an outside owner)', dev: 'बहुव्रीहिः (अन्यपदप्रधानः)', hi: 'बहुव्रीहि (किसी तीसरे का बोध)', kn: 'ಬಹುವ್ರೀಹಿ (ಅನ್ಯಪದ ಪ್ರಧಾನ)' },
         ex: [
           { c: 'निर्विघ्ना', v: 'निर्गतानि विघ्नानि यस्याः सा', m: 'obstacle-free (journey)', key: '2.5' },
@@ -380,6 +383,7 @@
         ],
       },
       {
+        tid: 'dvandva',
         name: { en: 'Dvandva ("and") & Avyayībhāva (Indeclinable)', dev: 'द्वन्द्वः अव्ययीभावश्च', hi: 'द्वंद्व (और) तथा अव्ययीभाव', kn: 'ದ್ವಂದ್ವ ಮತ್ತು ಅವ್ಯಯೀಭಾವ' },
         ex: [
           { c: 'स्रग्गन्धाम्बरभूषणैः', v: 'स्रक् + गन्ध + अम्बर + भूषण', m: 'garlands, scent, robes & jewels', key: '5.4' },
@@ -389,10 +393,10 @@
     ];
     return `<section class="lr-card">
       <div class="lr-step-kicker">${escapeHtml(T({ en: 'STEP 6 OF 7 · SAMĀSA COMPOUNDS', dev: 'सोपानम् ६ / ७ · समासपरिचयः', hi: 'चरण ६ / ७ · समास पहचानें', kn: 'ಹಂತ ೬ / ೭ · ಸಮಾಸ ಪರಿಚಯ' }))}</div>
-      <h2 class="lr-h2">${escapeHtml(T({ en: 'Unpacking Sanskrit Compound Words (Samāsa)', dev: 'समासविग्रहस्य चत्वारः प्रमुखाः प्रकाराः', hi: 'समास-विग्रह के ४ प्रमुख प्रकार', kn: 'ಸಮಾಸ ವಿಗ್ರಹದ ೪ ಪ್ರಮುಖ ಪ್ರಕಾರಗಳು' }))}</h2>
+      <h2 class="lr-h2">${escapeHtml(T({ en: 'Unpacking Sanskrit Compound Words (tap any Samāsa type to drill in)', dev: 'समासविग्रहस्य चत्वारः प्रमुखाः प्रकाराः', hi: 'समास-विग्रह के ४ प्रमुख प्रकार (विस्तार के लिए शीर्षक पर क्लिक करें)', kn: 'ಸಮಾಸ ವಿಗ್ರಹದ ೪ ಪ್ರಮುಖ ಪ್ರಕಾರಗಳು (ವಿವರಕ್ಕೆ ಶೀರ್ಷಿಕೆ ಒತ್ತಿ)' }))}</h2>
       <div class="lr-samasa-stack">
         ${groups.map(g => `<div class="lr-samasa-box">
-          <div class="lr-samasa-hd"><strong>${escapeHtml(T(g.name))}</strong></div>
+          <div class="lr-samasa-hd"><button type="button" class="gt-inline" style="font-weight:700" onclick="openGrammarTerm('${g.tid}', event)"><span>${escapeHtml(T(g.name))}</span><span class="gt-qmark">?</span></button></div>
           <div class="lr-sam-ex-grid">
             ${g.ex.map(e => `<div class="lr-sam-ex">
               <div class="lr-sam-eq"><strong>${escapeHtml(sktMain(e.c))}</strong> <span class="lr-arrow">→</span> <span>${escapeHtml(sktMain(e.v))}</span></div>
@@ -505,7 +509,10 @@
           <div class="lr-hero-title">${escapeHtml(T({ en: 'Learn Sanskrit Visually · Saṁskṛta Prathamādarśa', dev: 'दृश्य-संस्कृतव्याकरणम् · संस्कृतप्रथमादर्शः', hi: 'दृश्य संस्कृत व्याकरण · संस्कृतप्रथमादर्शः', kn: 'ದೃಶ್ಯ ಸಂಸ್ಕೃತ ವ್ಯಾಕರಣ · ಸಂಸ್ಕೃತಪ್ರಥಮಾದರ್ಶಃ' }))}</div>
           <div class="lr-hero-sub">${escapeHtml(T({ en: '7 interactive steps built directly from Vidyāsāgara K. L. V. Sastri\'s Reader I & Appendix', dev: 'विद्यासागर-के.एल्.वि.शास्त्रिविरचित-प्रथमादर्शस्य सप्त दृश्यसोपानानि', hi: 'विद्यासागर के. एल. वी. शास्त्री के रीडर-१ और परिशिष्ट पर आधारित ७ संवादात्मक चरण', kn: 'ವಿದ್ಯಾಸಾಗರ ಕೆ. ಎಲ್. ವಿ. ಶಾಸ್ತ್ರಿಗಳ ಪ್ರಥಮಾದರ್ಶ ಆಧಾರಿತ ೭ ಸಂವಾದಾತ್ಮಕ ಹಂತಗಳು' }))}</div>
         </div>
-        <button type="button" class="lr-jump-btn" onclick="setView('grammar')">${escapeHtml(T({ en: 'Open Full Grammar Explorer →', dev: 'पूर्णं व्याकरणं पश्यतु →', hi: 'पूर्ण व्याकरण एक्सप्लोरर →', kn: 'ಪೂರ್ಣ ವ್ಯಾಕರಣ ವಿಭಾಗ ತೆರೆಯಿರಿ →' }))}</button>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">? ${escapeHtml(T({ en: 'Grammar Terms (63)', dev: 'परिभाषाकोशः (६३)', hi: 'व्याकरण शब्द (६३)', kn: 'ವ್ಯಾಕರಣ ಪದಗಳು (೬೩)' }))}</button>
+          <button type="button" class="lr-jump-btn" onclick="setView('grammar')">${escapeHtml(T({ en: 'Open Full Grammar Explorer →', dev: 'पूर्णं व्याकरणं पश्यतु →', hi: 'पूर्ण व्याकरण एक्सप्लोरर →', kn: 'ಪೂರ್ಣ ವ್ಯಾಕರಣ ವಿಭಾಗ ತೆರೆಯಿರಿ →' }))}</button>
+        </div>
       </div>
       <div class="lr-stepper">
         ${STEP_META.map(m => `<button type="button" class="lr-step-pill${step === m.id ? ' active' : ''}" onclick="setLearnStep(${m.id})"><span class="lr-step-n">${escapeHtml(fmtNum(m.id))}</span>${escapeHtml(T(m))}</button>`).join('')}
