@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 JS_FILES = (
     ["data/syllabus.js"]
     + [f"data/lesson_{i:02d}.js" for i in range(1, 36)]
-    + ["grammar_terms.js", "word_charts.js", "learn_grammar.js"]
+    + ["grammar_terms.js", "word_charts.js", "learn_grammar.js", "amarakosha_page.js"]
 )
 
 NODE_CHECK = r"""
@@ -84,6 +84,9 @@ for (let lid = 1; lid <= 35; lid++) {
 }
 if (typeof ctx.buildWordChartHtml !== 'function') errors.push('word_charts.js failed to register buildWordChartHtml');
 if (typeof ctx.renderLearn !== 'function') errors.push('learn_grammar.js failed to register renderLearn');
+if (typeof ctx.renderAmarakoshaPage !== 'function') errors.push('amarakosha_page.js failed to register renderAmarakoshaPage');
+if (typeof ctx.buildLesson16PurvarupaHtml !== 'function') errors.push('amarakosha_page.js failed to register buildLesson16PurvarupaHtml');
+if (typeof ctx.buildLesson16UpasargaHtml !== 'function') errors.push('amarakosha_page.js failed to register buildLesson16UpasargaHtml');
 if (!Array.isArray(ctx.GRAMMAR_TERMS) || ctx.GRAMMAR_TERMS.length < 35) {
   errors.push('grammar_terms.js missing or too few GRAMMAR_TERMS');
 }

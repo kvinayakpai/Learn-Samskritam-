@@ -670,6 +670,135 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
 .gt-dict-more{font-size:11px;font-weight:700;color:var(--rust);white-space:nowrap}
 .gt-dict-title{font-size:12.5px;font-weight:700;color:var(--gr-subanta)}
 .gt-dict-plain{font-size:12px;color:var(--ink-soft);line-height:1.48;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Pūrvarūpa Sandhi Deep Dive & 22 Upasargas Explorer (Lesson 16 + Learn Steps 5–6) */
+.lr-purva-box,.lr-up-box{
+  margin-top:12px;background:#fffaf1;border:1px solid var(--rule);border-radius:11px;padding:12px 13px;
+}
+.lr-purva-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.lr-purva-title{font-size:14.5px;font-weight:700;color:var(--rust)}
+.lr-purva-sub{font-size:12px;color:var(--ink-fade);margin-top:2px}
+.lr-up-verse{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:13.5px;color:var(--ink-soft);margin-top:4px;font-style:italic}
+.lr-purva-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.lr-purva-tab{
+  border:1px solid var(--rule);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+  transition:background .12s,color .12s,border-color .12s;
+}
+.lr-purva-tab:hover{border-color:var(--rust);color:var(--rust)}
+.lr-purva-tab.active{background:var(--rust);border-color:var(--rust);color:#fff}
+.lr-purva-rule{
+  background:#fff;border:1px solid var(--rule-soft);border-left:3.5px solid var(--rust);
+  border-radius:8px;padding:9px 11px;font-size:12.8px;line-height:1.6;color:var(--ink-soft);margin-bottom:10px;
+}
+.lr-purva-rule strong{display:block;color:var(--ink);margin-bottom:4px}
+.lr-purva-chain{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px;
+  padding:7px 9px;background:#fbf4e7;border-radius:8px;
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:14.5px;color:var(--ink);
+}
+.lr-purva-chain small{font-family:inherit;font-size:11px;color:var(--ink-fade)}
+.lr-purva-grid{display:grid;grid-template-columns:1fr;gap:7px}
+@media(min-width:620px){ .lr-purva-grid{grid-template-columns:1fr 1fr} }
+.lr-purva-item{
+  background:#fff;border:1px solid var(--rule-soft);border-radius:9px;padding:8px 10px;
+  text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px;
+  transition:border-color .12s,transform .08s,box-shadow .12s;
+}
+.lr-purva-item:hover{border-color:var(--rust);transform:translateY(-1px);box-shadow:0 2px 8px rgba(31,26,19,0.06)}
+.lr-purva-item.is-l16{border-color:var(--rust);background:#fff6ed}
+.lr-purva-eq{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:14.5px}
+.lr-purva-sp{color:var(--ink-soft)}
+.lr-purva-jd{color:var(--rust);font-weight:700}
+.lr-purva-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px}
+.lr-purva-ref{background:#f3e7d6;color:var(--rust);border-radius:999px;padding:2px 8px;font-weight:700;font-size:11px}
+.lr-purva-go{color:var(--gr-subanta);font-weight:600}
+.lr-sub-foot{margin-top:10px;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+
+.lr-up-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.lr-up-pill{
+  border:1px solid var(--rule);background:#fff;color:var(--ink);
+  border-radius:999px;padding:5px 10px;font:inherit;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:all .12s;
+}
+.lr-up-pill:hover{border-color:var(--rust);color:var(--rust)}
+.lr-up-pill.has-l16{border-color:#d89c78;background:#fff8f2}
+.lr-up-pill.active{background:var(--rust);border-color:var(--rust);color:#fff}
+.lr-up-pill.empty{opacity:.55}
+.lr-up-name{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:14.5px;font-weight:700}
+.lr-up-cnt{font-size:11px;font-weight:700;background:rgba(31,26,19,0.08);border-radius:999px;padding:1px 6px}
+.lr-up-pill.active .lr-up-cnt{background:rgba(255,255,255,0.25);color:#fff}
+.lr-up-detail{background:#fff;border:1px solid var(--rule-soft);border-radius:9px;padding:10px 12px}
+.lr-up-detail-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.lr-up-big{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:19px;font-weight:700;color:var(--rust);margin-right:8px}
+.lr-up-gloss{font-size:13px;color:var(--ink-soft);font-weight:600}
+.lr-up-ex-chip{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:13px;background:#f7efe1;border:1px solid var(--rule-soft);border-radius:999px;padding:3px 10px;color:var(--ink)}
+.lr-up-lessons-bar{font-size:12px;color:var(--ink-fade);margin-bottom:9px;line-height:1.5}
+.lr-up-lessons-bar strong{color:var(--ink-soft)}
+.lr-up-cards{display:grid;grid-template-columns:1fr;gap:7px;max-height:360px;overflow-y:auto;padding-right:2px}
+@media(min-width:620px){ .lr-up-cards{grid-template-columns:1fr 1fr} }
+@media(min-width:920px){ .lr-up-cards{grid-template-columns:1fr 1fr 1fr} }
+.lr-up-card{
+  background:#fffdf8;border:1px solid var(--rule-soft);border-radius:8px;padding:8px 10px;
+  text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;
+  transition:border-color .12s,transform .08s;
+}
+.lr-up-card:hover{border-color:var(--rust);transform:translateY(-1px)}
+.lr-up-card.is-l16{border-color:var(--rust);background:#fff6ed}
+.lr-up-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lr-up-word{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:15px;color:var(--ink)}
+.lr-up-badge-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.lr-up-mini{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:11.5px;font-weight:700;background:#eef3fa;color:var(--gr-subanta);border-radius:999px;padding:1px 7px}
+.lr-up-artha{font-size:12px;color:var(--ink-soft);line-height:1.4}
+
+/* Dedicated Amarakośa Page */
+.ak-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
+.ak-search{
+  flex:1;min-width:220px;padding:9px 13px;border-radius:10px;
+  border:1px solid var(--rule);background:#fff;color:var(--ink);font:inherit;font-size:13.5px;
+}
+.ak-search:focus{outline:none;border-color:var(--rust);box-shadow:0 0 0 3px rgba(158,58,26,0.12)}
+.ak-cat-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ak-count-note{font-size:12px;color:var(--ink-fade);margin-bottom:10px}
+.ak-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:740px){ .ak-grid{grid-template-columns:1fr 1fr} }
+.ak-card{
+  background:#fffdf8;border:1px solid var(--rule-soft);border-radius:11px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:7px;
+}
+.ak-card.is-l16{border:1.5px solid var(--rust);background:#fffaf2}
+.ak-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ak-card-head{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:15px;font-weight:700;color:var(--rust)}
+.ak-card-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ak-used-badge{font-size:11px;font-weight:700;background:#e8f4ec;color:#1e6638;border:1px solid #b8dec4;border-radius:999px;padding:2px 8px}
+.ak-verse{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:14px;color:var(--ink-soft);line-height:1.6;padding:6px 9px;background:#faf4e8;border-radius:8px}
+.ak-chips{display:flex;flex-wrap:wrap;gap:5px}
+.ak-syn-chip{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:13.5px;
+  padding:3px 9px;border-radius:999px;border:1px solid var(--rule-soft);background:#fff;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.ak-syn-chip.attested{
+  border-color:#c96e4b;background:#fff4ec;color:var(--rust);font-weight:700;cursor:pointer;
+  transition:background .12s,color .12s,transform .08s;
+}
+.ak-syn-chip.attested:hover{background:#fde7d8;transform:translateY(-1px)}
+.ak-syn-chip.attested.open{background:var(--rust);border-color:var(--rust);color:#fff}
+.ak-syn-cnt{font-size:10.5px;background:rgba(158,58,26,0.14);border-radius:999px;padding:1px 6px}
+.ak-syn-chip.attested.open .ak-syn-cnt{background:rgba(255,255,255,0.28);color:#fff}
+.ak-use-drawer{
+  margin-top:4px;padding:9px 10px;background:#fff5eb;border:1px solid #e6c6b2;border-radius:9px;
+}
+.ak-use-hd{font-size:12px;color:var(--rust);margin-bottom:6px}
+.ak-use-pills{display:flex;flex-wrap:wrap;gap:6px}
+.ak-use-pill{
+  border:1px solid var(--rule);background:#fff;border-radius:8px;padding:5px 9px;
+  font:inherit;font-size:12px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;text-align:left;
+}
+.ak-use-pill:hover{border-color:var(--rust);background:#fffaf5}
+.ak-use-pill strong{font-family:'Tiro Devanagari Sanskrit','Noto Sans Kannada',serif;font-size:13.5px;color:var(--ink)}
+.ak-use-pill em{font-style:normal;font-weight:700;color:var(--rust);font-size:11.5px}
+.ex-gloss{display:block;font-size:12px;color:var(--ink-fade);font-family:inherit;font-weight:400;margin-top:2px}
 </style>
 </head>
 <body class="lang-en">
@@ -694,6 +823,7 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
   <button type="button" data-view="reader" onclick="setView('reader')">Reader</button>
   <button type="button" data-view="grammar" onclick="setView('grammar')">Grammar</button>
   <button type="button" data-view="learn" onclick="setView('learn')">Learn</button>
+  <button type="button" data-view="amarakosha" onclick="setView('amarakosha')">Amarakośa</button>
   <button type="button" data-view="kosa" onclick="setView('kosa')">Kośa &amp; Appendix</button>
 </nav>
 </div>
@@ -717,6 +847,7 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
   <div id="view-reader" hidden></div>
   <div id="view-grammar" hidden></div>
   <div id="view-learn" hidden></div>
+  <div id="view-amarakosha" hidden></div>
   <div id="view-kosa" hidden></div>
 </main>
 
@@ -767,6 +898,7 @@ body.lang-dev .gr-banner-title, body.lang-hi .gr-banner-title, body.lang-kn .gr-
 <script src="grammar_terms.js"></script>
 <script src="word_charts.js"></script>
 <script src="learn_grammar.js"></script>
+<script src="amarakosha_page.js"></script>
 <script>
 /* ===================== CORE APPLICATION ENGINE ===================== */
 const state = {
@@ -870,12 +1002,49 @@ function grEnum(v) {
   return v;
 }
 
+function fmtPos(pos) {
+  if (!pos) return '';
+  if (state.lang === 'en') return pos;
+  const p = String(pos).trim().toLowerCase();
+  const map = {
+    'm.':    { dev: 'पुं.', hi: 'पुं.', kn: 'ಪುಂ.' },
+    'f.':    { dev: 'स्त्री.', hi: 'स्त्री.', kn: 'ಸ್ತ್ರೀ.' },
+    'n.':    { dev: 'नपुं.', hi: 'नपुं.', kn: 'ನಪುಂ.' },
+    'a.':    { dev: 'वि.', hi: 'वि.', kn: 'ವಿ.' },
+    'adj.':  { dev: 'वि.', hi: 'वि.', kn: 'ವಿ.' },
+    'ind.':  { dev: 'अव्य.', hi: 'अव्य.', kn: 'ಅವ್ಯ.' },
+    'adv.':  { dev: 'अव्य.', hi: 'अव्य.', kn: 'ಅವ್ಯ.' },
+    'v.':    { dev: 'क्रि.', hi: 'क्रि.', kn: 'ಕ್ರಿ.' },
+    'a. m.': { dev: 'वि. पुं.', hi: 'वि. पुं.', kn: 'ವಿ. ಪುಂ.' },
+    'a. f.': { dev: 'वि. स्त्री.', hi: 'वि. स्त्री.', kn: 'ವಿ. ಸ್ತ್ರೀ.' },
+    'a. n.': { dev: 'वि. नपुं.', hi: 'वि. नपुं.', kn: 'ವಿ. ನಪುಂ.' },
+    'm./n.': { dev: 'पुं./नपुं.', hi: 'पुं./नपुं.', kn: 'ಪುಂ./ನಪುಂ.' },
+    'm. pl.': { dev: 'पुं. बहु.', hi: 'पुं. बहु.', kn: 'ಪುಂ. ಬಹು.' },
+    'f. pl.': { dev: 'स्त्री. बहु.', hi: 'स्त्री. बहु.', kn: 'ಸ್ತ್ರೀ. ಬಹು.' },
+  };
+  if (map[p]) return Q(map[p]);
+  // Fallback token-by-token translation for compound POS strings
+  let out = p
+    .replace(/\ba\./g, Q({ dev: 'वि.', hi: 'वि.', kn: 'ವಿ.' }))
+    .replace(/\bm\./g, Q({ dev: 'पुं.', hi: 'पुं.', kn: 'ಪುಂ.' }))
+    .replace(/\bf\./g, Q({ dev: 'स्त्री.', hi: 'स्त्री.', kn: 'ಸ್ತ್ರೀ.' }))
+    .replace(/\bn\./g, Q({ dev: 'नपुं.', hi: 'नपुं.', kn: 'ನಪುಂ.' }))
+    .replace(/\bind\./g, Q({ dev: 'अव्य.', hi: 'अव्य.', kn: 'ಅವ್ಯ.' }))
+    .replace(/\bpl\./g, Q({ dev: 'बहु.', hi: 'बहु.', kn: 'ಬಹು.' }))
+    .replace(/\bdu\./g, Q({ dev: 'द्वि.', hi: 'द्वि.', kn: 'ದ್ವಿ.' }))
+    .replace(/\bpron\./g, Q({ dev: 'सर्व.', hi: 'सर्व.', kn: 'ಸರ್ವ.' }))
+    .replace(/\bv\./g, Q({ dev: 'क्रि.', hi: 'क्रि.', kn: 'ಕ್ರಿ.' }))
+    .replace(/[a-z]+/gi, '');
+  return out.replace(/\s{2,}/g, ' ').trim();
+}
+
 const UI_TABS = {
-  browse:  { en: 'Lessons',         dev: 'पाठसूची',       hi: 'पाठ-सूची',         kn: 'ಪಾಠಸೂಚಿ' },
-  reader:  { en: 'Reader',          dev: 'पाठः',          hi: 'पाठ-पठन',          kn: 'ಪಾಠ ಓದು' },
-  grammar: { en: 'Grammar',         dev: 'व्याकरणम्',     hi: 'व्याकरण',          kn: 'ವ್ಯಾಕರಣ' },
-  learn:   { en: 'Learn',           dev: 'शिक्षणम्',      hi: 'सीखें',            kn: 'ಕಲಿಕೆ' },
-  kosa:    { en: 'Kośa & Appendix', dev: 'कोशः परिशिष्टं च', hi: 'कोश व परिशिष्ट', kn: 'ಕೋಶ ಮತ್ತು ಅನುಬಂಧ' },
+  browse:     { en: 'Lessons',         dev: 'पाठसूची',          hi: 'पाठ-सूची',         kn: 'ಪಾಠಸೂಚಿ' },
+  reader:     { en: 'Reader',          dev: 'पाठः',             hi: 'पाठ-पठन',          kn: 'ಪಾಠ ಓದು' },
+  grammar:    { en: 'Grammar',         dev: 'व्याकरणम्',        hi: 'व्याकरण',          kn: 'ವ್ಯಾಕರಣ' },
+  learn:      { en: 'Learn',           dev: 'शिक्षणम्',         hi: 'सीखें',            kn: 'ಕಲಿಕೆ' },
+  amarakosha: { en: 'Amarakośa',       dev: 'अमरकोशः',          hi: 'अमरकोश',           kn: 'ಅಮರಕೋಶ' },
+  kosa:       { en: 'Kośa & Appendix', dev: 'कोशः परिशिष्टं च', hi: 'कोश व परिशिष्ट',   kn: 'ಕೋಶ ಮತ್ತು ಅನುಬಂಧ' },
 };
 
 const GR_PLAIN_VIB = {
@@ -1146,8 +1315,9 @@ window.setView = function (view, arg) {
     state.grammarSelectedWord = -1;
   }
   document.querySelectorAll('#view-tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
-  ['browse','reader','grammar','learn','kosa'].forEach(v => {
-    document.getElementById('view-' + v).hidden = (v !== view);
+  ['browse','reader','grammar','learn','amarakosha','kosa'].forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (el) el.hidden = (v !== view);
   });
   document.getElementById('search-bar').hidden = (view !== 'browse' && view !== 'kosa');
   renderActiveView();
@@ -1159,6 +1329,7 @@ function renderActiveView() {
   else if (state.view === 'reader') renderReader();
   else if (state.view === 'grammar') renderGrammar();
   else if (state.view === 'learn') renderLearn();
+  else if (state.view === 'amarakosha' && typeof window.renderAmarakoshaPage === 'function') window.renderAmarakoshaPage();
   else if (state.view === 'kosa') renderKosa();
 }
 
@@ -1298,7 +1469,8 @@ function renderBrowse() {
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:7px">
         <button type="button" class="lr-pill-btn lr-next-primary" onclick="setView('reader', 1)">${escapeHtml(Q({ en: 'Start Lesson 1 →', dev: 'प्रथमं पाठं पठतु →', hi: 'पाठ १ शुरू करें →', kn: 'ಪಾಠ ೧ ಪ್ರಾರಂಭಿಸಿ →' }))}</button>
-        <button type="button" class="lr-jump-btn" onclick="setView('learn')">${escapeHtml(Q({ en: '7-Step Visual Guide', dev: '७-सोपान-शिक्षणम्', hi: '७-चरणीय गाइड', kn: '೭-ಹಂತದ ಮಾರ್ಗದರ್ಶಿ' }))}</button>
+        <button type="button" class="lr-jump-btn" onclick="setView('learn')">${escapeHtml(Q({ en: '8-Step Visual Guide', dev: '८-सोपान-शिक्षणम्', hi: '८-चरणीय गाइड', kn: '೮-ಹಂತದ ಮಾರ್ಗದರ್ಶಿ' }))}</button>
+        <button type="button" class="lr-jump-btn" onclick="setView('amarakosha')">${escapeHtml(Q({ en: 'Amarakośa (87 Groups)', dev: 'अमरकोशः (८७ वर्गाः)', hi: 'अमरकोश (८७ वर्ग)', kn: 'ಅಮರಕೋಶ (೮೭ ವರ್ಗಗಳು)' }))}</button>
         <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">? ${escapeHtml(Q({ en: 'Grammar Terms (63)', dev: 'परिभाषाकोशः (६३)', hi: 'व्याकरण शब्दकोश (६३)', kn: 'ವ್ಯಾಕರಣ ಪದಕೋಶ (೬೩)' }))}</button>
         ${!isStandaloneOffline() ? `<button type="button" class="lr-jump-btn" onclick="downloadOfflineHtml(event)">⬇ ${escapeHtml(Q({ en: 'Save Offline HTML', dev: 'ऑफ़लाइन HTML रक्षतु', hi: 'ऑफ़लाइन HTML सेव करें', kn: 'ಆಫ್‌ಲೈನ್ HTML ಉಳಿಸಿ' }))}</button>` : ''}
       </div>
@@ -1395,7 +1567,14 @@ function renderReader() {
       }).join('')}
     </div>` : '';
 
-  const notesHtml = (L.grammarNotes || []).map((gn, gIdx) => `
+  const notesHtml = (L.grammarNotes || []).map((gn, gIdx) => {
+    let extraWidget = '';
+    if (L.id === 16 && gIdx === 0 && typeof window.buildLesson16PurvarupaHtml === 'function') {
+      extraWidget = window.buildLesson16PurvarupaHtml('lesson16');
+    } else if (L.id === 16 && gIdx === 1 && typeof window.buildLesson16UpasargaHtml === 'function') {
+      extraWidget = window.buildLesson16UpasargaHtml('lesson16');
+    }
+    return `
     <div class="sec-box">
       <div class="sec-title"><span>${escapeHtml(Q(gn.title))}</span></div>
       <p style="font-size:13px;line-height:1.6;color:var(--ink-soft);margin:0 0 8px">${escapeHtml(Q(gn.explanation))}</p>
@@ -1403,21 +1582,28 @@ function renderReader() {
         ${(gn.examples || []).map((ex, eIdx) => {
           const eid = `L${L.id}-n${gIdx}-e${eIdx}`;
           const open = state.revealedEx[eid] !== false; // default shown, tap toggles quiz mode
+          const leftNoteHtml = ex.leftNote ? ` <span class="ex-gloss" style="display:inline">(${escapeHtml(Q(ex.leftNote))})</span>` : '';
+          const glossHtmlStr = ex.gloss ? `<span class="ex-gloss">${escapeHtml(Q(ex.gloss))}</span>` : '';
           return `<div class="ex-chip" onclick="toggleEx('${eid}')">
-            <div>${escapeHtml(sktAct(ex.left))}</div>
-            <div class="eq-ans">${open ? '→ ' + escapeHtml(sktAct(ex.right)) : escapeHtml(Q({ en: 'Tap to reveal answer', dev: 'उत्तरं पश्यतु', hi: 'उत्तर देखें', kn: 'ಉತ್ತರ ನೋಡಿ' }))}</div>
+            <div>${escapeHtml(sktAct(ex.left))}${leftNoteHtml}</div>
+            <div class="eq-ans">${open ? '→ ' + escapeHtml(sktAct(ex.right)) + glossHtmlStr : escapeHtml(Q({ en: 'Tap to reveal answer', dev: 'उत्तरं पश्यतु', hi: 'उत्तर देखें', kn: 'ಉತ್ತರ ನೋಡಿ' }))}</div>
           </div>`;
         }).join('')}
       </div>
-    </div>`).join('');
+      ${extraWidget}
+    </div>`;
+  }).join('');
 
   const synHtml = (L.synonyms && L.synonyms.length) ? `
     <div class="sec-box">
-      <div class="sec-title"><span>${termInlineBtn('amarakosa', Q({ en: 'Paryāyāḥ — Amarakośa Synonyms', dev: 'पर्यायाः — अमरकोशः', hi: 'पर्यायवाची — अमरकोश', kn: 'ಪರ್ಯಾಯಪದಗಳು — ಅಮರಕೋಶ' }))}</span></div>
+      <div class="sec-title">
+        <span>${termInlineBtn('amarakosa', Q({ en: 'Paryāyāḥ — Amarakośa Synonyms', dev: 'पर्यायाः — अमरकोशः', hi: 'पर्यायवाची — अमरकोश', kn: 'ಪರ್ಯಾಯಪದಗಳು — ಅಮರಕೋಶ' }))}</span>
+        <button type="button" class="lr-jump-btn" onclick="openAmarakoshaForLesson(0)">${escapeHtml(Q({ en: 'Open Full Amarakośa Page (All 87 Groups) →', dev: 'पूर्णः अमरकोशः (८७ वर्गाः) →', hi: 'पूरा अमरकोश पृष्ठ खोलें (८७ वर्ग) →', kn: 'ಸಂಪೂರ್ಣ ಅಮರಕೋಶ ಪುಟ ತೆರೆಯಿರಿ (೮೭ ವರ್ಗಗಳು) →' }))}</button>
+      </div>
       ${L.synonyms.map(sy => `<div class="syn-card">
-        <div style="font-size:13px;font-weight:700;color:var(--rust)">${escapeHtml(sktAct(sy.head))} ${state.lang === 'en' ? '· ' + escapeHtml(sy.en) : ''}</div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--rust)">${escapeHtml(typeof window.cleanAmarakosaHead === 'function' ? window.cleanAmarakosaHead(sy) : sktAct(sy.head))}</div>
         <div class="syn-verse">${escapeHtml(sktAct(sy.verse))}</div>
-        <div class="syn-pills">${sy.list.map(w => `<span class="syn-pill">${escapeHtml(sktAct(w))}</span>`).join('')}</div>
+        <div class="syn-pills">${sy.list.map(w => `<span class="syn-pill">${escapeHtml(typeof window.cleanAmarakosaItem === 'function' ? window.cleanAmarakosaItem(w) : sktAct(w))}</span>`).join('')}</div>
       </div>`).join('')}
     </div>` : '';
 
@@ -1429,7 +1615,7 @@ function renderReader() {
       </div>
       <div class="gloss-grid">
         ${L.glossary.map(g => `<div class="gloss-card">
-          <div class="gloss-top"><span class="gloss-word">${escapeHtml(sktAct(g.dev))}</span><span class="gloss-pos">${escapeHtml(g.pos)}</span></div>
+          <div class="gloss-top"><span class="gloss-word">${escapeHtml(sktAct(g.dev))}</span><span class="gloss-pos">${escapeHtml(fmtPos(g.pos))}</span></div>
           <div class="gloss-def">${escapeHtml(Q(g))}</div>
         </div>`).join('')}
       </div>
@@ -1448,7 +1634,7 @@ function renderReader() {
           <button type="button" class="lr-pill-btn lr-next-primary" onclick="setView('grammar', '${L.sentences[0].key}')">${escapeHtml(Q({ en: 'Analyze in Grammar Lab →', dev: 'व्याकरणे पश्यतु →', hi: 'व्याकरण लैब में देखें →', kn: 'ವ್ಯಾಕರಣ ವಿಭಾಗದಲ್ಲಿ ನೋಡಿ →' }))}</button>
           <button type="button" class="lr-jump-btn" onclick="toggleReaderAllGrammar()">${escapeHtml(state.readerShowAllGrammar ? Q({ en: 'Hide All Inline Grammar ▴', dev: 'सर्वं व्याकरणं गोपयतु ▴', hi: 'सभी व्याकरण छिपाएँ ▴', kn: 'ಎಲ್ಲಾ ವ್ಯಾಕರಣ ಮುಚ್ಚಿ ▴' }) : Q({ en: 'Expand All Inline Grammar ▾', dev: 'सर्वं व्याकरणं दर्शयतु ▾', hi: 'सभी व्याकरण दिखाएँ ▾', kn: 'ಎಲ್ಲಾ ವ್ಯಾಕರಣ ತೋರಿಸಿ ▾' }))}</button>
           <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">? ${escapeHtml(Q({ en: 'Grammar Terms', dev: 'परिभाषाकोशः', hi: 'व्याकरण शब्द', kn: 'ವ್ಯಾಕರಣ ಪದಗಳು' }))}</button>
-          ${!isStandaloneOffline() ? `<a class="lr-jump-btn" href="${window.PRATHAMADARSA_META.sourcePdf}#page=${pdfFirstPage}" target="_blank" rel="noopener">${escapeHtml(Q({ en: `Original Scan (PDF p. ${pdfFirstPage}) ↗`, dev: `मूलपुस्तकपृष्ठम् ↗`, hi: `मूल PDF पृष्ठ ↗`, kn: `ಮೂಲ ಪುಸ್ತಕ ಪುಟ ↗` }))}</a>` : ''}
+          ${!isStandaloneOffline() ? `<a class="lr-jump-btn" href="${window.PRATHAMADARSA_META.sourcePdf}#page=${pdfFirstPage}" target="_blank" rel="noopener">${escapeHtml(Q({ en: `Original Scan (PDF p. ${pdfFirstPage}) ↗`, dev: `मूलपुस्तकपृष्ठम् ↗`, hi: `मूल पुस्तक पृष्ठ ↗`, kn: `ಮೂಲ ಪುಸ್ತಕ ಪುಟ ↗` }))}</a>` : ''}
         </div>
       </div>
     </div>
@@ -1897,7 +2083,7 @@ function renderKosa() {
       <div class="sec-title"><span>${escapeHtml(Q({ en: 'Unified Glossary — Śabdārthakośaḥ (All 35 Lessons)', dev: 'समेकितः शब्दार्थकोशः (३५ पाठाः)', hi: 'समेकित शब्दार्थकोश (सभी ३५ पाठ)', kn: 'ಸಮಗ್ರ ಶಬ್ದಾರ್ಥಕೋಶ (ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳು)' }))}</span><span>${escapeHtml(fmtNum(filtered.length))}</span></div>
       <div class="gloss-grid">
         ${filtered.map(g => `<div class="gloss-card" style="cursor:pointer" onclick="setView('reader', ${g.lid})">
-          <div class="gloss-top"><span class="gloss-word">${escapeHtml(sktAct(g.dev))}</span><span class="gloss-pos">${escapeHtml(g.pos)} · L${g.lid}</span></div>
+          <div class="gloss-top"><span class="gloss-word">${escapeHtml(sktAct(g.dev))}</span><span class="gloss-pos">${escapeHtml(fmtPos(g.pos))} · ${escapeHtml(Q({ en: `L${g.lid}`, dev: `पा. ${fmtNum(g.lid)}`, hi: `पा. ${fmtNum(g.lid)}`, kn: `ಪಾ. ${fmtNum(g.lid)}` }))}</span></div>
           <div class="gloss-def">${escapeHtml(Q(g))}</div>
         </div>`).join('')}
       </div>
@@ -1909,14 +2095,20 @@ function renderKosa() {
     });
     const filtered = allSyn.filter(s => !q || [s.head, s.en, s.verse, s.list.join(' ')].join(' ').toLowerCase().includes(q));
     body = `<div class="sec-box">
-      <div class="sec-title"><span>${termInlineBtn('amarakosa', Q({ en: 'Amarakośa Synonym Vault (Paryāyāḥ)', dev: 'अमरकोशः — पर्यायपदानि', hi: 'अमरकोश — पर्यायवाची संग्रह', kn: 'ಅಮರಕೋಶ — ಪರ್ಯಾಯಪದ ಸಂಗ್ರಹ' }))}</span><span>${escapeHtml(fmtNum(filtered.length))}</span></div>
+      <div class="sec-title">
+        <span>${termInlineBtn('amarakosa', Q({ en: 'Amarakośa Synonym Vault (Paryāyāḥ)', dev: 'अमरकोशः — पर्यायपदानि', hi: 'अमरकोश — पर्यायवाची संग्रह', kn: 'ಅಮರಕೋಶ — ಪರ್ಯಾಯಪದ ಸಂಗ್ರಹ' }))}</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="lr-jump-btn" onclick="openAmarakoshaForLesson(0)">${escapeHtml(Q({ en: 'Open Full Interactive Amarakośa Page →', dev: 'पूर्णः अमरकोशपृष्ठः →', hi: 'पूरा अमरकोश पृष्ठ खोलें →', kn: 'ಪೂರ್ಣ ಅಮರಕೋಶ ಪುಟ ತೆರೆಯಿರಿ →' }))}</button>
+          <span>${escapeHtml(fmtNum(filtered.length))}</span>
+        </div>
+      </div>
       ${filtered.map(sy => `<div class="syn-card">
         <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-          <strong style="color:var(--rust);font-size:14px">${escapeHtml(sktAct(sy.head))} · ${escapeHtml(sy.en)}</strong>
+          <strong style="color:var(--rust);font-size:14px">${escapeHtml(typeof window.cleanAmarakosaHead === 'function' ? window.cleanAmarakosaHead(sy) : sktAct(sy.head))}</strong>
           <span class="lr-ref-chip" onclick="setView('reader', ${sy.lid})">${escapeHtml(Q({ en: `Lesson ${sy.lid}`, dev: `पाठः ${fmtNum(sy.lid)}`, hi: `पाठ ${fmtNum(sy.lid)}`, kn: `ಪಾಠ ${fmtNum(sy.lid)}` }))}</span>
         </div>
         <div class="syn-verse">${escapeHtml(sktAct(sy.verse))}</div>
-        <div class="syn-pills">${sy.list.map(w => `<span class="syn-pill">${escapeHtml(sktAct(w))}</span>`).join('')}</div>
+        <div class="syn-pills">${sy.list.map(w => `<span class="syn-pill">${escapeHtml(typeof window.cleanAmarakosaItem === 'function' ? window.cleanAmarakosaItem(w) : sktAct(w))}</span>`).join('')}</div>
       </div>`).join('')}
     </div>`;
   } else {
@@ -2007,15 +2199,16 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && state.termStack.length) closeGrammarTerm();
 });
 
-// URL query parameter support (?view=learn, ?view=grammar&key=1.1, ?lang=kn, ?term=subanta)
+// URL query parameter support (?view=learn&step=5, ?view=amarakosha, ?view=reader&lesson=16, ?lang=kn, ?term=subanta)
 (function initFromUrl() {
-  let view = null, term = null;
+  let view = null, term = null, step = 0;
   try {
     const sp = new URLSearchParams(location.search || '');
     const lang = sp.get('lang');
     view = sp.get('view');
     const key = sp.get('key');
     term = sp.get('term');
+    step = parseInt(sp.get('step') || '0', 10);
     const lesson = parseInt(sp.get('lesson') || '0', 10);
     if (lang && ['en','dev','hi','kn'].includes(lang)) state.lang = lang;
     if (key && window.PRATHAMADARSA_GRAMMAR[key]) {
@@ -2025,8 +2218,12 @@ document.addEventListener('keydown', e => {
     if (lesson && window.PRATHAMADARSA_LESSONS[lesson]) state.readerLesson = lesson;
   } catch (_) {}
   setLang(state.lang);
-  if (view && ['browse','reader','grammar','learn','kosa'].includes(view)) {
-    setView(view);
+  if (view && ['browse','reader','grammar','learn','amarakosha','kosa'].includes(view)) {
+    if (view === 'learn' && step >= 1 && step <= 8 && typeof window.openLearnAtStep === 'function') {
+      window.openLearnAtStep(step);
+    } else {
+      setView(view);
+    }
   }
   if (term) openGrammarTerm(term);
 })();
