@@ -1,10 +1,12 @@
-/* sw.js — Offline-First Service Worker for Saṁskṛta Prathamādarśa · Vyākaraṇa
- * Caches the complete app so Chrome on Android & desktop run 100% offline with full JS interactivity.
+/* sw.js — Offline-First Service Worker for Saṁskṛta Bālādarśa & Prathamādarśa · Vyākaraṇa
+ * Caches all online editions so Chrome on Android & desktop run 100% offline with full JS interactivity.
  */
-const CACHE_NAME = 'prathamadarsa-offline-v4';
+const CACHE_NAME = 'samskrita-offline-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './combined.html',
+  './baladarsa.html',
   './viewer.html',
   './learn.html',
   './amarakosha.html',
@@ -34,7 +36,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Don't intercept explicit download of the standalone file, let network/cache serve it directly
+  // Serve cached assets fast while refreshing in the background
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then(cached => {
       const fetchPromise = fetch(event.request).then(resp => {

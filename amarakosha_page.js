@@ -75,7 +75,26 @@
   }
   window.cleanAmarakosaItem = cleanSynItem;
 
-  /* ===================== 1. PŪRVARŪPA SANDHI ACROSS 35 LESSONS ===================== */
+  function totalLessonCount() {
+    return Object.keys(window.PRATHAMADARSA_LESSONS || {}).length || 35;
+  }
+
+  function focusLessonId() {
+    return (typeof state !== 'undefined' && state.book === 'baladarsa') ? 18 : 16;
+  }
+
+  window.resetBookCaches = function () {
+    _purvaCache = null;
+    _upCache = null;
+    _akCache = null;
+    akState.cat = 'all';
+    akState.lessonFilter = 0;
+    akState.onlyUsed = false;
+    akState.q = '';
+    akState.openChipKey = '';
+  };
+
+  /* ===================== 1. PŪRVARŪPA SANDHI ACROSS LESSONS ===================== */
   const purvaState = {
     tab: 'direct', // 'direct' | 'utva' | 'contrast'
   };
@@ -93,21 +112,22 @@
     const ayadi = [];
     const L = window.PRATHAMADARSA_LESSONS || {};
     const ids = Object.keys(L).map(Number).sort((a, b) => a - b);
+    const focusId = focusLessonId();
 
     ids.forEach(lid => {
       const lesson = L[lid];
       (lesson.sentences || []).forEach(s => {
         (s.sandhis || []).forEach(sn => {
-          const jd = sn.joined_dev || '';
-          const sp = sn.split_dev || '';
+          const jd = sn.joined_dev || sn.joined || '';
+          const sp = sn.split_dev || sn.split || '';
           const tpEn = (sn.type && sn.type.en) || '';
-          const suEn = (sn.sutra && sn.sutra.en) || '';
+          const suEn = (sn.sutra && sn.sutra.en) || (sn.rule && sn.rule.en) || '';
           const item = {
             lid,
             key: s.key,
             joined: jd,
             split: sp,
-            sutra: sn.sutra,
+            sutra: sn.sutra || sn.rule,
             type: sn.type,
             rule: sn.rule,
           };
@@ -138,15 +158,14 @@
       });
     });
 
-    // Bring Lesson 16 examples to the top so learners on Lesson 16 see them immediately
-    const sortL16First = (a, b) => {
-      const a16 = a.lid === 16 ? 0 : 1;
-      const b16 = b.lid === 16 ? 0 : 1;
-      if (a16 !== b16) return a16 - b16;
+    const sortFocusFirst = (a, b) => {
+      const aF = a.lid === focusId ? 0 : 1;
+      const bF = b.lid === focusId ? 0 : 1;
+      if (aF !== bF) return aF - bF;
       return a.lid - b.lid;
     };
-    direct.sort(sortL16First);
-    utva.sort(sortL16First);
+    direct.sort(sortFocusFirst);
+    utva.sort(sortFocusFirst);
 
     _purvaCache = { direct, utva, ayadi };
     return _purvaCache;
@@ -155,6 +174,8 @@
   window.buildLesson16PurvarupaHtml = function (ctx) {
     const data = getPurvarupaData();
     const totalAvagraha = data.direct.length + data.utva.length;
+    const nLes = totalLessonCount();
+    const focusId = focusLessonId();
     const tab = purvaState.tab;
 
     const tabs = [
@@ -301,10 +322,10 @@
       <div class="lr-purva-hd">
         <div>
           <div class="lr-purva-title">${termInlineBtn('purvarupa', T({
-            en: `Pūrvarūpa (ऽ) Sandhi Deep Dive · All ${totalAvagraha} Uses Across 35 Lessons`,
-            dev: `पूर्वरूपसन्धि-विस्तारः (ऽ) · सर्वेषु ३५ पाठेषु ${fmtNum(totalAvagraha)} प्रयोगाः`,
-            hi: `पूर्वरूप (ऽ) संधि का पूरा विवरण · सभी ३५ पाठों में ${fmtNum(totalAvagraha)} प्रयोग`,
-            kn: `ಪೂರ್ವರೂಪ (ಽ) ಸಂಧಿ ಸಂಪೂರ್ಣ ವಿವರ · ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳಲ್ಲಿ ${fmtNum(totalAvagraha)} ಪ್ರಯೋಗಗಳು`,
+            en: `Pūrvarūpa (ऽ) Sandhi Deep Dive · All ${totalAvagraha} Uses Across ${nLes} Lessons`,
+            dev: `पूर्वरूपसन्धि-विस्तारः (ऽ) · सर्वेषु ${fmtNum(nLes)} पाठेषु ${fmtNum(totalAvagraha)} प्रयोगाः`,
+            hi: `पूर्वरूप (ऽ) संधि का पूरा विवरण · सभी ${fmtNum(nLes)} पाठों में ${fmtNum(totalAvagraha)} प्रयोग`,
+            kn: `ಪೂರ್ವರೂಪ (ಽ) ಸಂಧಿ ಸಂಪೂರ್ಣ ವಿವರ · ಎಲ್ಲಾ ${fmtNum(nLes)} ಪಾಠಗಳಲ್ಲಿ ${fmtNum(totalAvagraha)} ಪ್ರಯೋಗಗಳು`,
           }))}</div>
           <div class="lr-purva-sub">${escapeHtml(T({
             en: 'Tap any tab below, then tap any example to open its full word-by-word breakdown in Grammar Lab.',
@@ -322,7 +343,7 @@
     </div>`;
   };
 
-  /* ===================== 2. ALL 22 UPASARGAS ACROSS LESSONS 1–35 ===================== */
+  /* ===================== 2. ALL 22 UPASARGAS ACROSS LESSONS ===================== */
   const UPASARGA_META = [
     { id: 'प्र',   gloss: { en: 'forth, forward, intensely', dev: 'प्रकर्षः, अग्रे', hi: 'आगे, अत्यधिक, आरंभ', kn: 'ಮುಂದೆ, ವಿಶೇಷವಾಗಿ, ಆರಂಭ' }, ex: 'प्र + बुध् → प्रबोधयति' },
     { id: 'परा',  gloss: { en: 'away, back, defeat (→ पला before अय्)', dev: 'पराभवः, विपरीतम् (पलायनम्)', hi: 'पीछे, विपरीत, पलायन', kn: 'ಹಿಂದೆ, ವಿರುದ್ಧ, ಪಲಾಯನ' }, ex: 'परा + अय् → पलायेथाः' },
@@ -351,7 +372,7 @@
   const UPASARGA_SET = new Set(UPASARGA_META.map(u => u.id));
 
   const upState = {
-    selected: 'सम्',
+    selected: 'प्र',
     showMulti: false,
   };
 
@@ -375,6 +396,23 @@
 
     const L = window.PRATHAMADARSA_LESSONS || {};
     const ids = Object.keys(L).map(Number).sort((a, b) => a - b);
+    const focusId = focusLessonId();
+
+    const extractUpTokens = (srcStr, outArr) => {
+      const cleaned = String(srcStr || '')
+        .replace(/\(→[^)]*\)/g, '')
+        .replace(/→\s*[^\s+]+/g, '')
+        .replace(/नञ्\s*\([^)]*\)/g, '');
+      const tokens = cleaned.split(/[+\-·,/]+/).map(x => x.trim()).filter(Boolean);
+      tokens.forEach(tok => {
+        let norm = tok.replace(/\s+/g, '');
+        if (norm === 'उद्') norm = 'उत्';
+        if (norm === 'सं') norm = 'सम्';
+        if (UPASARGA_SET.has(norm) && !outArr.includes(norm)) {
+          outArr.push(norm);
+        }
+      });
+    };
 
     ids.forEach(lid => {
       const lesson = L[lid];
@@ -382,27 +420,25 @@
         (s.words || []).forEach((w, wIdx) => {
           const matchedHere = [];
           if (w.upasarga) {
-            // Normalize tokens from strings like "सम् + आ", "परा (→ पला)", "प्रति-नि", "नञ् (अन्) + आ"
-            const cleaned = String(w.upasarga)
-              .replace(/\(→[^)]*\)/g, '')
-              .replace(/→\s*[^\s+]+/g, '')
-              .replace(/नञ्\s*\([^)]*\)/g, '');
-            const tokens = cleaned.split(/[+\-·,/]+/).map(x => x.trim()).filter(Boolean);
-            tokens.forEach(tok => {
-              let norm = tok.replace(/\s+/g, '');
-              if (norm === 'उद्') norm = 'उत्';
-              if (norm === 'सं') norm = 'सम्';
-              if (UPASARGA_SET.has(norm) && !matchedHere.includes(norm)) {
-                matchedHere.push(norm);
-              }
-            });
+            extractUpTokens(w.upasarga, matchedHere);
           } else {
-            // Catch genuine सु / दुस् prefixed words in stem_or_dhatu or word form
-            const sd = (w.stem_or_dhatu && (w.stem_or_dhatu.en || w.stem_or_dhatu.dev || '')) || '';
-            if (/^सु\s*\+/.test(sd) || /^(सुशिक्षित|सुरूप|सुशोभि|सुजिह्म|सुभाषित)/.test(w.dev || '')) {
-              matchedHere.push('सु');
-            } else if (/^दुस्\s*\+/.test(sd) || /^(दुष्|दुस्|दुःख)/.test(w.dev || '')) {
-              matchedHere.push('दुस्');
+            const sd = typeof w.stem_or_dhatu === 'string'
+              ? w.stem_or_dhatu
+              : ((w.stem_or_dhatu && (w.stem_or_dhatu.dev || w.stem_or_dhatu.en || '')) || '');
+            if (sd.includes('+')) {
+              const beforeDash = sd.split('—')[0].split('(')[0];
+              const parts = beforeDash.split('+').map(x => x.trim()).filter(Boolean);
+              // Every part except the final root/suffix can be an upasarga
+              parts.slice(0, -1).forEach(p => extractUpTokens(p, matchedHere));
+            }
+            if (!matchedHere.length) {
+              if (/^सु\s*\+/.test(sd) || /^(सुशिक्षित|सुरूप|सुशोभि|सुजिह्म|सुभाषित|सुबुद्धि)/.test(w.dev || '')) {
+                matchedHere.push('सु');
+              } else if (/^दुस्\s*\+/.test(sd) || /^(दुष्|दुस्|दुःख)/.test(w.dev || '')) {
+                matchedHere.push('दुस्');
+              } else if (/^(दुर्बुद्धि|दुर्जन|दुर्वृत्त|दुर्भिक्ष)/.test(w.dev || '')) {
+                matchedHere.push('दुर्');
+              }
             }
           }
 
@@ -429,21 +465,14 @@
       });
     });
 
-    // Put Lesson 16 uses first inside each prefix list when present
-    Object.keys(byUp).forEach(u => {
-      byUp[u].sort((a, b) => {
-        const a16 = a.lid === 16 ? 0 : 1;
-        const b16 = b.lid === 16 ? 0 : 1;
-        if (a16 !== b16) return a16 - b16;
-        return a.lid - b.lid;
-      });
-    });
-    multiWords.sort((a, b) => {
-      const a16 = a.lid === 16 ? 0 : 1;
-      const b16 = b.lid === 16 ? 0 : 1;
-      if (a16 !== b16) return a16 - b16;
+    const sortFocusFirst = (a, b) => {
+      const aF = a.lid === focusId ? 0 : 1;
+      const bF = b.lid === focusId ? 0 : 1;
+      if (aF !== bF) return aF - bF;
       return a.lid - b.lid;
-    });
+    };
+    Object.keys(byUp).forEach(u => byUp[u].sort(sortFocusFirst));
+    multiWords.sort(sortFocusFirst);
 
     _upCache = { byUp, multiWords, totalUses };
     return _upCache;
@@ -451,16 +480,18 @@
 
   window.buildLesson16UpasargaHtml = function (ctx) {
     const idx = getUpasargaIndex();
-    const sel = UPASARGA_SET.has(upState.selected) ? upState.selected : 'सम्';
+    const nLes = totalLessonCount();
+    const focusId = focusLessonId();
+    const sel = UPASARGA_SET.has(upState.selected) ? upState.selected : 'प्र';
     const meta = UPASARGA_META.find(u => u.id === sel) || UPASARGA_META[0];
     const uses = idx.byUp[sel] || [];
     const lessonList = Array.from(new Set(uses.map(u => u.lid))).sort((a, b) => a - b);
 
     const pillsHtml = UPASARGA_META.map(u => {
       const cnt = (idx.byUp[u.id] || []).length;
-      const hasL16 = (idx.byUp[u.id] || []).some(x => x.lid === 16);
+      const hasFocus = (idx.byUp[u.id] || []).some(x => x.lid === focusId);
       const isAct = !upState.showMulti && u.id === sel;
-      return `<button type="button" class="lr-up-pill${isAct ? ' active' : ''}${cnt === 0 ? ' empty' : ''}${hasL16 ? ' has-l16' : ''}" onclick="setUpasargaPick('${u.id}')">
+      return `<button type="button" class="lr-up-pill${isAct ? ' active' : ''}${cnt === 0 ? ' empty' : ''}${hasFocus ? ' has-l16' : ''}" onclick="setUpasargaPick('${u.id}')">
         <span class="lr-up-name">${escapeHtml(skt(u.id))}</span>
         <span class="lr-up-cnt">${escapeHtml(fmtNum(cnt))}</span>
       </button>`;
@@ -472,17 +503,17 @@
         <div class="lr-up-detail">
           <div class="lr-up-detail-hd">
             <strong>${escapeHtml(T({
-              en: `Multi-Upasarga Stacked Verbs Across Lessons 1–35 (${idx.multiWords.length} uses)`,
-              dev: `द्वि-त्रि-उपसर्गयुक्तपदानि · सर्वेषु ३५ पाठेषु (${fmtNum(idx.multiWords.length)} प्रयोगाः)`,
-              hi: `एक से अधिक उपसर्गों के संयुक्त प्रयोग · पाठ १–३५ (${fmtNum(idx.multiWords.length)} प्रयोग)`,
-              kn: `ಎರಡು/ಹೆಚ್ಚು ಉಪಸರ್ಗಗಳ ಸಂಯುಕ್ತ ಪ್ರಯೋಗಗಳು · ಪಾಠ ೧–೩೫ (${fmtNum(idx.multiWords.length)} ಪ್ರಯೋಗಗಳು)`,
+              en: `Multi-Upasarga Stacked Verbs Across Lessons 1–${nLes} (${idx.multiWords.length} uses)`,
+              dev: `द्वि-त्रि-उपसर्गयुक्तपदानि · सर्वेषु ${fmtNum(nLes)} पाठेषु (${fmtNum(idx.multiWords.length)} प्रयोगाः)`,
+              hi: `एक से अधिक उपसर्गों के संयुक्त प्रयोग · पाठ १–${fmtNum(nLes)} (${fmtNum(idx.multiWords.length)} प्रयोग)`,
+              kn: `ಎರಡು/ಹೆಚ್ಚು ಉಪಸರ್ಗಗಳ ಸಂಯುಕ್ತ ಪ್ರಯೋಗಗಳು · ಪಾಠ ೧–${fmtNum(nLes)} (${fmtNum(idx.multiWords.length)} ಪ್ರಯೋಗಗಳು)`,
             }))}</strong>
           </div>
           <div class="lr-up-cards">
-            ${idx.multiWords.map(w => `<button type="button" class="lr-up-card${w.lid === 16 ? ' is-l16' : ''}" onclick="openLearnSentence('${w.key}', ${w.wordIdx})">
+            ${idx.multiWords.map(w => `<button type="button" class="lr-up-card${w.lid === focusId ? ' is-l16' : ''}" onclick="openLearnSentence('${w.key}', ${w.wordIdx})">
               <div class="lr-up-card-top">
                 <strong class="lr-up-word">${escapeHtml(skt(w.dev))}</strong>
-                <span class="lr-purva-ref">${escapeHtml(fmtShortRef(w.key))}${w.lid === 16 ? ' ★' : ''}</span>
+                <span class="lr-purva-ref">${escapeHtml(fmtShortRef(w.key))}${w.lid === focusId ? ' ★' : ''}</span>
               </div>
               <div class="lr-up-badge-row">${w.ups.map(p => `<span class="lr-up-mini">${escapeHtml(skt(p))}</span>`).join('<span class="lr-plus">+</span>')}</div>
               <div class="lr-up-artha">${escapeHtml(T(w.artha))}</div>
@@ -512,10 +543,10 @@
             <span>${escapeHtml(T({ en: 'Lessons ', dev: 'पाठाः ', hi: 'पाठ ', kn: 'ಪಾಠಗಳು ' }))}${escapeHtml(lesSummary)}</span>
           </div>
           <div class="lr-up-cards">
-            ${uses.map(w => `<button type="button" class="lr-up-card${w.lid === 16 ? ' is-l16' : ''}" onclick="openLearnSentence('${w.key}', ${w.wordIdx})">
+            ${uses.map(w => `<button type="button" class="lr-up-card${w.lid === focusId ? ' is-l16' : ''}" onclick="openLearnSentence('${w.key}', ${w.wordIdx})">
               <div class="lr-up-card-top">
                 <strong class="lr-up-word">${escapeHtml(skt(w.dev))}</strong>
-                <span class="lr-purva-ref">${escapeHtml(fmtShortRef(w.key))}${w.lid === 16 ? ' ★' : ''}</span>
+                <span class="lr-purva-ref">${escapeHtml(fmtShortRef(w.key))}${w.lid === focusId ? ' ★' : ''}</span>
               </div>
               ${w.ups.length > 1 ? `<div class="lr-up-badge-row">${w.ups.map(p => `<span class="lr-up-mini">${escapeHtml(skt(p))}</span>`).join('<span class="lr-plus">+</span>')}</div>` : ''}
               <div class="lr-up-artha">${escapeHtml(T(w.artha))}</div>
@@ -539,10 +570,10 @@
       <div class="lr-purva-hd">
         <div>
           <div class="lr-purva-title">${termInlineBtn('upasarga', T({
-            en: `22 Upasargas Across All 35 Lessons · ${idx.totalUses} Real Uses`,
-            dev: `द्वाविंशतिः उपसर्गाः (प्रादयः) · सर्वेषु ३५ पाठेषु ${fmtNum(idx.totalUses)} प्रयोगाः`,
-            hi: `सभी २२ उपसर्गों का पाठ १–३५ में प्रयोग · ${fmtNum(idx.totalUses)} वास्तविक उदाहरण`,
-            kn: `ಎಲ್ಲಾ ೨೨ ಉಪಸರ್ಗಗಳ ಪಾಠ ೧–೩೫ ರ ಬಳಕೆ · ${fmtNum(idx.totalUses)} ನೈಜ ಉದಾಹರಣೆಗಳು`,
+            en: `22 Upasargas Across All ${nLes} Lessons · ${idx.totalUses} Real Uses`,
+            dev: `द्वाविंशतिः उपसर्गाः (प्रादयः) · सर्वेषु ${fmtNum(nLes)} पाठेषु ${fmtNum(idx.totalUses)} प्रयोगाः`,
+            hi: `सभी २२ उपसर्गों का पाठ १–${fmtNum(nLes)} में प्रयोग · ${fmtNum(idx.totalUses)} वास्तविक उदाहरण`,
+            kn: `ಎಲ್ಲಾ ೨೨ ಉಪಸರ್ಗಗಳ ಪಾಠ ೧–${fmtNum(nLes)} ರ ಬಳಕೆ · ${fmtNum(idx.totalUses)} ನೈಜ ಉದಾಹರಣೆಗಳು`,
           }))}</div>
           <div class="lr-up-verse">${escapeHtml(skt('उपसर्गेण धात्वर्थो बलादन्यत्र नीयते । प्रहाराहारसंहारविहारपरिहारवत् ॥'))}</div>
         </div>
@@ -559,10 +590,10 @@
     </div>`;
   };
 
-  /* ===================== 3. DEDICATED AMARAKOŚA PAGE (ALL 87 GROUPS & USES) ===================== */
+  /* ===================== 3. DEDICATED AMARAKOŚA PAGE (ALL GROUPS & USES) ===================== */
   const akState = {
-    cat: 'all',          // 'all' | 'nature' | 'animals' | 'people' | 'mind' | 'qualities'
-    lessonFilter: 0,     // 0 = all lessons, or 1..35
+    cat: 'all',          // 'all' | 'deities' | 'nature' | 'animals' | 'people' | 'mind' | 'qualities'
+    lessonFilter: 0,     // 0 = all lessons, -1 = appendix, or 1..N
     onlyUsed: false,
     q: '',
     openChipKey: '',     // `${gid}::${synIdx}`
@@ -587,9 +618,10 @@
 
   function classifyGroup(sy) {
     const h = (sy.head || '') + ' ' + (sy.en || '');
-    if (/गौ|अश्व|शृगाल|व्याघ्र|कोकिल|वानर|मयूर|शिखा|पिच्छ|कुक्कुट|गज|पक्ष|उलूक|प्राणी/.test(h)) return 'animals';
+    if (/गणेश|सुब्रह्मण्य|देवाः|ब्रह्मा|विष्णु|शिव|बुद्ध|इन्द्र|लक्ष्मी|पार्वती|सरस्वती|कुबेर|गौरी|दिशः|अष्टदिशः|Deity|Lord|Goddess/.test(h)) return 'deities';
+    if (/गौ|अश्व|शृगाल|व्याघ्र|कोकिल|वानर|मयूर|शिखा|पिच्छ|कुक्कुट|गज|पक्ष|उलूक|प्राणी|भृङ्ग|Bee/.test(h)) return 'animals';
     if (/सूर्य|वृक्ष|सहकार|अयोध्या|जल|लता|रात्रि|तीर|चन्द्र|नक्षत्र|आश्रम|पनस|भूमि|घृत|पीयूष|विष|भाण्ड|उलूखल|औषध|धन/.test(h)) return 'nature';
-    if (/माता|गोप|देह|दम्पती|आधोरण|मूढ|स्वसा|याचक|बाल|युवा|चोर|राजा|पुत्र|पिता|चक्रवर्ती|दूत|तापस|ऋषि|हस्त|वैद्य/.test(h)) return 'people';
+    if (/माता|गोप|देह|दम्पती|आधोरण|मूढ|स्वसा|याचक|बाल|युवा|चोर|राजा|पुत्र|पिता|चक्रवर्ती|दूत|तापस|ऋषि|हस्त|वैद्य|आचार्य|गुरु|Teacher/.test(h)) return 'people';
     if (/पिपासा|स्वतन्त्र|परतन्त्र|बुभुक्षित|बुद्धि|कुतूहल|सन्तोष|कोप|सत्य|समस्या|विप्रलाप|शील|विघ्न|वैर|शोक|शान्ति|दान्ति|वियोग|भद्र|नर्तन/.test(h)) return 'mind';
     return 'qualities';
   }
@@ -600,7 +632,6 @@
       .replace(/\([^)]*\)/g, '')
       .replace(/[।॥,\s;:!?]/g, '')
       .trim();
-    // Strip nominative endings for stem matching against inflected forms in sentences
     if (s.length >= 4 && (s.endsWith('म्') || s.endsWith('ः') || s.endsWith('ं'))) {
       s = s.slice(0, -1);
       if (s.endsWith('्')) s = s.slice(0, -1);
@@ -614,7 +645,6 @@
     const L = window.PRATHAMADARSA_LESSONS || {};
     const ids = Object.keys(L).map(Number).sort((a, b) => a - b);
 
-    // Pre-extract all words across all 35 lessons for fast matching
     const allWords = [];
     ids.forEach(lid => {
       const lesson = L[lid];
@@ -640,83 +670,98 @@
     let totalUses = 0;
     let gid = 0;
 
+    const addGroup = (lid, lessonTitle, sy) => {
+      const head = sy.head || (sy.concept && (sy.concept.dev || sy.concept.en)) || '';
+      const en = sy.en || (sy.concept && sy.concept.en) || '';
+      const verse = sy.verse || '';
+      const rawList = Array.isArray(sy.list) ? sy.list : (Array.isArray(sy.words) ? sy.words.map(w => w.dev || w) : []);
+      const normSy = { head, en, verse, list: rawList };
+      const cat = classifyGroup(normSy);
+      const items = rawList.map((rawW, sIdx) => {
+        totalSyns++;
+        const cleanW = String(rawW).replace(/^\*+/, '').trim();
+        const stem = cleanStem(cleanW);
+        const uses = [];
+        const seen = new Set();
+
+        if (stem.length >= 2) {
+          allWords.forEach(aw => {
+            const sk = `${aw.key}#${aw.wordIdx}`;
+            if (seen.has(sk)) return;
+            let hit = false;
+            if (aw.dev === cleanW || aw.sdFirst === cleanW || (aw.sdFirst && aw.sdFirst === stem)) {
+              hit = true;
+            } else if (stem.length >= 3 && (aw.dev.startsWith(stem) || (aw.sdFirst && aw.sdFirst.startsWith(stem) && aw.sdFirst.length <= stem.length + 2))) {
+              hit = true;
+            }
+            if (hit) {
+              seen.add(sk);
+              uses.push(aw);
+            }
+          });
+        }
+
+        if (uses.length) {
+          attestedSyns++;
+          totalUses += uses.length;
+        }
+        return { idx: sIdx, raw: cleanW, stem, uses };
+      });
+
+      const groupUses = items.reduce((acc, it) => acc + it.uses.length, 0);
+      groups.push({
+        gid: gid++,
+        lid,
+        lessonTitle,
+        head,
+        en,
+        verse,
+        cat,
+        items,
+        groupUses,
+      });
+    };
+
     ids.forEach(lid => {
       const lesson = L[lid];
-      (lesson.synonyms || []).forEach(sy => {
-        const cat = classifyGroup(sy);
-        const items = (sy.list || []).map((rawW, sIdx) => {
-          totalSyns++;
-          const cleanW = String(rawW).replace(/^\*+/, '').trim();
-          const stem = cleanStem(cleanW);
-          const uses = [];
-          const seen = new Set();
-
-          if (stem.length >= 2) {
-            allWords.forEach(aw => {
-              const sk = `${aw.key}#${aw.wordIdx}`;
-              if (seen.has(sk)) return;
-              let hit = false;
-              if (aw.dev === cleanW || aw.sdFirst === cleanW || (aw.sdFirst && aw.sdFirst === stem)) {
-                hit = true;
-              } else if (stem.length >= 3 && (aw.dev.startsWith(stem) || (aw.sdFirst && aw.sdFirst.startsWith(stem) && aw.sdFirst.length <= stem.length + 2))) {
-                hit = true;
-              }
-              if (hit) {
-                seen.add(sk);
-                uses.push(aw);
-              }
-            });
-          }
-
-          if (uses.length) {
-            attestedSyns++;
-            totalUses += uses.length;
-          }
-          return {
-            idx: sIdx,
-            raw: cleanW,
-            stem,
-            uses,
-          };
-        });
-
-        const groupUses = items.reduce((acc, it) => acc + it.uses.length, 0);
-        groups.push({
-          gid: gid++,
-          lid,
-          lessonTitle: lesson.title,
-          head: sy.head,
-          en: sy.en,
-          verse: sy.verse,
-          cat,
-          items,
-          groupUses,
-        });
-      });
+      (lesson.synonyms || []).forEach(sy => addGroup(lid, lesson.title, sy));
     });
+
+    // Also include Bālādarśa Part C Amarakośa ślokas (pp. 91–94) when present in active book's appendix!
+    const apxSlokas = (window.PRATHAMADARSA_APPENDIX && window.PRATHAMADARSA_APPENDIX.amarakosaSlokas) || [];
+    apxSlokas.forEach(sy => addGroup(0, { en: 'Part C · Amarakośa (pp. 91–94)', dev: 'अमरकोशपरिशिष्टम् (९१–९४)', hi: 'परिशिष्ट अमरकोश (पृ. ९१–९४)', kn: 'ಅಮರಕೋಶ ಅನುಬಂಧ (ಪು. ೯೧–೯೪)' }, sy));
 
     _akCache = { groups, totalSyns, attestedSyns, totalUses };
     return _akCache;
   }
 
-  const AK_CATS = [
-    { id: 'all',       en: 'All 87 Groups',       dev: 'सर्वे ८७ वर्गाः',      hi: 'सभी ८७ वर्ग',        kn: 'ಎಲ್ಲಾ ೮೭ ವರ್ಗಗಳು' },
-    { id: 'nature',    en: 'Nature & Cosmos',     dev: 'प्रकृतिः लोकश्च',      hi: 'प्रकृति व संसार',     kn: 'ಪ್ರಕೃತಿ ಮತ್ತು ಲೋಕ' },
-    { id: 'animals',   en: 'Animals & Birds',     dev: 'पशवः पक्षिणश्च',      hi: 'पशु और पक्षी',       kn: 'ಪ್ರಾಣಿ ಮತ್ತು ಪಕ್ಷಿಗಳು' },
-    { id: 'people',    en: 'People & Body',       dev: 'मनुष्याः शरीरं च',     hi: 'व्यक्ति व शरीर',      kn: 'ಜನರು ಮತ್ತು ಶರೀರ' },
-    { id: 'mind',      en: 'Mind, Speech & Mood', dev: 'मनोभावाः वाक् च',     hi: 'मनोभाव व वाणी',      kn: 'ಮನೋಭಾವ ಮತ್ತು ವಾಕ್' },
-    { id: 'qualities', en: 'Colors, Time & Misc', dev: 'वर्णाः कालश्च',       hi: 'रंग, समय व विविध',   kn: 'ಬಣ್ಣ, ಕಾಲ ಮತ್ತು ಇತರೆ' },
-  ];
+  window.getAmarakoshaGroupCount = function () {
+    return getAmarakoshaIndex().groups.length;
+  };
 
   window.renderAmarakoshaPage = function () {
     const root = document.getElementById('view-amarakosha');
     if (!root) return;
     const data = getAmarakoshaIndex();
+    const nLes = totalLessonCount();
+    const nGrp = data.groups.length;
     const q = (akState.q || '').trim().toLowerCase();
+
+    const presentCats = new Set(data.groups.map(g => g.cat));
+    const AK_CATS = [
+      { id: 'all',       en: `All ${nGrp} Groups`,  dev: `सर्वे ${fmtNum(nGrp)} वर्गाः`, hi: `सभी ${fmtNum(nGrp)} वर्ग`, kn: `ಎಲ್ಲಾ ${fmtNum(nGrp)} ವರ್ಗಗಳು` },
+      { id: 'deities',   en: 'Deities & Directions', dev: 'देवाः दिशश्च',         hi: 'देवता व दिशाएँ',      kn: 'ದೇವತೆಗಳು ಮತ್ತು ದಿಕ್ಕುಗಳು' },
+      { id: 'nature',    en: 'Nature & Cosmos',     dev: 'प्रकृतिः लोकश्च',      hi: 'प्रकृति व संसार',     kn: 'ಪ್ರಕೃತಿ ಮತ್ತು ಲೋಕ' },
+      { id: 'animals',   en: 'Animals & Birds',     dev: 'पशवः पक्षिणश्च',      hi: 'पशु और पक्षी',       kn: 'ಪ್ರಾಣಿ ಮತ್ತು ಪಕ್ಷಿಗಳು' },
+      { id: 'people',    en: 'People & Body',       dev: 'मनुष्याः शरीरं च',     hi: 'व्यक्ति व शरीर',      kn: 'ಜನರು ಮತ್ತು ಶರೀರ' },
+      { id: 'mind',      en: 'Mind, Speech & Mood', dev: 'मनोभावाः वाक् च',     hi: 'मनोभाव व वाणी',      kn: 'ಮನೋಭಾವ ಮತ್ತು ವಾಕ್' },
+      { id: 'qualities', en: 'Colors, Time & Misc', dev: 'वर्णाः कालश्च',       hi: 'रंग, समय व विविध',   kn: 'ಬಣ್ಣ, ಕಾಲ ಮತ್ತು ಇತರೆ' },
+    ].filter(c => c.id === 'all' || presentCats.has(c.id));
 
     const filtered = data.groups.filter(g => {
       if (akState.cat !== 'all' && g.cat !== akState.cat) return false;
       if (akState.lessonFilter > 0 && g.lid !== akState.lessonFilter) return false;
+      if (akState.lessonFilter === -1 && g.lid !== 0) return false;
       if (akState.onlyUsed && g.groupUses === 0) return false;
       if (q) {
         const hay = [
@@ -730,7 +775,8 @@
       return true;
     });
 
-    const lessonOptions = Array.from(new Set(data.groups.map(g => g.lid))).sort((a, b) => a - b);
+    const lessonOptions = Array.from(new Set(data.groups.filter(g => g.lid > 0).map(g => g.lid))).sort((a, b) => a - b);
+    const hasApxSlokas = data.groups.some(g => g.lid === 0);
 
     const cardsHtml = filtered.map(g => {
       const visibleItems = akState.onlyUsed ? g.items.filter(it => it.uses.length > 0) : g.items;
@@ -768,7 +814,11 @@
           </div>
         </div>` : '';
 
-      return `<article class="ak-card${g.lid === 16 ? ' is-l16' : ''}">
+      const srcBtn = g.lid > 0
+        ? `<button type="button" class="lr-ref-chip" onclick="setView('reader', ${g.lid})">${escapeHtml(fmtL(g.lid))} →</button>`
+        : `<span class="lr-ref-chip" style="cursor:default">${escapeHtml(T({ en: 'Part C · pp. 91–94', dev: 'परिशिष्टम् ९१–९४', hi: 'परिशिष्ट ९१–९४', kn: 'ಅನುಬಂಧ ೯೧–೯೪' }))}</span>`;
+
+      return `<article class="ak-card${g.lid === focusLessonId() ? ' is-l16' : ''}">
         <div class="ak-card-top">
           <div class="ak-card-head">${escapeHtml(cleanSynHead(g))}</div>
           <div class="ak-card-badges">
@@ -778,52 +828,55 @@
               hi: `पुस्तक में ${fmtNum(g.groupUses)} प्रयोग`,
               kn: `ಪುಸ್ತಕದಲ್ಲಿ ${fmtNum(g.groupUses)} ಬಳಕೆ`,
             }))}</span>` : ''}
-            <button type="button" class="lr-ref-chip" onclick="setView('reader', ${g.lid})">${escapeHtml(fmtL(g.lid))} →</button>
+            ${srcBtn}
           </div>
         </div>
-        <div class="ak-verse">${escapeHtml(skt(g.verse))}</div>
+        ${g.verse ? `<div class="ak-verse">${escapeHtml(skt(g.verse))}</div>` : ''}
         <div class="ak-chips">${chipsHtml}</div>
         ${drawerHtml}
       </article>`;
     }).join('');
 
+    const backLesson = (typeof state !== 'undefined' && state.readerLesson) ? state.readerLesson : 1;
+
     root.innerHTML = `
       <div class="lr-hero ak-hero">
         <div>
           <div class="lr-hero-title">${escapeHtml(T({
-            en: 'Amarakośaḥ · All 87 Synonym Groups & Uses Across 35 Lessons',
-            dev: 'अमरकोशः · सर्वे ८७ पर्यायवर्गाः ३५ पाठेषु प्रयोगाश्च',
-            hi: 'अमरकोश · सभी ८७ पर्यायवाची वर्ग और ३५ पाठों में प्रयोग',
-            kn: 'ಅಮರಕೋಶ · ಎಲ್ಲಾ ೮೭ ಪರ್ಯಾಯಪದ ವರ್ಗಗಳು ಮತ್ತು ೩೫ ಪಾಠಗಳಲ್ಲಿ ಬಳಕೆ',
+            en: `Amarakośaḥ · All ${nGrp} Synonym Groups & Uses Across ${nLes} Lessons`,
+            dev: `अमरकोशः · सर्वे ${fmtNum(nGrp)} पर्यायवर्गाः ${fmtNum(nLes)} पाठेषु प्रयोगाश्च`,
+            hi: `अमरकोश · सभी ${fmtNum(nGrp)} पर्यायवाची वर्ग और ${fmtNum(nLes)} पाठों में प्रयोग`,
+            kn: `ಅಮರಕೋಶ · ಎಲ್ಲಾ ${fmtNum(nGrp)} ಪರ್ಯಾಯಪದ ವರ್ಗಗಳು ಮತ್ತು ${fmtNum(nLes)} ಪಾಠಗಳಲ್ಲಿ ಬಳಕೆ`,
           }))}</div>
           <div class="lr-hero-sub">${escapeHtml(T({
-            en: 'Every Amarakośa śloka taught by K. L. V. Sastri across all 35 lessons — with highlighted words showing where each synonym actually appears in the stories. Tap any highlighted synonym to jump straight into its sentence & grammar breakdown!',
-            dev: 'के.एल्.वि.शास्त्रिमहोदयैः सर्वेषु ३५ पाठेषु उद्धृताः अमरकोशश्लोकाः — पाठवाक्येषु प्रयुक्तानि पर्यायपदानि चिह्नितानि । कमपि चिह्नितं शब्दं स्पृष्ट्वा तस्य वाक्यप्रयोगं व्याकरणे पश्यतु !',
-            hi: 'के. एल. वी. शास्त्री द्वारा सभी ३५ पाठों में सिखाए गए सभी अमरकोश श्लोक — कहानी के वाक्यों में प्रयुक्त पर्यायवाची शब्द विशेष रंग में अंकित हैं। किसी भी अंकित शब्द पर क्लिक कर उसका वाक्य-प्रयोग देखें!',
-            kn: 'ಕೆ. ಎಲ್. ವಿ. ಶಾಸ್ತ್ರಿಗಳು ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳಲ್ಲಿ ಕಲಿಸಿದ ಸಂಪೂರ್ಣ ಅಮರಕೋಶ ಶ್ಲೋಕಗಳು — ಕಥೆಯ ವಾಕ್ಯಗಳಲ್ಲಿ ಬಳಕೆಯಾದ ಪರ್ಯಾಯಪದಗಳನ್ನು ವಿಶೇಷ ಬಣ್ಣದಲ್ಲಿ ಗುರುತಿಸಲಾಗಿದೆ. ಯಾವುದೇ ಗುರುತಿಸಿದ ಪದವನ್ನು ಒತ್ತಿ ಅದರ ವಾಕ್ಯ-ಪ್ರಯೋಗ ಮತ್ತು ವ್ಯಾಕರಣವನ್ನು ನೇರವಾಗಿ ನೋಡಿ!',
+            en: `Every Amarakośa śloka taught by K. L. V. Sastri across all ${nLes} lessons — with highlighted words showing where each synonym actually appears in the stories. Tap any highlighted synonym to jump straight into its sentence & grammar breakdown!`,
+            dev: `के.एल्.वि.शास्त्रिमहोदयैः सर्वेषु ${fmtNum(nLes)} पाठेषु उद्धृताः अमरकोशश्लोकाः — पाठवाक्येषु प्रयुक्तानि पर्यायपदानि चिह्नितानि । कमपि चिह्नितं शब्दं स्पृष्ट्वा तस्य वाक्यप्रयोगं व्याकरणे पश्यतु !`,
+            hi: `के. एल. वी. शास्त्री द्वारा सभी ${fmtNum(nLes)} पाठों में सिखाए गए सभी अमरकोश श्लोक — कहानी के वाक्यों में प्रयुक्त पर्यायवाची शब्द विशेष रंग में अंकित हैं। किसी भी अंकित शब्द पर क्लिक कर उसका वाक्य-प्रयोग देखें!`,
+            kn: `ಕೆ. ಎಲ್. ವಿ. ಶಾಸ್ತ್ರಿಗಳು ಎಲ್ಲಾ ${fmtNum(nLes)} ಪಾಠಗಳಲ್ಲಿ ಕಲಿಸಿದ ಸಂಪೂರ್ಣ ಅಮರಕೋಶ ಶ್ಲೋಕಗಳು — ಕಥೆಯ ವಾಕ್ಯಗಳಲ್ಲಿ ಬಳಕೆಯಾದ ಪರ್ಯಾಯಪದಗಳನ್ನು ವಿಶೇಷ ಬಣ್ಣದಲ್ಲಿ ಗುರುತಿಸಲಾಗಿದೆ. ಯಾವುದೇ ಗುರುತಿಸಿದ ಪದವನ್ನು ಒತ್ತಿ ಅದರ ವಾಕ್ಯ-ಪ್ರಯೋಗ ಮತ್ತು ವ್ಯಾಕರಣವನ್ನು ನೇರವಾಗಿ ನೋಡಿ!`,
           }))}</div>
           <div class="hero-stats" style="margin-top:10px">
-            <span class="stat-pill accent">${escapeHtml(fmtNum(data.groups.length))} ${escapeHtml(T({ en: 'Amarakośa Groups', dev: 'अमरकोशवर्गाः', hi: 'अमरकोश वर्ग', kn: 'ಅಮರಕೋಶ ವರ್ಗಗಳು' }))}</span>
+            <span class="stat-pill accent">${escapeHtml(fmtNum(nGrp))} ${escapeHtml(T({ en: 'Amarakośa Groups', dev: 'अमरकोशवर्गाः', hi: 'अमरकोश वर्ग', kn: 'ಅಮರಕೋಶ ವರ್ಗಗಳು' }))}</span>
             <span class="stat-pill">${escapeHtml(fmtNum(data.totalSyns))} ${escapeHtml(T({ en: 'Total Synonyms', dev: 'कुलपर्यायाः', hi: 'कुल पर्यायवाची', kn: 'ಒಟ್ಟು ಪರ್ಯಾಯಪದಗಳು' }))}</span>
             <span class="stat-pill">${escapeHtml(fmtNum(data.attestedSyns))} ${escapeHtml(T({ en: 'Used in Lessons', dev: 'पाठेषु प्रयुक्ताः', hi: 'पाठों में प्रयुक्त', kn: 'ಪಾಠಗಳಲ್ಲಿ ಬಳಕೆಯಾದವು' }))}</span>
             <span class="stat-pill">${escapeHtml(fmtNum(data.totalUses))} ${escapeHtml(T({ en: 'Sentence Uses', dev: 'वाक्यप्रयोगाः', hi: 'वाक्य-प्रयोग', kn: 'ವಾಕ್ಯ ಪ್ರಯೋಗಗಳು' }))}</span>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start">
-          <button type="button" class="lr-jump-btn" onclick="setView('reader', 16)">${escapeHtml(T({ en: '← Back to Lesson 16', dev: '← पाठः १६ प्रति गच्छतु', hi: '← पाठ १६ पर जाएँ', kn: '← ಪಾಠ ೧೬ ಕ್ಕೆ ಹಿಂತಿರುಗಿ' }))}</button>
+          <button type="button" class="lr-jump-btn" onclick="setView('reader', ${backLesson})">${escapeHtml(T({ en: `← Back to Lesson ${backLesson}`, dev: `← पाठः ${fmtNum(backLesson)} प्रति गच्छतु`, hi: `← पाठ ${fmtNum(backLesson)} पर जाएँ`, kn: `← ಪಾಠ ${fmtNum(backLesson)} ಕ್ಕೆ ಹಿಂತಿರುಗಿ` }))}</button>
           <button type="button" class="lr-jump-btn" onclick="openGrammarTerm('amarakosa', event)">? ${escapeHtml(T({ en: 'About Amarakośa', dev: 'अमरकोशपरिचयः', hi: 'अमरकोश परिचय', kn: 'ಅಮರಕೋಶ ಪರಿಚಯ' }))}</button>
         </div>
       </div>
 
       <div class="ak-controls">
         <input id="ak-search-input" class="ak-search" type="search" value="${escapeHtml(akState.q)}" oninput="setAkQuery(this.value)" placeholder="${escapeHtml(T({
-          en: 'Search any synonym, Sanskrit word, or meaning (e.g. लता, सूर्य, गज, Creeper)…',
-          dev: 'किमपि पर्यायपदम् अन्विष्यतु (उदा. लता, सूर्यः, जलम्, गजः)…',
-          hi: 'कोई भी पर्यायवाची या शब्द खोजें (जैसे लता, सूर्य, जल, गज)…',
-          kn: 'ಯಾವುದೇ ಪರ್ಯಾಯಪದ ಹುಡುಕಿ (ಉದಾ. ಲತಾ, ಸೂರ್ಯ, ಜಲ, ಗಜ)…',
+          en: 'Search any synonym, Sanskrit word, or meaning (e.g. गणेश, लता, सूर्य, गज)…',
+          dev: 'किमपि पर्यायपदम् अन्विष्यतु (उदा. गणेशः, लता, सूर्यः, गजः)…',
+          hi: 'कोई भी पर्यायवाची या शब्द खोजें (जैसे गणेश, लता, सूर्य, गज)…',
+          kn: 'ಯಾವುದೇ ಪರ್ಯಾಯಪದ ಹುಡುಕಿ (ಉದಾ. ಗಣೇಶ, ಲತಾ, ಸೂರ್ಯ, ಗಜ)…',
         }))}" />
         <select class="gr-filter-select" onchange="setAkLesson(parseInt(this.value,10))">
-          <option value="0"${akState.lessonFilter === 0 ? ' selected' : ''}>${escapeHtml(T({ en: 'All 35 Lessons', dev: 'सर्वे ३५ पाठाः', hi: 'सभी ३५ पाठ', kn: 'ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳು' }))}</option>
+          <option value="0"${akState.lessonFilter === 0 ? ' selected' : ''}>${escapeHtml(T({ en: `All ${nLes} Lessons`, dev: `सर्वे ${fmtNum(nLes)} पाठाः`, hi: `सभी ${fmtNum(nLes)} पाठ`, kn: `ಎಲ್ಲಾ ${fmtNum(nLes)} ಪಾಠಗಳು` }))}</option>
+          ${hasApxSlokas ? `<option value="-1"${akState.lessonFilter === -1 ? ' selected' : ''}>${escapeHtml(T({ en: 'Part C · Amarakośa (pp. 91–94)', dev: 'परिशिष्टम् (९१–९४)', hi: 'परिशिष्ट (९१–९४)', kn: 'ಅನುಬಂಧ (೯೧–೯೪)' }))}</option>` : ''}
           ${lessonOptions.map(lid => `<option value="${lid}"${akState.lessonFilter === lid ? ' selected' : ''}>${escapeHtml(fmtL(lid))}</option>`).join('')}
         </select>
         <button type="button" class="lr-purva-tab${akState.onlyUsed ? ' active' : ''}" onclick="toggleAkOnlyUsed()">${escapeHtml(T({
@@ -836,14 +889,14 @@
 
       <div class="ak-cat-bar">
         ${AK_CATS.map(c => `<button type="button" class="lr-purva-tab${akState.cat === c.id ? ' active' : ''}" onclick="setAkCat('${c.id}')">${escapeHtml(T(c))}</button>`).join('')}
-        ${akState.lessonFilter > 0 ? `<button type="button" class="lr-jump-btn" onclick="setAkLesson(0)">${escapeHtml(T({ en: 'Show All 87 Groups', dev: 'सर्वान् ८७ वर्गान् दर्शयतु', hi: 'सभी ८७ वर्ग दिखाएँ', kn: 'ಎಲ್ಲಾ ೮೭ ವರ್ಗಗಳನ್ನು ತೋರಿಸಿ' }))}</button>` : ''}
+        ${akState.lessonFilter !== 0 ? `<button type="button" class="lr-jump-btn" onclick="setAkLesson(0)">${escapeHtml(T({ en: `Show All ${nGrp} Groups`, dev: `सर्वान् ${fmtNum(nGrp)} वर्गान् दर्शयतु`, hi: `सभी ${fmtNum(nGrp)} वर्ग दिखाएँ`, kn: `ಎಲ್ಲಾ ${fmtNum(nGrp)} ವರ್ಗಗಳನ್ನು ತೋರಿಸಿ` }))}</button>` : ''}
       </div>
 
       <div class="ak-count-note">${escapeHtml(T({
-        en: `Showing ${filtered.length} of ${data.groups.length} Amarakośa groups. Highlighted chips have live sentence occurrences — tap any one to inspect.`,
-        dev: `${fmtNum(data.groups.length)} वर्गेषु ${fmtNum(filtered.length)} दर्शिताः । चिह्नितानि पदानि स्पृष्ट्वा वाक्यप्रयोगान् पश्यतु ।`,
-        hi: `कुल ${fmtNum(data.groups.length)} वर्गों में से ${fmtNum(filtered.length)} प्रदर्शित । हाइलाइट किए शब्दों पर क्लिक कर वाक्य-प्रयोग देखें।`,
-        kn: `ಒಟ್ಟು ${fmtNum(data.groups.length)} ವರ್ಗಗಳಲ್ಲಿ ${fmtNum(filtered.length)} ತೋರಿಸಲಾಗುತ್ತಿದೆ. ಗುರುತಿಸಿದ ಪದಗಳನ್ನು ಒತ್ತಿ ವಾಕ್ಯ-ಪ್ರಯೋಗ ನೋಡಿ.`,
+        en: `Showing ${filtered.length} of ${nGrp} Amarakośa groups. Highlighted chips have live sentence occurrences — tap any one to inspect.`,
+        dev: `${fmtNum(nGrp)} वर्गेषु ${fmtNum(filtered.length)} दर्शिताः । चिह्नितानि पदानि स्पृष्ट्वा वाक्यप्रयोगान् पश्यतु ।`,
+        hi: `कुल ${fmtNum(nGrp)} वर्गों में से ${fmtNum(filtered.length)} प्रदर्शित । हाइलाइट किए शब्दों पर क्लिक कर वाक्य-प्रयोग देखें।`,
+        kn: `ಒಟ್ಟು ${fmtNum(nGrp)} ವರ್ಗಗಳಲ್ಲಿ ${fmtNum(filtered.length)} ತೋರಿಸಲಾಗುತ್ತಿದೆ. ಗುರುತಿಸಿದ ಪದಗಳನ್ನು ಒತ್ತಿ ವಾಕ್ಯ-ಪ್ರಯೋಗ ನೋಡಿ.`,
       }))}</div>
 
       <div class="ak-grid">

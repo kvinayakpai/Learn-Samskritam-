@@ -42,6 +42,14 @@
     renderLearn();
   };
   window.openLearnSentence = function (key, wordIdx) {
+    if (window.PRATHAMADARSA_GRAMMAR && !window.PRATHAMADARSA_GRAMMAR[key]) {
+      const lid = parseInt(String(key).split('.')[0], 10) || 1;
+      const L = (window.PRATHAMADARSA_LESSONS && (window.PRATHAMADARSA_LESSONS[lid] || window.PRATHAMADARSA_LESSONS[1]));
+      if (L && L.sentences && L.sentences.length) {
+        key = L.sentences[0].key;
+        wordIdx = -1;
+      }
+    }
     setView('grammar', key);
     if (typeof wordIdx === 'number' && wordIdx >= 0) {
       setTimeout(() => {
@@ -71,7 +79,12 @@
     return state.lang === 'kn' ? devToKn(dev) : dev;
   }
 
+  function hasKey(key) {
+    return Boolean(window.PRATHAMADARSA_GRAMMAR && window.PRATHAMADARSA_GRAMMAR[key]);
+  }
+
   function refBtn(key, wordIdx) {
+    if (!hasKey(key)) return '';
     const ref = fmtSentenceRef(key);
     const lbl = T({
       en: `Inspect ${ref} →`,
@@ -84,19 +97,23 @@
   }
 
   function refBadge(key) {
+    if (!hasKey(key)) return `<span class="lr-ref-chip" style="opacity:.75;cursor:default">${escapeHtml(fmtSentenceRef(key))}</span>`;
     return `<span class="lr-ref-chip" onclick="openLearnSentence('${key}', -1)">${escapeHtml(fmtSentenceRef(key))}</span>`;
   }
 
-  const STEP_META = [
-    { id: 1, en: '4-Step Reading Flow',     dev: '४-सोपान-पठनक्रमः',      hi: '४-चरणीय पठन क्रम',     kn: '೪-ಹಂತದ ಪಠಣ ಕ್ರಮ' },
-    { id: 2, en: '3 Word Colors',           dev: '३ पदवर्गाः',            hi: '३ शब्द-वर्ग',          kn: '೩ ಪದವರ್ಗಗಳು' },
-    { id: 3, en: '8 Vibhakti & Agreement',  dev: '८ विभक्तयः विशेषणं च',  hi: '८ विभक्तियाँ व मेल',   kn: '೮ ವಿಭಕ್ತಿ ಮತ್ತು ಹೊಂದಾಣಿಕೆ' },
-    { id: 4, en: 'Verbs, Causals & Voices', dev: 'क्रिया·णिजन्त·वाच्यम्',  hi: 'क्रिया, णिजन्त व वाच्य', kn: 'ಕ್ರಿಯೆ, ಣಿಜಂತ ಮತ್ತು ವಾಚ್ಯ' },
-    { id: 5, en: '22 Upasargas (L1–35)',    dev: '२२ उपसर्गाः (१–३५)',    hi: '२२ उपसर्ग (पाठ १–३५)', kn: '೨೨ ಉಪಸರ್ಗಗಳು (ಪಾಠ ೧–೩೫)' },
-    { id: 6, en: 'Sandhi & Pūrvarūpa (ऽ)',  dev: 'सन्धिः पूर्वरूपं च (ऽ)', hi: 'संधि व पूर्वरूप (ऽ)',  kn: 'ಸಂಧಿ ಮತ್ತು ಪೂರ್ವರೂಪ (ಽ)' },
-    { id: 7, en: 'Samāsa Compounds',        dev: 'समास-वृक्षाः',          hi: 'समास के प्रकार',       kn: 'ಸಮಾಸ ವೃಕ್ಷಗಳು' },
-    { id: 8, en: 'Prathamādarśa Quiz',      dev: 'अभ्यास-प्रश्नोत्तरी',    hi: 'अभ्यास प्रश्नोत्तरी',   kn: 'ಅಭ್ಯಾಸ ಪ್ರಶ್ನೋತ್ತರಿ' },
-  ];
+  function getStepMeta() {
+    const nLes = Object.keys(window.PRATHAMADARSA_LESSONS || {}).length || 35;
+    return [
+      { id: 1, en: '4-Step Reading Flow',     dev: '४-सोपान-पठनक्रमः',      hi: '४-चरणीय पठन क्रम',     kn: '೪-ಹಂತದ ಪಠಣ ಕ್ರಮ' },
+      { id: 2, en: '3 Word Colors',           dev: '३ पदवर्गाः',            hi: '३ शब्द-वर्ग',          kn: '೩ ಪದವರ್ಗಗಳು' },
+      { id: 3, en: '8 Vibhakti & Agreement',  dev: '८ विभक्तयः विशेषणं च',  hi: '८ विभक्तियाँ व मेल',   kn: '೮ ವಿಭಕ್ತಿ ಮತ್ತು ಹೊಂದಾಣಿಕೆ' },
+      { id: 4, en: 'Verbs, Causals & Voices', dev: 'क्रिया·णिजन्त·वाच्यम्',  hi: 'क्रिया, णिजन्त व वाच्य', kn: 'ಕ್ರಿಯೆ, ಣಿಜಂತ ಮತ್ತು ವಾಚ್ಯ' },
+      { id: 5, en: `22 Upasargas (L1–${nLes})`, dev: `२२ उपसर्गाः (१–${fmtNum(nLes)})`, hi: `२२ उपसर्ग (पाठ १–${fmtNum(nLes)})`, kn: `೨೨ ಉಪಸರ್ಗಗಳು (ಪಾಠ ೧–${fmtNum(nLes)})` },
+      { id: 6, en: 'Sandhi & Pūrvarūpa (ऽ)',  dev: 'सन्धिः पूर्वरूपं च (ऽ)', hi: 'संधि व पूर्वरूप (ऽ)',  kn: 'ಸಂಧಿ ಮತ್ತು ಪೂರ್ವರೂಪ (ಽ)' },
+      { id: 7, en: 'Samāsa Compounds',        dev: 'समास-वृक्षाः',          hi: 'समास के प्रकार',       kn: 'ಸಮಾಸ ವೃಕ್ಷಗಳು' },
+      { id: 8, en: 'Grammar Quiz',            dev: 'अभ्यास-प्रश्नोत्तरी',    hi: 'अभ्यास प्रश्नोत्तरी',   kn: 'ಅಭ್ಯಾಸ ಪ್ರಶ್ನೋತ್ತರಿ' },
+    ];
+  }
 
   /* ===================== STEP 1: 4-STAGE PIPELINE ===================== */
   const PIPELINE_ITEMS = [
@@ -545,20 +562,24 @@
     const nextBtn = (step >= 1 && step < 8)
       ? `<button type="button" class="lr-pill-btn lr-next-primary" onclick="setLearnStep(${step + 1})">${escapeHtml(T({ en: 'Next Step →', dev: 'अग्रिमसोपानम् →', hi: 'अगला चरण →', kn: 'ಮುಂದಿನ ಹಂತ →' }))}</button>` : '';
 
+    const akCnt = (typeof window.getAmarakoshaGroupCount === 'function') ? window.getAmarakoshaGroupCount() : 87;
+    const bookTitle = (window.PRATHAMADARSA_META && window.PRATHAMADARSA_META.title) || { en: 'Saṁskṛta Vyākaraṇa', dev: 'संस्कृतव्याकरणम्', hi: 'संस्कृत व्याकरण', kn: 'ಸಂಸ್ಕೃತ ವ್ಯಾಕರಣ' };
+    const stepMeta = getStepMeta();
+
     root.innerHTML = `
       <div class="lr-hero">
         <div>
-          <div class="lr-hero-title">${escapeHtml(T({ en: 'Learn Sanskrit Visually · Saṁskṛta Prathamādarśa', dev: 'दृश्य-संस्कृतव्याकरणम् · संस्कृतप्रथमादर्शः', hi: 'दृश्य संस्कृत व्याकरण · संस्कृतप्रथमादर्शः', kn: 'ದೃಶ್ಯ ಸಂಸ್ಕೃತ ವ್ಯಾಕರಣ · ಸಂಸ್ಕೃತಪ್ರಥಮಾದರ್ಶಃ' }))}</div>
-          <div class="lr-hero-sub">${escapeHtml(T({ en: '8 interactive steps built directly from Vidyāsāgara K. L. V. Sastri\'s Reader I & Appendix (including 22 Upasargas & Pūrvarūpa Sandhi)', dev: 'विद्यासागर-के.एल्.वि.शास्त्रिविरचित-प्रथमादर्शस्य अष्ट दृश्यसोपानानि', hi: 'विद्यासागर के. एल. वी. शास्त्री के रीडर-१ पर आधारित ८ संवादात्मक चरण (२२ उपसर्ग व पूर्वरूप सहित)', kn: 'ವಿದ್ಯಾಸಾಗರ ಕೆ. ಎಲ್. ವಿ. ಶಾಸ್ತ್ರಿಗಳ ಪ್ರಥಮಾದರ್ಶ ಆಧಾರಿತ ೮ ಸಂವಾದಾತ್ಮಕ ಹಂತಗಳು (೨೨ ಉಪಸರ್ಗ ಮತ್ತು ಪೂರ್ವರೂಪ ಸಹಿತ)' }))}</div>
+          <div class="lr-hero-title">${escapeHtml(T({ en: 'Learn Sanskrit Visually · ', dev: 'दृश्य-संस्कृतव्याकरणम् · ', hi: 'दृश्य संस्कृत व्याकरण · ', kn: 'ದೃಶ್ಯ ಸಂಸ್ಕೃತ ವ್ಯಾಕರಣ · ' }))}${escapeHtml(T(bookTitle))}</div>
+          <div class="lr-hero-sub">${escapeHtml(T({ en: '8 interactive steps built directly from Vidyāsāgara K. L. V. Sastri\'s Sanskrit Readers (including 22 Upasargas & Pūrvarūpa Sandhi)', dev: 'विद्यासागर-के.एल्.वि.शास्त्रिविरचित-पाठपुस्तकानाम् अष्ट दृश्यसोपानानि', hi: 'विद्यासागर के. एल. वी. शास्त्री के रीडर पर आधारित ८ संवादात्मक चरण (२२ उपसर्ग व पूर्वरूप सहित)', kn: 'ವಿದ್ಯಾಸಾಗರ ಕೆ. ಎಲ್. ವಿ. ಶಾಸ್ತ್ರಿಗಳ ಪಾಠಪುಸ್ತಕ ಆಧಾರಿತ ೮ ಸಂವಾದಾತ್ಮಕ ಹಂತಗಳು (೨೨ ಉಪಸರ್ಗ ಮತ್ತು ಪೂರ್ವರೂಪ ಸಹಿತ)' }))}</div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
-          <button type="button" class="lr-jump-btn" onclick="setView('amarakosha')">${escapeHtml(T({ en: 'Amarakośa (87 Groups) →', dev: 'अमरकोशः (८७ वर्गाः) →', hi: 'अमरकोश (८७ वर्ग) →', kn: 'ಅಮರಕೋಶ (೮೭ ವರ್ಗಗಳು) →' }))}</button>
+          <button type="button" class="lr-jump-btn" onclick="setView('amarakosha')">${escapeHtml(T({ en: `Amarakośa (${akCnt} Groups) →`, dev: `अमरकोशः (${fmtNum(akCnt)} वर्गाः) →`, hi: `अमरकोश (${fmtNum(akCnt)} वर्ग) →`, kn: `ಅಮರಕೋಶ (${fmtNum(akCnt)} ವರ್ಗಗಳು) →` }))}</button>
           <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">? ${escapeHtml(T({ en: 'Grammar Terms (63)', dev: 'परिभाषाकोशः (६३)', hi: 'व्याकरण शब्द (६३)', kn: 'ವ್ಯಾಕರಣ ಪದಗಳು (೬೩)' }))}</button>
           <button type="button" class="lr-jump-btn" onclick="setView('grammar')">${escapeHtml(T({ en: 'Open Full Grammar Explorer →', dev: 'पूर्णं व्याकरणं पश्यतु →', hi: 'पूर्ण व्याकरण एक्सप्लोरर →', kn: 'ಪೂರ್ಣ ವ್ಯಾಕರಣ ವಿಭಾಗ ತೆರೆಯಿರಿ →' }))}</button>
         </div>
       </div>
       <div class="lr-stepper">
-        ${STEP_META.map(m => `<button type="button" class="lr-step-pill${step === m.id ? ' active' : ''}" onclick="setLearnStep(${m.id})"><span class="lr-step-n">${escapeHtml(fmtNum(m.id))}</span>${escapeHtml(T(m))}</button>`).join('')}
+        ${stepMeta.map(m => `<button type="button" class="lr-step-pill${step === m.id ? ' active' : ''}" onclick="setLearnStep(${m.id})"><span class="lr-step-n">${escapeHtml(fmtNum(m.id))}</span>${escapeHtml(T(m))}</button>`).join('')}
         <button type="button" class="lr-step-pill${step === 0 ? ' active' : ''}" onclick="setLearnStep(0)">${escapeHtml(T({ en: 'All 8 Steps', dev: 'सर्वाणि ८ सोपानानि', hi: 'सभी ८ चरण', kn: 'ಎಲ್ಲಾ ೮ ಹಂತಗಳು' }))}</button>
       </div>
       ${bodyHtml}
