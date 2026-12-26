@@ -1217,7 +1217,17 @@ function renderGrammarTermModal() {
     </div>` : '';
 
   let filterBarHtml = '';
-  if (t.filter) {
+  if (t.learnStep) {
+    filterBarHtml = `<div class="gt-action-bar">
+      <button type="button" class="gt-filter-cta" onclick="closeGrammarTerm();openLearnAtStep(${t.learnStep})">${escapeHtml(Q(t.learnLabel))}</button>
+      <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">${escapeHtml(Q({ en: 'Browse All 63 Terms', dev: 'सर्वाणि ६३ पदानि', hi: 'सभी ६३ शब्द', kn: 'ಎಲ್ಲಾ ೬೩ ಪದಗಳು' }))}</button>
+    </div>`;
+  } else if (t.viewTarget) {
+    filterBarHtml = `<div class="gt-action-bar">
+      <button type="button" class="gt-filter-cta" onclick="closeGrammarTerm();setView('${t.viewTarget}')">${escapeHtml(Q(t.viewLabel))}</button>
+      <button type="button" class="lr-jump-btn" onclick="openTermsDirectory(event)">${escapeHtml(Q({ en: 'Browse All 63 Terms', dev: 'सर्वाणि ६३ पदानि', hi: 'सभी ६३ शब्द', kn: 'ಎಲ್ಲಾ ೬೩ ಪದಗಳು' }))}</button>
+    </div>`;
+  } else if (t.filter) {
     const cnt = countTermOccurrences(t.filter);
     const valEsc = escapeHtml(t.filter.value).replace(/'/g, "\\'");
     filterBarHtml = `<div class="gt-action-bar">
@@ -1568,15 +1578,45 @@ function renderReader() {
     </div>` : '';
 
   const notesHtml = (L.grammarNotes || []).map((gn, gIdx) => {
-    let extraWidget = '';
-    if (L.id === 16 && gIdx === 0 && typeof window.buildLesson16PurvarupaHtml === 'function') {
-      extraWidget = window.buildLesson16PurvarupaHtml('lesson16');
-    } else if (L.id === 16 && gIdx === 1 && typeof window.buildLesson16UpasargaHtml === 'function') {
-      extraWidget = window.buildLesson16UpasargaHtml('lesson16');
+    const noteTid = resolveTermId(gn.title);
+    const titleHtml = noteTid
+      ? termInlineBtn(noteTid, Q(gn.title))
+      : `<span>${escapeHtml(Q(gn.title))}</span>`;
+    let actionBarHtml = '';
+    if (L.id === 16 && gIdx === 0) {
+      actionBarHtml = `<div class="lr-sub-foot" style="justify-content:flex-start;margin-top:10px">
+        <button type="button" class="lr-jump-btn" onclick="openGrammarTerm('purvarupa', event)">? ${escapeHtml(Q({
+          en: 'Pūrvarūpa Definition (Pāṇini 6.1.109)',
+          dev: 'पूर्वरूपसन्धि-लक्षणम् (६.१.१०९)',
+          hi: 'पूर्वरूप संधि परिभाषा (६.१.१०९)',
+          kn: 'ಪೂರ್ವರೂಪ ಸಂಧಿ ವ್ಯಾಖ್ಯಾನ (೬.೧.೧೦೯)',
+        }))}</button>
+        <button type="button" class="lr-pill-btn lr-next-primary" onclick="openLearnAtStep(6)">${escapeHtml(Q({
+          en: 'All 43 Pūrvarūpa Uses Across 35 Lessons →',
+          dev: 'सर्वेषु ३५ पाठेषु ४३ पूर्वरूपप्रयोगाः →',
+          hi: 'सभी ३५ पाठों में ४३ पूर्वरूप प्रयोग देखें →',
+          kn: 'ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳಲ್ಲಿ ೪೩ ಪೂರ್ವರೂಪ ಪ್ರಯೋಗಗಳು →',
+        }))}</button>
+      </div>`;
+    } else if (L.id === 16 && gIdx === 1) {
+      actionBarHtml = `<div class="lr-sub-foot" style="justify-content:flex-start;margin-top:10px">
+        <button type="button" class="lr-jump-btn" onclick="openGrammarTerm('upasarga', event)">? ${escapeHtml(Q({
+          en: 'Upasarga Definition (22 Prādayaḥ)',
+          dev: 'उपसर्ग-लक्षणम् (२२ प्रादयः)',
+          hi: 'उपसर्ग परिभाषा (२२ प्रादयः)',
+          kn: 'ಉಪಸರ್ಗ ವ್ಯಾಖ್ಯಾನ (೨೨ ಪ್ರಾದಯಃ)',
+        }))}</button>
+        <button type="button" class="lr-pill-btn lr-next-primary" onclick="openLearnAtStep(5)">${escapeHtml(Q({
+          en: 'All 22 Upasargas Across 35 Lessons (308 uses) →',
+          dev: 'सर्वेषु ३५ पाठेषु २२ उपसर्गाः (३०८ प्रयोगाः) →',
+          hi: 'सभी ३५ पाठों में २२ उपसर्गों का प्रयोग (३०८) →',
+          kn: 'ಎಲ್ಲಾ ೨೨ ಉಪಸರ್ಗಗಳ ೩೫ ಪಾಠಗಳ ಬಳಕೆ (೩೦೮) →',
+        }))}</button>
+      </div>`;
     }
     return `
     <div class="sec-box">
-      <div class="sec-title"><span>${escapeHtml(Q(gn.title))}</span></div>
+      <div class="sec-title">${titleHtml}</div>
       <p style="font-size:13px;line-height:1.6;color:var(--ink-soft);margin:0 0 8px">${escapeHtml(Q(gn.explanation))}</p>
       <div class="ex-grid">
         ${(gn.examples || []).map((ex, eIdx) => {
@@ -1590,7 +1630,7 @@ function renderReader() {
           </div>`;
         }).join('')}
       </div>
-      ${extraWidget}
+      ${actionBarHtml}
     </div>`;
   }).join('');
 

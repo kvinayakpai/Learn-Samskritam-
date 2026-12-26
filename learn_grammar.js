@@ -343,12 +343,12 @@
       : '';
     return `<section class="lr-card">
       <div class="lr-step-kicker">${escapeHtml(T({ en: 'STEP 5 OF 8 · UPASARGAS ACROSS LESSONS 1–35', dev: 'सोपानम् ५ / ८ · द्वाविंशतिः उपसर्गाः (पाठः १–३५)', hi: 'चरण ५ / ८ · सभी २२ उपसर्गों का प्रयोग (पाठ १–३५)', kn: 'ಹಂತ ೫ / ೮ · ಎಲ್ಲಾ ೨೨ ಉಪಸರ್ಗಗಳ ಬಳಕೆ (ಪಾಠ ೧–೩೫)' }))}</div>
-      <h2 class="lr-h2">${escapeHtml(T({ en: 'How the 22 Upasargas Transform Verbs Across All 35 Lessons', dev: 'सर्वेषु ३५ पाठेषु २२ उपसर्गाणां धातुभिः सह प्रयोगः', hi: 'सभी ३५ पाठों में २२ उपसर्गों से क्रिया के अर्थ कैसे बदलते हैं', kn: 'ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳಲ್ಲಿ ೨೨ ಉಪಸರ್ಗಗಳು ಧಾತುಗಳ ಅರ್ಥವನ್ನು ಹೇಗೆ ಬದಲಿಸುತ್ತವೆ' }))}</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <h2 class="lr-h2" style="margin:0">${termInlineBtn('upasarga', T({ en: 'How the 22 Upasargas Transform Verbs Across All 35 Lessons', dev: 'सर्वेषु ३५ पाठेषु २२ उपसर्गाणां धातुभिः सह प्रयोगः', hi: 'सभी ३५ पाठों में २२ उपसर्गों से क्रिया के अर्थ कैसे बदलते हैं', kn: 'ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳಲ್ಲಿ ೨೨ ಉಪಸರ್ಗಗಳು ಧಾತುಗಳ ಅರ್ಥವನ್ನು ಹೇಗೆ ಬದಲಿಸುತ್ತವೆ' }))}</h2>
+        <button type="button" class="lr-jump-btn" onclick="setView('reader', 16)">${escapeHtml(T({ en: '← Back to Lesson 16', dev: '← पाठः १६ प्रति गच्छतु', hi: '← पाठ १६ पर जाएँ', kn: '← ಪಾಠ ೧೬ ಕ್ಕೆ ಹಿಂತಿರುಗಿ' }))}</button>
+      </div>
       <p class="lr-lead">${escapeHtml(T({ en: 'Taught in Lesson 16 (The Parrot): tap any of the 22 Upasargas below — or view Stacked Multi-Upasargas — to inspect real uses across Lessons 1–35.', dev: 'पाठः १६ (शुकः) मध्ये पाठिताः २२ उपसर्गाः — अधः कमपि उपसर्गं स्पृष्ट्वा सर्वेषु पाठेषु तस्य प्रयोगान् पश्यतु ।', hi: 'पाठ १६ (शुकः) में सिखाए गए २२ उपसर्ग — नीचे किसी भी उपसर्ग पर क्लिक कर अलग-अलग पाठों में उसका वास्तविक प्रयोग देखें।', kn: 'ಪಾಠ ೧೬ (ಶುಕಃ) ರಲ್ಲಿ ಕಲಿಸುವ ೨೨ ಉಪಸರ್ಗಗಳು — ಕೆಳಗಿನ ಯಾವುದೇ ಉಪಸರ್ಗವನ್ನು ಒತ್ತಿ ಬೇರೆ ಬೇರೆ ಪಾಠಗಳಲ್ಲಿ ಅದರ ನೈಜ ಬಳಕೆಯನ್ನು ನೋಡಿ.' }))}</p>
       ${upWidget}
-      <div class="lr-sub-foot">
-        <button type="button" class="lr-jump-btn" onclick="setView('reader', 16)">${escapeHtml(T({ en: 'Open Lesson 16 (The Parrot) →', dev: 'पाठः १६ (शुकः) पठतु →', hi: 'पाठ १६ (शुकः) खोलें →', kn: 'ಪಾಠ ೧೬ (ಶುಕಃ) ತೆರೆಯಿರಿ →' }))}</button>
-      </div>
     </section>`;
   }
 
@@ -369,15 +369,18 @@
       : '';
     return `<section class="lr-card">
       <div class="lr-step-kicker">${escapeHtml(T({ en: 'STEP 6 OF 8 · SANDHI & PŪRVARŪPA (ऽ) DEEP DIVE', dev: 'सोपानम् ६ / ८ · सन्धि-पूर्वरूप-सूत्राणि', hi: 'चरण ६ / ८ · संधि और पूर्वरूप (ऽ) विस्तार', kn: 'ಹಂತ ೬ / ೮ · ಸಂಧಿ ಮತ್ತು ಪೂರ್ವರೂಪ (ಽ) ವಿವರ' }))}</div>
-      <h2 class="lr-h2">${escapeHtml(T({ en: 'Core Visarga & Vowel Sandhis + Full Pūrvarūpa (ऽ) Guide', dev: 'प्रमुखाः सन्धयः तथा पूर्वरूपसन्धि-विस्तारः', hi: 'प्रमुख संधियाँ तथा पूर्वरूप (अवग्रह) संधि का संपूर्ण विवरण', kn: 'ಪ್ರಮುಖ ಸಂಧಿಗಳು ಮತ್ತು ಪೂರ್ವರೂಪ (ಅವಗ್ರಹ) ಸಂಧಿಯ ಸಂಪೂರ್ಣ ವಿವರ' }))}</h2>
-      <div class="lr-sandhi-grid">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <h2 class="lr-h2" style="margin:0">${termInlineBtn('purvarupa', T({ en: 'Core Visarga & Vowel Sandhis + Full Pūrvarūpa (ऽ) Guide', dev: 'प्रमुखाः सन्धयः तथा पूर्वरूपसन्धि-विस्तारः', hi: 'प्रमुख संधियाँ तथा पूर्वरूप (अवग्रह) संधि का संपूर्ण विवरण', kn: 'ಪ್ರಮುಖ ಸಂಧಿಗಳು ಮತ್ತು ಪೂರ್ವರೂಪ (ಅವಗ್ರಹ) ಸಂಧಿಯ ಸಂಪೂರ್ಣ ವಿವರ' }))}</h2>
+        <button type="button" class="lr-jump-btn" onclick="setView('reader', 16)">${escapeHtml(T({ en: '← Back to Lesson 16', dev: '← पाठः १६ प्रति गच्छतु', hi: '← पाठ १६ पर जाएँ', kn: '← ಪಾಠ ೧೬ ಕ್ಕೆ ಹಿಂತಿರುಗಿ' }))}</button>
+      </div>
+      ${purvaWidget}
+      <div class="lr-sandhi-grid" style="margin-top:14px">
         ${cards.map(c => `<div class="lr-sandhi-card">
           <span class="lr-formula-badge gt-clickable" onclick="openGrammarTerm('${c.tid}', event)">${escapeHtml(T(c.badge))}<span class="gt-qmark">?</span></span>
           <div class="lr-sandhi-eq"><strong>${escapeHtml(sktMain(c.eq))}</strong></div>
           <div class="lr-sandhi-foot"><span>${escapeHtml(T(c.note))}</span>${refBadge(c.key)}</div>
         </div>`).join('')}
       </div>
-      ${purvaWidget}
     </section>`;
   }
 

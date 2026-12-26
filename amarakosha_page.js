@@ -300,7 +300,7 @@
     return `<div class="lr-purva-box">
       <div class="lr-purva-hd">
         <div>
-          <div class="lr-purva-title">${escapeHtml(T({
+          <div class="lr-purva-title">${termInlineBtn('purvarupa', T({
             en: `Pūrvarūpa (ऽ) Sandhi Deep Dive · All ${totalAvagraha} Uses Across 35 Lessons`,
             dev: `पूर्वरूपसन्धि-विस्तारः (ऽ) · सर्वेषु ३५ पाठेषु ${fmtNum(totalAvagraha)} प्रयोगाः`,
             hi: `पूर्वरूप (ऽ) संधि का पूरा विवरण · सभी ३५ पाठों में ${fmtNum(totalAvagraha)} प्रयोग`,
@@ -538,7 +538,7 @@
     return `<div class="lr-up-box">
       <div class="lr-purva-hd">
         <div>
-          <div class="lr-purva-title">${escapeHtml(T({
+          <div class="lr-purva-title">${termInlineBtn('upasarga', T({
             en: `22 Upasargas Across All 35 Lessons · ${idx.totalUses} Real Uses`,
             dev: `द्वाविंशतिः उपसर्गाः (प्रादयः) · सर्वेषु ३५ पाठेषु ${fmtNum(idx.totalUses)} प्रयोगाः`,
             hi: `सभी २२ उपसर्गों का पाठ १–३५ में प्रयोग · ${fmtNum(idx.totalUses)} वास्तविक उदाहरण`,

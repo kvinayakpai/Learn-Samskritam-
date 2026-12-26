@@ -1,7 +1,7 @@
 /* sw.js — Offline-First Service Worker for Saṁskṛta Prathamādarśa · Vyākaraṇa
  * Caches the complete app so Chrome on Android & desktop run 100% offline with full JS interactivity.
  */
-const CACHE_NAME = 'prathamadarsa-offline-v3';
+const CACHE_NAME = 'prathamadarsa-offline-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

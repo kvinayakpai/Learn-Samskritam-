@@ -396,13 +396,17 @@
     {
       id: 'upasarga', cat: 'verbal', dev: 'उपसर्गः', iast: 'Upasarga (Verbal Prefix)',
       title: { en: 'Upasarga (The 22 Verbal Prefixes)', dev: 'उपसर्गः (प्रादयः २२)', hi: 'उपसर्ग (२२ क्रिया-पूर्वसर्ग)', kn: 'ಉಪಸರ್ಗ (೨೨ ಕ್ರಿಯಾ ಪೂರ್ವಪ್ರತ್ಯಯಗಳು)' },
-      etymology: { en: 'उपसृज्यन्ते धातोः समीपे इति उपसर्गाः — 22 prefixes (प्र, परा, अप, सम्, अनु, अव, निस्, निर्, दुस्, दुर्, वि, आ, नि, अधि, अपि, अति, सु, उद्, अभि, प्रति, परि, उप) placed BEFORE a verb root.', dev: 'उपसर्गेण धात्वर्थः बलादन्यत्र नीयते । प्रहाराहारसंहारविहारपरिहारवत् ॥', hi: 'धातु से पहले जुड़कर अर्थ को बदलने या विशिष्ट बनाने वाले २२ उपसर्ग (प्र, परा, अनु, अव, वि, आ, उद्, प्रति आदि) ।', kn: 'ಧಾತುವಿನ ಹಿಂದೆ ಸೇರಿ ಅರ್ಥವನ್ನು ಬದಲಿಸುವ ಅಥವಾ ವಿಶೇಷಗೊಳಿಸುವ ೨೨ ಉಪಸರ್ಗಗಳು (ಪ್ರ, ಅವ, ವಿ, ಆ, ಉದ್, ಪ್ರತಿ ಇತ್ಯಾದಿ).' },
-      plain: { en: 'One root + different Upasargas = a whole family of meanings! Just like Lesson 29 shows for वह्: उद्वहति (marries), प्रवहति (flows), निर्वहति (accomplishes), आवहति (produces); and Lesson 30 for ज्ञा: अनुजानाति (permits), अवजानाति (disregards), प्रतिजानाति (promises)!', dev: 'यथा नी (नयति) → आ+नी (आनयति = brings), प्रति+आ+नी (प्रत्यानयति = brings back)!', hi: 'जैसे नी (ले जाना) → आनयति (लाता है), प्रत्यानयति (वापस लाता है); रुह् → आरोहति (चढ़ता है) बनाम अवतरति (उतरता है)!', kn: 'ಉದಾ: ನೀ (ಕೊಂಡೊಯ್ಯು) → ಆನಯತಿ (ತರು), ಪ್ರತ್ಯಾನಯತಿ (ಹಿಂದಿರುಗಿ ತರು); ಆ+ರುಹ್ (ಏರು) vs ಅವ+ತೃ (ಇಳಿ)!' },
+      etymology: { en: 'उपसृज्यन्ते धातोः समीपे इति उपसर्गाः — 22 prefixes (प्र, परा, अप, सम्, अनु, अव, निस्, निर्, दुस्, दुर्, वि, आ, नि, अधि, अपि, अति, सु, उत्, अभि, प्रति, परि, उप) placed BEFORE a verb root.', dev: 'उपसर्गेण धात्वर्थः बलादन्यत्र नीयते । प्रहाराहारसंहारविहारपरिहारवत् ॥', hi: 'धातु से पहले जुड़कर अर्थ को बदलने या विशिष्ट बनाने वाले २२ उपसर्ग (प्र, परा, अनु, अव, वि, आ, उत्, प्रति आदि) ।', kn: 'ಧಾತುವಿನ ಹಿಂದೆ ಸೇರಿ ಅರ್ಥವನ್ನು ಬದಲಿಸುವ ಅಥವಾ ವಿಶೇಷಗೊಳಿಸುವ ೨೨ ಉಪಸರ್ಗಗಳು (ಪ್ರ, ಪರಾ, ಸಮ್, ಅನು, ಅವ, ವಿ, ಆ, ಉತ್, ಪ್ರತಿ ಇತ್ಯಾದಿ).' },
+      plain: { en: 'One root + different Upasargas = a whole family of meanings! Two or more Upasargas can also stack together (e.g. सम् + आ + गतः = समागतः "arrived" in Lesson 16.7; वि + अप + दिशति = व्यपदिशति "designates").', dev: 'एकेनैव धातुना भिन्नोपसर्गैः भिन्नार्थाः जायन्ते — यथा नी (नयति) → आ+नी (आनयति), प्रति+आ+नी (प्रत्यानयति); सम् + आ + गतः = समागतः !', hi: 'एक ही धातु में अलग-अलग उपसर्ग जुड़कर नए अर्थ बनाते हैं: नी (ले जाना) → आनयति (लाता है), प्रत्यानयति (वापस लाता है); तथा दो उपसर्ग एक साथ भी जुड़ते हैं (सम् + आ + गतः = समागतः)।', kn: 'ಒಂದೇ ಧಾತುವಿಗೆ ಬೇರೆ ಬೇರೆ ಉಪಸರ್ಗ ಸೇರಿದಾಗ ಬೇರೆ ಅರ್ಥ ಬರುತ್ತದೆ: ನೀ (ಕೊಂಡೊಯ್ಯು) → ಆನಯತಿ (ತರು), ಪ್ರತ್ಯಾನಯತಿ (ಹಿಂದಿರುಗಿ ತರು); ಎರಡು ಉಪಸರ್ಗಗಳು ಒಟ್ಟಿಗೂ ಸೇರಬಹುದು (ಸಮ್ + ಆ + ಗತಃ = ಸಮಾಗತಃ).' },
       howToSpot: { en: 'Watch two big rules: (1) In Past Laṅ, अ- sits BETWEEN prefix & root (निर् + अ + गच्छत् = निरगच्छत्); (2) With a prefix, gerund uses -य (ल्यप्) instead of -त्वा (प्रबुध्य, उपविश्य)!', dev: 'द्वौ नियमौ — (१) लङि उपसर्ग-धात्वोः मध्ये अ-आगमः; (२) उपसर्गयुक्ते धातोः क्त्वा स्थाने ल्यप् (-य) ।', hi: 'दो बड़े नियम: (१) लङ् में «अ-» उपसर्ग के बाद लगता है; (२) उपसर्ग होने पर «क्त्वा» की जगह «ल्यप्» (-य) आता है!', kn: 'ಎರಡು ಮುಖ್ಯ ನಿಯಮಗಳು: (೧) ಲಙ್ ಭೂತಕಾಲದಲ್ಲಿ «ಅ» ಉಪಸರ್ಗದ ನಂತರ ಬರುತ್ತದೆ; (೨) ಉಪಸರ್ಗ ಇದ್ದಾಗ ಕ್ತ್ವಾ ಬದಲು ಲ್ಯಪ್ (-ಯ)!' },
       examples: [
+        { dev: 'सम् + आ + गतः = समागतः', gloss: { en: 'arrived — 2 stacked upasargas (Lesson 16.7)', dev: 'द्व्युपसर्गयुक्तम् (पाठः १६.७)', hi: 'दो संयुक्त उपसर्ग (पाठ १६.७)', kn: 'ಎರಡು ಸಂಯುಕ್ತ ಉಪಸರ್ಗಗಳು (ಪಾಠ ೧೬.೭)' }, key: '16.7' },
+        { dev: 'परा + अयेथाः = पलायेथाः', gloss: { en: 'you should flee (परा → पला, Lesson 16.6)', dev: 'परा उपसर्गः (पाठः १६.६)', hi: 'परा → पला (पाठ १६.६)', kn: 'ಪರಾ → ಪಲಾ (ಪಾಠ ೧೬.೬)' }, key: '16.6' },
         { dev: 'नयति ↔ प्रत्यानयति', gloss: { en: 'leads out ↔ brings back (प्रति+आ+नी)', dev: 'उपसर्गयोगे अर्थभेदः', hi: 'ले जाता है ↔ वापस लाता है', kn: 'ಕೊಂಡೊಯ್ಯುತ್ತಾನೆ ↔ ಹಿಂದೆ ತರುತ್ತಾನೆ' }, key: '3.1' },
       ],
       related: ['dhatu', 'lyap', 'lang', 'avyaya'],
+      learnStep: 5,
+      learnLabel: { en: 'Explore All 22 Upasargas Across 35 Lessons (308 uses) →', dev: 'सर्वेषु ३५ पाठेषु २२ उपसर्गान् पश्यतु (३०८ प्रयोगाः) →', hi: 'सभी ३५ पाठों में २२ उपसर्गों का प्रयोग देखें (३०८) →', kn: 'ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳಲ್ಲಿ ೨೨ ಉಪಸರ್ಗಗಳ ಬಳಕೆ ನೋಡಿ (೩೦೮) →' },
     },
 
     /* ===================== 4. PRATYAYA & PARTICIPLES ===================== */
@@ -530,12 +534,33 @@
     },
     {
       id: 'purvarupa', cat: 'sandhi', dev: 'पूर्वरूपसन्धिः (अवग्रहः ऽ)', iast: 'Pūrvarūpa / Avagraha (ऽ)',
-      title: { en: 'Pūrvarūpa / Akāra-lopa Sandhi (Avagraha ऽ)', dev: 'पूर्वरूपसन्धिः (अकारलोपः ऽ)', hi: 'पूर्वरूप / अकार लोप संधि (अवग्रह ऽ)', kn: 'ಪೂರ್ವರೂಪ / ಅಕಾರಲೋಪ ಸಂಧಿ (ಅವಗ್ರಹ ಽ)' },
-      etymology: { en: 'Pāṇini 6.1.109 एङः पदान्तादति — taught in Lesson 2 Note (2): initial short अ after final ए or ओ is absorbed, leaving the silent marker ऽ (avagraha).', dev: 'पदान्तात् ए/ओ वर्णात् परस्य ह्रस्व-अकारस्य लोपः — तस्य स्थाने «ऽ» (अवग्रहः) लिख्यते ।', hi: 'पद के अंत में ए/ओ के बाद आने वाला «अ» लुप्त होकर «ऽ» (अवग्रह) चिह्न छोड़ देता है ।', kn: 'ಪದಾಂತ ಏ/ಓ ನಂತರದ «ಅ» ಲೋಪವಾಗಿ «ಽ» (ಅವಗ್ರಹ) ಚಿಹ್ನೆ ಬರುತ್ತದೆ.' },
-      plain: { en: 'Whenever you see the S-like mark ऽ (Kannada ಽ), simply read it as an absorbed short "a" (अ): कृतेऽहम् = कृते + अहम्, सोऽवदत् = सः + अवदत्, सर्वेऽपि = सर्वे + अपि!', dev: '«ऽ» चिह्नं दृष्ट्वा तत्र «अ» अस्ति इति अवगन्तव्यम् — कृतेऽहम् = कृते + अहम् ।', hi: 'जहाँ भी «ऽ» दिखे, समझें कि वहाँ «अ» छिपा है: कृतेऽहम् = कृते + अहम्, सोऽवदत् = सः + अवदत् ।', kn: '«ಽ» ಕಂಡಲ್ಲೆಲ್ಲಾ ಅಲ್ಲಿ «ಅ» ಅಡಗಿದೆ ಎಂದು ತಿಳಿಯಿರಿ: ಕೃತೇಽಹಮ್ = ಕೃತೇ + ಅಹಮ್!' },
-      howToSpot: { en: 'Unmistakable avagraha symbol ऽ (Devanāgarī) / ಽ (Kannada) right after ए or ओ.', dev: 'ए/ओ अनन्तरं «ऽ» चिह्नम् ।', hi: 'ए या ओ के तुरंत बाद «ऽ» चिह्न ।', kn: 'ಏ ಅಥವಾ ಓ ನಂತರ «ಽ» ಚಿಹ್ನೆ.' },
-      examples: [{ dev: 'कृते + अहम् = कृतेऽहम्', gloss: { en: 'Lesson 2 Note 2 flagship example!', dev: 'अकारलोपसन्धिः', hi: 'अवग्रह संधि', kn: 'ಅಕಾರಲೋಪ (ಅವಗ್ರಹ) ಸಂಧಿ' }, key: '2.4' }],
+      title: { en: 'Pūrvarūpa Sandhi — एङः पदान्तादति (6.1.109)', dev: 'पूर्वरूपसन्धिः — एङः पदान्तादति (६.१.१०९)', hi: 'पूर्वरूप संधि — एङः पदान्तादति (६.१.१०९)', kn: 'ಪೂರ್ವರೂಪ ಸಂಧಿ — ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯)' },
+      etymology: {
+        en: 'पूर्वस्य रूपं यस्य तत् पूर्वरूपम् ("taking the form of the preceding vowel"). Pāṇini 6.1.109 (एङः पदान्तादति): when a completed word ending in ए or ओ is followed by short अ, the अ merges into the preceding vowel and is marked by the silent avagraha sign (ऽ).',
+        dev: 'पूर्वस्य रूपं यस्य तत् पूर्वरूपम् । एङः पदान्तादति (६.१.१०९) — पदान्तात् ए-ओकारात् परस्य ह्रस्वाकारस्य पूर्वरूपम् एकादेशः भवति; लुप्तस्य अकारस्य स्मरणाय «ऽ» (अवग्रहः) लिख्यते ।',
+        hi: 'पूर्वस्य रूपम् = पहले स्वर का रूप ले लेना। पाणिनि सूत्र एङः पदान्तादति (६.१.१०९): जब किसी पूर्ण शब्द (पद) के अंत में ए या ओ हो और आगे ह्रस्व अ आए, तो अ पहले वाले ए/ओ में मिल जाता है और «ऽ» (अवग्रह) चिह्न लग जाता है।',
+        kn: 'ಪೂರ್ವಸ್ಯ ರೂಪಂ = ಹಿಂದಿನ ಸ್ವರದ ರೂಪವನ್ನು ಪಡೆಯುವುದು. ಪಾಣಿನಿ ಸೂತ್ರ ಏಙಃ ಪದಾಂತಾದತಿ (೬.೧.೧೦೯): ಪೂರ್ಣ ಪದದ ಕೊನೆಯಲ್ಲಿ ಏ ಅಥವಾ ಓ ಇದ್ದು ಮುಂದಿನ ಪದ ಹ್ರಸ್ವ ಅಕಾರದಿಂದ ಆರಂಭವಾದರೆ, ಆ ಅಕಾರ ಹಿಂದಿನ ಸ್ವರದಲ್ಲಿ ಲೀನವಾಗಿ ಮೌನ ಅವಗ್ರಹ ಚಿಹ್ನೆ (ಽ) ಬರುತ್ತದೆ.',
+      },
+      plain: {
+        en: 'Happens in two ways across the book (43 times total): (1) Direct ए/ओ + अ → एऽ/ओऽ (16 times, e.g. ते + अतीव = तेऽतीव, कृते + अहम् = कृतेऽहम्); (2) Visarga Chain अः + अ → ओ + अ → ओऽ (27 times, e.g. कः + अपि = कोऽपि, सः + अपृच्छत् = सोऽपृच्छत्). Note: If the first word ends in ऐ/औ or the next vowel is not short अ, Ayādi Sandhi (6.1.78) fires instead!',
+        dev: 'अस्मिन् पुस्तके द्विधा दृश्यते (४३ प्रयोगाः) — (१) साक्षात् ए/ओ + अ → एऽ/ओऽ (तेऽतीव १६.८, कृतेऽहम् २.४); (२) विसर्ग-उत्व + पूर्वरूपम् अः + अ → ओऽ (कोऽपि १६.३, सोऽपृच्छत् १६.५) । ऐ/औ-अन्ते तु अयादिसन्धिः (६.१.७८) भवति ।',
+        hi: 'यह संधि पुस्तक में दो तरह से आती है (कुल ४३ प्रयोग): (१) प्रत्यक्ष ए/ओ + अ → एऽ/ओऽ (तेऽतीव १६.८, कृतेऽहम् २.४); (२) विसर्ग उत्व श्रृंखला अः + अ → ओ + अ → ओऽ (कोऽपि १६.३, सोऽपृच्छत् १६.५)। यदि पहले शब्द के अंत में ऐ/औ हो या आगे अ से भिन्न स्वर हो, तो अयादि संधि (६.१.७८) होती है।',
+        kn: 'ಪುಸ್ತಕದಲ್ಲಿ ಇದು ಎರಡು ಬಗೆಯಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ (ಒಟ್ಟು ೪೩ ಪ್ರಯೋಗಗಳು): (೧) ನೇರ ಏ/ಓ + ಅ → ಏಽ/ಓಽ (ತೇಽತೀವ ೧೬.೮, ಕೃತೇಽಹಮ್ ೨.೪); (೨) ವಿಸರ್ಗ ಉತ್ವ ಸರಪಳಿ ಅಃ + ಅ → ಓ + ಅ → ಓಽ (ಕೋಽಪಿ ೧೬.೩, ಸೋಽಪೃಚ್ಛತ್ ೧೬.೫). ಮೊದಲ ಪದ ಐ/ಔ ಅಂತವಾಗಿದ್ದರೆ ಅಥವಾ ಮುಂದೆ ಅ ಬದಲು ಬೇರೆ ಸ್ವರವಿದ್ದರೆ ಅಯಾದಿ ಸಂಧಿ (೬.೧.೭೮) ಆಗುತ್ತದೆ.',
+      },
+      howToSpot: {
+        en: 'Unmistakable avagraha symbol ऽ (Devanāgarī) / ಽ (Kannada) right after ए or ओ — always split it back into + अ (or + ः + अ if after ओ from a masculine singular noun).',
+        dev: 'ए/ओ अनन्तरं «ऽ» चिह्नम् — पदच्छेदे «ऽ» स्थाने «अ» योजनीयम् (ओऽ चेत् प्रायः अः + अ) ।',
+        hi: 'ए या ओ के तुरंत बाद «ऽ» चिह्न दिखे तो पदच्छेद में वहाँ «+ अ» रखें (यदि ओऽ हो तो अक्सर अः + अ होता है)।',
+        kn: 'ಏ ಅಥವಾ ಓ ನಂತರ «ಽ» ಕಂಡರೆ ಪದಚ್ಛೇದದಲ್ಲಿ ಅದನ್ನು «+ ಅ» ಎಂದು ಬಿಡಿಸಿ (ಓಽ ಇದ್ದರೆ ಅನೇಕ ವೇಳೆ ಅಃ + ಅ ಆಗಿರುತ್ತದೆ).',
+      },
+      examples: [
+        { dev: 'ते + अतीव = तेऽतीव', gloss: { en: 'Direct ए + अ → एऽ (Lesson 16.8)', dev: 'साक्षात् पूर्वरूपम् (पाठः १६.८)', hi: 'प्रत्यक्ष पूर्वरूप (पाठ १६.८)', kn: 'ನೇರ ಪೂರ್ವರೂಪ (ಪಾಠ ೧೬.೮)' }, key: '16.8' },
+        { dev: 'कः + अपि = कोऽपि', gloss: { en: 'Visarga Utva + Pūrvarūpa (Lesson 16.3)', dev: 'विसर्ग-उत्व + पूर्वरूपम् (पाठः १६.३)', hi: 'विसर्ग उत्व + पूर्वरूप (पाठ १६.३)', kn: 'ವಿಸರ್ಗ ಉತ್ವ + ಪೂರ್ವರೂಪ (ಪಾಠ ೧೬.೩)' }, key: '16.3' },
+        { dev: 'कृते + अहम् = कृतेऽहम्', gloss: { en: 'Direct ए + अ → एऽ (Lesson 2.4)', dev: 'साक्षात् पूर्वरूपम् (पाठः २.४)', hi: 'प्रत्यक्ष पूर्वरूप (पाठ २.४)', kn: 'ನೇರ ಪೂರ್ವರೂಪ (ಪಾಠ ೨.೪)' }, key: '2.4' },
+      ],
       related: ['visarga_utva', 'svara_sandhi', 'sandhi'],
+      learnStep: 6,
+      learnLabel: { en: 'Explore All 43 Pūrvarūpa Uses Across 35 Lessons →', dev: 'सर्वेषु ३५ पाठेषु ४३ पूर्वरूपप्रयोगान् पश्यतु →', hi: 'सभी ३५ पाठों में ४३ पूर्वरूप प्रयोग देखें →', kn: 'ಎಲ್ಲಾ ೩೫ ಪಾಠಗಳಲ್ಲಿ ೪೩ ಪೂರ್ವರೂಪ ಪ್ರಯೋಗಗಳನ್ನು ನೋಡಿ →' },
     },
     {
       id: 'visarga_sandhi', cat: 'sandhi', dev: 'विसर्गसन्धिः', iast: 'Visarga Sandhi (ः Rules)',
@@ -683,9 +708,11 @@
       title: { en: 'Paryāyāḥ & Amarakośa (Traditional Sanskrit Thesaurus)', dev: 'पर्यायाः · अमरकोशः', hi: 'पर्यायवाची और अमरकोश', kn: 'ಪರ್ಯಾಯಪದಗಳು ಮತ್ತು ಅಮರಕೋಶ' },
       etymology: { en: 'Composed by Amarasimha (~4th–6th c. CE), Amarakośa encodes Sanskrit synonyms in easily memorized Anuṣṭup verse — K. L. V. Sastri quotes it at the end of every lesson!', dev: 'अमरसिंहविरचितः नामलिङ्गानुशासनकोशः — अस्य श्लोकाः प्रत्येकपाठान्ते पर्यायरूपेण उद्धृताः ।', hi: 'अमरसिंह द्वारा रचित पद्यमय संस्कृत शब्दकोश — इस पुस्तक के हर पाठ के अंत में इसके पर्याय श्लोक दिए गए हैं ।', kn: 'ಅಮರಸಿಂಹ ವಿರಚಿತ ಪದ್ಯರೂಪದ ಸಂಸ್ಕೃತ ನಿಘಂಟು — ಈ ಪುಸ್ತಕದ ಪ್ರತಿ ಪಾಠದ ಕೊನೆಯಲ್ಲಿ ಇದರ ಪರ್ಯಾಯ ಶ್ಲೋಕಗಳಿವೆ.' },
       plain: { en: 'Memorizing a 2-line Amarakośa verse gives you 6 to 37 Sanskrit synonyms (and their genders!) in one go — e.g., 37 names of the Sun in Lesson 1 and 20 names of the Moon in Lesson 25!', dev: 'द्विपङ्क्तिश्लोकेन ६–३७ समानार्थकशब्दाः सहजतया कण्ठस्थाः भवन्ति ।', hi: 'दो पंक्तियों के श्लोक से एक साथ ६ से ३७ पर्यायवाची शब्द (जैसे सूर्य के ३७ और चंद्रमा के २० नाम) याद हो जाते हैं!', kn: 'ಎರಡು ಸಾಲಿನ ಶ್ಲೋಕದಿಂದ ೬ ರಿಂದ ೩೭ ಪರ್ಯಾಯಪದಗಳು (ಸೂರ್ಯನ ೩೭, ಚಂದ್ರನ ೨೦ ಹೆಸರುಗಳು) ಸುಲಭವಾಗಿ ನೆನಪಾಗುತ್ತವೆ!' },
-      howToSpot: { en: 'Found at the bottom of every lesson in Reader, and collected altogether in Kośa & Appendix → Amarakośa Synonyms.', dev: 'प्रत्येकपाठान्ते तथा «कोशः» विभागे समग्रसंग्रहः उपलब्धः ।', hi: 'हर पाठ के अंत में और «कोश व परिशिष्ट» टैब में एकत्रित ।', kn: 'ಪ್ರತಿ ಪಾಠದ ಕೊನೆಯಲ್ಲಿ ಮತ್ತು «ಕೋಶ» ವಿಭಾಗದಲ್ಲಿ ಒಟ್ಟಾಗಿ ಇವೆ.' },
-      examples: [{ dev: 'सूर्यः (३७) · चन्द्रः (२०) · वृक्षाः (१३) · धनम् (१३)', gloss: { en: 'Rich synonym clusters across lessons', dev: 'प्रसिद्धपर्यायश्लोकाः', hi: 'पाठों के प्रमुख पर्याय संग्रह', kn: 'ಪಾಠಗಳಲ್ಲಿನ ಪ್ರಮುಖ ಪರ್ಯಾಯ ಸಂಗ್ರಹಗಳು' }, key: '1.1' }],
+      howToSpot: { en: 'Found at the bottom of every lesson in Reader, and collected altogether on the dedicated Amarakośa page (all 87 synonym groups across 35 lessons).', dev: 'प्रत्येकपाठान्ते तथा पृथक् «अमरकोशः» पृष्ठे सर्वे ८७ वर्गाः प्रयोगाश्च उपलब्धाः ।', hi: 'हर पाठ के अंत में और अलग «अमरकोश» पृष्ठ में सभी ८७ वर्ग व उनके वाक्य-प्रयोग एकत्रित हैं।', kn: 'ಪ್ರತಿ ಪಾಠದ ಕೊನೆಯಲ್ಲಿ ಮತ್ತು ಪ್ರತ್ಯೇಕ «ಅಮರಕೋಶ» ಪುಟದಲ್ಲಿ ಎಲ್ಲಾ ೮೭ ವರ್ಗಗಳು ಮತ್ತು ಬಳಕೆಗಳು ಲಭ್ಯವಿವೆ.' },
+      examples: [{ dev: 'सूर्यः (३७) · चन्द्रः (२०) · वृक्षाः (१३) · लता (५)', gloss: { en: 'Rich synonym clusters across lessons', dev: 'प्रसिद्धपर्यायश्लोकाः', hi: 'पाठों के प्रमुख पर्याय संग्रह', kn: 'ಪಾಠಗಳಲ್ಲಿನ ಪ್ರಮುಖ ಪರ್ಯಾಯ ಸಂಗ್ರಹಗಳು' }, key: '1.1' }],
       related: ['chandas', 'pratipadika'],
+      viewTarget: 'amarakosha',
+      viewLabel: { en: 'Open Dedicated Amarakośa Page (All 87 Groups) →', dev: 'पृथक् अमरकोशपृष्ठं पश्यतु (८७ वर्गाः) →', hi: 'संपूर्ण अमरकोश पृष्ठ खोलें (८७ वर्ग) →', kn: 'ಸಂಪೂರ್ಣ ಅಮರಕೋಶ ಪುಟ ತೆರೆಯಿರಿ (೮೭ ವರ್ಗಗಳು) →' },
     },
   ];
 
@@ -732,7 +759,7 @@
     if (s.includes('visarga-lopa') || s.includes('विसर्गलोप') || s.includes('lopa')) return 'visarga_lopa';
     if (s.includes('utva') || s.includes('उत्व')) return 'visarga_utva';
     if (s.includes('repha') || s.includes('रेफ')) return 'visarga_repha';
-    if (s.includes('pūrvarūpa') || s.includes('avagraha') || s.includes('पूर्वरूप') || s.includes('अवग्रह') || s.includes('akāra-lopa')) return 'purvarupa';
+    if (s.includes('pūrvarūpa') || s.includes('purvarupa') || s.includes('avagraha') || s.includes('पूर्वरूप') || s.includes('अवग्रह') || s.includes('akāra-lopa') || s.includes('ಪೂರ್ವರೂಪ') || s.includes('ಅವಗ್ರಹ')) return 'purvarupa';
     if (s.includes('guṇa') || s.includes('guna') || s.includes('गुण')) return 'guna_sandhi';
     if (s.includes('vṛddhi') || s.includes('vrddhi') || s.includes('वृद्धि')) return 'vrddhi_sandhi';
     if (s.includes('yaṇ') || s.includes('यण्')) return 'yan_sandhi';
@@ -747,7 +774,7 @@
     if (s.includes('taddhita') || s.includes('तद्धित') || s.includes('प्रत्यय') || s.includes('pratyaya') || s.includes('मतुप्') || s.includes('तरप्') || s.includes('तल्') || s.includes('त्व') || s.includes('तृच्') || s.includes('तसिल्')) return 'pratyaya';
     if (s.includes('समास') || s.includes('samāsa') || s.includes('samasa')) return 'samasa';
     if (s.includes('सन्धि') || s.includes('sandhi')) return 'sandhi';
-    if (s.includes('उपसर्ग') || s.includes('upasarga')) return 'upasarga';
+    if (s.includes('उपसर्ग') || s.includes('upasarga') || s.includes('ಉಪಸರ್ಗ')) return 'upasarga';
     if (s.includes('धातु') || s.includes('dhātu') || s.includes('dhatu')) return 'dhatu';
     if (s.includes('गण') || s.includes('gaṇa') || s.includes('gana')) return 'gana';
     if (s.includes('लिङ्ग') || s.includes('liṅga') || s.includes('linga')) return 'linga';
@@ -762,7 +789,7 @@
     if (s.includes('अन्वय') || s.includes('anvaya')) return 'anvaya';
     if (s.includes('छन्द') || s.includes('chandas')) return 'chandas';
     if (s.includes('सूत्र') || s.includes('sūtra') || s.includes('sutra')) return 'sutra';
-    if (s.includes('अमरकोश') || s.includes('amarakosa') || s.includes('amarakośa')) return 'amarakosa';
+    if (s.includes('अमरकोश') || s.includes('amarakosa') || s.includes('amarakośa') || s.includes('ಅಮರಕೋಶ')) return 'amarakosa';
     return null;
   };
 })();
